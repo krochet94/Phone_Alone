@@ -4,6 +4,7 @@ import App from "./App";
 import "bootstrap/dist/css/bootstrap.css";
 import "./App.css";
 import { Provider } from "react-redux";
+import "./lib/api";
 import store from "./store";
 import { Toaster } from "sonner";
 

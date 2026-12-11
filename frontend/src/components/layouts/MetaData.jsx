@@ -1,12 +1,6 @@
 import React from "react";
-import { Helmet } from "react-helmet";
 
-const MetaData = ({ title }) => {
-  return (
-    <Helmet>
-      <title>{`${title} - PhoneAlone`}</title>
-    </Helmet>
-  );
-};
+// React 19 hoists <title> into <head>, so no helmet library is needed.
+const MetaData = ({ title }) => <title>{`${title} - PhoneAlone`}</title>;
 
 export default MetaData;

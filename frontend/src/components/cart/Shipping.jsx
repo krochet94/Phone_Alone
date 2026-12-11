@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import MetaData from "../layouts/MetaData";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { countries } from "countries-list";
 import { saveShippingInfo } from "../../actions/cartActions";
@@ -57,7 +57,7 @@ const Shipping = () => {
             </div>
 
             <div className="form-group">
-              <label htmlhtmlFor="phone_field">Phone No</label>
+              <label htmlFor="phone_field">Phone No</label>
               <input
                 type="phone"
                 id="phone_field"

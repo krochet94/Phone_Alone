@@ -1,5 +1,5 @@
 import React, { Fragment } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
 import Search from "./Search";
@@ -69,32 +69,25 @@ const Header = () => {
               </Dropdown.Toggle>
               <Dropdown.Menu className="dropdown-menu text-center">
                 {user && user.role === "admin" && (
-                  <Dropdown.Item>
-                    <NavLink className="dropdown-item" to="/dashboard">
-                      Dashboard
-                    </NavLink>
+                  <Dropdown.Item as={NavLink} to="/dashboard">
+                    Dashboard
                   </Dropdown.Item>
                 )}
-                <Dropdown.Item>
-                  <NavLink className="dropdown-item" to="/me">
-                    Profile
-                  </NavLink>
+                <Dropdown.Item as={NavLink} to="/me">
+                  Profile
                 </Dropdown.Item>
-                <Dropdown.Item>
-                  <NavLink className="dropdown-item" to="/orders/me">
-                    Orders
-                  </NavLink>
+                <Dropdown.Item as={NavLink} to="/orders/me">
+                  Orders
                 </Dropdown.Item>
                 <Dropdown.Divider className="dropdown-divider" />
-                <Dropdown.Item>
-                  <NavLink
-                    className="dropdown-item text-danger"
-                    to="/"
-                    onClick={logoutHandler}
-                    style={{ backgroundColor: "transparent" }}
-                  >
-                    Logout
-                  </NavLink>
+                <Dropdown.Item
+                  as={NavLink}
+                  to="/"
+                  className="text-danger"
+                  onClick={logoutHandler}
+                  style={{ backgroundColor: "transparent" }}
+                >
+                  Logout
                 </Dropdown.Item>
               </Dropdown.Menu>
             </Dropdown>

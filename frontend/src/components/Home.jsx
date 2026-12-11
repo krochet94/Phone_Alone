@@ -8,16 +8,15 @@ import Slider from "rc-slider";
 import "rc-slider/assets/index.css";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
-import { useLocation } from "react-router-dom";
+import { useParams } from "react-router";
 import { Pagination } from "react-bootstrap";
 
 //rc-slider initialization
-const createSliderWithTooltip = Slider.createSliderWithTooltip;
-const Range = createSliderWithTooltip(Slider.Range);
+const MAX_PRICE = 2000;
 
 const Home = () => {
   const dispatch = useDispatch();
-  const location = useLocation();
+  const { keyword = "" } = useParams(); // from /search/:keyword
   const brands = [
     "-",
     "Samsung",
@@ -39,10 +38,8 @@ const Home = () => {
     "Others",
   ];
 
-  const [keyword, setKeyword] = useState(""); /* search variable*/
   const [currentPage, setCurrentPage] = useState(1);
-  const [currentPageStatus, setCurrentPageStatus] = useState(true);
-  const [price, setPrice] = useState([1, 100000]);
+  const [price, setPrice] = useState([1, MAX_PRICE]);
   const [brand, setBrand] = useState("");
   const [rating, setRating] = useState(0);
   const [memory, setMemory] = useState(0);
@@ -66,36 +63,23 @@ const Home = () => {
   };
 
   useEffect(() => {
-    if (error) {
-      return toast.error(error);
-    }
-    if (location.state) {
-      setKeyword(location.state.keyword);
-    }
-    if (currentPageStatus) {
-      setCurrentPage(1);
-    }
-    if (keyword === "") {
-      reset();
-    }
+    if (error) toast.error(error);
+  }, [error]);
 
-    dispatch(
-      getProducts(keyword, currentPage, price, brand, rating, memory, storage)
-    );
-    setCurrentPageStatus(true);
-  }, [
-    dispatch,
-    error,
-    keyword,
-    currentPage,
-    currentPageStatus,
-    price,
-    brand,
-    rating,
-    memory,
-    storage,
-    location.state,
-  ]);
+  // A new search starts on page 1 with fresh filters.
+  useEffect(() => {
+    setCurrentPage(1);
+    if (!keyword) reset();
+  }, [keyword]);
+
+  // Changing a filter also goes back to page 1.
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [price, brand, rating, memory, storage]);
+
+  useEffect(() => {
+    dispatch(getProducts(keyword, currentPage, price, brand, rating, memory, storage));
+  }, [dispatch, keyword, currentPage, price, brand, rating, memory, storage]);
 
   let count = productCount;
   if (keyword) {
@@ -130,22 +114,18 @@ const Home = () => {
                 <>
                   <div className="col-6 col-md-3 my-5">
                     <div className="px-3">
-                      <Range
-                        marks={{
-                          1: "$1",
-                          100000: "$100,000",
-                        }}
+                      <Slider
+                        range
+                        marks={{ 1: "$1", [MAX_PRICE]: "$" + MAX_PRICE.toLocaleString() }}
                         min={1}
-                        max={100000}
-                        defaultValue={[1, 100000]}
-                        tipFormatter={(value) => `$${value}`}
-                        tipProps={{
-                          placement: "top",
-                          visible: true,
-                        }}
+                        max={MAX_PRICE}
                         value={price}
-                        onChange={(price) => setPrice(price)}
+                        onChange={(value) => setPrice(value)}
+                        ariaLabelForHandle={["Minimum price", "Maximum price"]}
                       />
+                      <p className="text-center small mt-4 mb-0">
+                        ${price[0].toLocaleString()} to ${price[1].toLocaleString()}
+                      </p>
 
                       <hr className="mt-5" />
                       <div className="mx-1 my-3">
@@ -162,7 +142,7 @@ const Home = () => {
                         >
                           {brands.map((brand) =>
                             brand === "-" ? (
-                              <option key={brand} value={brand} selected>
+                              <option key={brand} value={brand}>
                                 {brand}
                               </option>
                             ) : (
@@ -187,7 +167,7 @@ const Home = () => {
                           >
                             {[0, 1, 2, 3, 4, 5].map((star) =>
                               star === 0 ? (
-                                <option key={star} value={0} selected>
+                                <option key={star} value={0}>
                                   {star}
                                 </option>
                               ) : (
@@ -217,7 +197,7 @@ const Home = () => {
                           >
                             {["-", 1, 2, 4, 8, 16, 32, 64].map((ram) =>
                               ram === "-" ? (
-                                <option key={ram} value={ram} selected>
+                                <option key={ram} value={ram}>
                                   {ram}
                                 </option>
                               ) : (
@@ -245,7 +225,7 @@ const Home = () => {
                             {["-", 8, 16, 32, 64, 128, 256, 512, 1024].map(
                               (rom) =>
                                 rom === "-" ? (
-                                  <option key={rom} value={rom} selected>
+                                  <option key={rom} value={rom}>
                                     {rom}
                                   </option>
                                 ) : (
@@ -290,7 +270,6 @@ const Home = () => {
                 <Pagination.First
                   onClick={() => {
                     if (currentPage !== 1) {
-                      setCurrentPageStatus(false);
                       setCurrentPage(1);
                     }
                   }}
@@ -299,7 +278,6 @@ const Home = () => {
                 <Pagination.Prev
                   onClick={() => {
                     if (currentPage > 1) {
-                      setCurrentPageStatus(false);
                       setCurrentPage(currentPage - 1);
                     }
                   }}
@@ -311,7 +289,6 @@ const Home = () => {
                     key={page}
                     active={page === currentPage}
                     onClick={() => {
-                      setCurrentPageStatus(false);
                       setCurrentPage(page);
                     }}
                   >
@@ -322,7 +299,6 @@ const Home = () => {
                 <Pagination.Next
                   onClick={() => {
                     if (currentPage < totalPages) {
-                      setCurrentPageStatus(false);
                       setCurrentPage(currentPage + 1);
                     }
                   }}
@@ -331,7 +307,6 @@ const Home = () => {
                 <Pagination.Last
                   onClick={() => {
                     if (currentPage !== totalPages) {
-                      setCurrentPageStatus(false);
                       setCurrentPage(totalPages);
                     }
                   }}

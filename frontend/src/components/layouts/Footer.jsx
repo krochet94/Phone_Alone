@@ -6,7 +6,7 @@ const Footer = () => {
     <>
       <footer className="py-1">
         <p className="text-center mt-1">
-          PhoneAlone Online E-commerce Website<br/>All Rights Reserved (2022)
+          PhoneAlone Online E-commerce Website<br/>All Rights Reserved ({new Date().getFullYear()})
         </p>
       </footer>
     </>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "../../App.css";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router";
 import { toast } from "sonner";
 import { useDispatch, useSelector } from "react-redux";
 import Loader from "../layouts/Loader";

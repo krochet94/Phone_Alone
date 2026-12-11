@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router";
 import { useSelector } from "react-redux";
 import MetaData from "../layouts/MetaData";
 import CheckoutSteps from "./CheckoutSteps";

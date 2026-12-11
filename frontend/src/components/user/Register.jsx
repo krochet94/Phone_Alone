@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "../../App.css";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { toast } from "sonner";
 import { useDispatch, useSelector } from "react-redux";
 import MetaData from "../layouts/MetaData";
@@ -71,9 +71,9 @@ const Register = () => {
             <h1 className="mb-3">Register</h1>
 
             <div className="form-group">
-              <label htmlFor="email_field">Name</label>
+              <label htmlFor="name_field">Name</label>
               <input
-                type="name"
+                type="text"
                 id="name_field"
                 className="form-control"
                 name="name"
@@ -98,7 +98,7 @@ const Register = () => {
               <label htmlFor="password_field">Password</label>
               <input
                 type="password"
-                inputId="password_field"
+                id="password_field"
                 className="form-control"
                 name="password"
                 value={password}
@@ -123,7 +123,7 @@ const Register = () => {
                     type="file"
                     name="avatar"
                     className="custom-file-input"
-                    inputId="customFile"
+                    id="customFile"
                     accept="images/*"
                     onChange={onChange}
                   />

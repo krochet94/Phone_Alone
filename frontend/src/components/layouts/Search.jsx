@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import "../../App.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSearch } from "@fortawesome/free-solid-svg-icons";
@@ -14,7 +14,7 @@ const Search = () => {
     data.currentPage = 1;
     if (data.keyword.trim()) {
       setData({ ...data });
-      navigate(`/search/${data.keyword}`, { state: { ...data } });
+      navigate(`/search/${encodeURIComponent(data.keyword.trim())}`, { state: { ...data } });
     } else {
       navigate("/", { state: { ...data } });
     }
@@ -27,11 +27,11 @@ const Search = () => {
   };
   return (
     <form onSubmit={searchHandler}>
-      <div class="input-group">
+      <div className="input-group">
         <input
           type="text"
           id="search_field"
-          class="form-control"
+          className="form-control"
           placeholder="Search Product..."
           onChange={
             (e) => {
@@ -40,8 +40,8 @@ const Search = () => {
             } /* setKeyword(e.target.value) */
           }
         />
-        <div class="input-group-append">
-          <button id="search_btn" class="btn">
+        <div className="input-group-append">
+          <button id="search_btn" className="btn">
             <FontAwesomeIcon icon={faSearch} />
           </button>
         </div>

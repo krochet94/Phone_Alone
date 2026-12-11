@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Loader from "../layouts/Loader";
 import MetaData from "../layouts/MetaData";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import { toast } from "sonner";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -265,11 +265,11 @@ const ProductDetails = () => {
                 <hr />
 
                 <h4 className="mt-2">Description:</h4>
-                <p align="justify">
+                <div style={{ textAlign: "justify" }}>
                   <ShowMoreText lines={2} more="More" less="Less">
                     {product.description}
                   </ShowMoreText>
-                </p>
+                </div>
                 <hr />
                 <p id="product_seller mb-3">
                   Sold by: <strong>{product.seller}</strong>

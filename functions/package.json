@@ -1,0 +1,24 @@
+{
+  "name": "phone-alone-functions",
+  "private": true,
+  "description": "PhoneAlone REST API: Express on Cloud Functions for Firebase (Firestore, Auth, Storage, Stripe)",
+  "main": "index.js",
+  "engines": {
+    "node": "24"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "firebase-admin": "^14.6.0",
+    "firebase-functions": "^7.4.0",
+    "helmet": "^9.0.0",
+    "stripe": "^23.3.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}
