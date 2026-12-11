@@ -1,6 +1,4 @@
-import { createStore, combineReducers, applyMiddleware } from "redux";
-import thunk from "redux-thunk";
-import { composeWithDevTools } from "redux-devtools-extension";
+import { configureStore } from "@reduxjs/toolkit";
 import {
   productsReducer,
   productReducer,
@@ -8,7 +6,7 @@ import {
   newReviewReducer,
   newProductReducer,
   productReviewsReducer,
-  reviewReducer
+  reviewReducer,
 } from "./reducers/productReducers";
 import {
   authReducer,
@@ -26,46 +24,49 @@ import {
   orderReducer,
 } from "./reducers/orderReducers";
 
-const reducer = combineReducers({
-  products: productsReducer,
-  productDetails: productDetailsReducer,
-  newProduct: newProductReducer,
-  product: productReducer,
-  newReview: newReviewReducer,
-  productReviews: productReviewsReducer,
-  review: reviewReducer,
-
-  auth: authReducer,
-  user: userReducer,
-  forgotPassword: forgotPasswordReducer,
-  allUsers: allUsersReducer,
-  userDetails: userDetailsReducer,
-
-  cart: cartReducer,
-
-  newOrder: newOrderReducer,
-  myOrders: myOrdersReducer,
-  orderDetails: orderDetailsReducer,
-  allOrders: allOrdersReducer,
-  order: orderReducer,
-});
-
-let initialState = {
-  cart: {
-    cartItems: localStorage.getItem("cartItems")
-      ? JSON.parse(localStorage.getItem("cartItems"))
-      : [],
-    shippingInfo: localStorage.getItem("shippingInfo")
-      ? JSON.parse(localStorage.getItem("shippingInfo"))
-      : {},
-  },
+const readJson = (storage, key, fallback) => {
+  try {
+    return JSON.parse(storage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
 };
 
-const middleware = [thunk];
-const store = createStore(
-  reducer,
-  initialState,
-  composeWithDevTools(applyMiddleware(...middleware))
-);
+// Redux Toolkit store: thunk and the DevTools hookup come built in.
+const store = configureStore({
+  reducer: {
+    products: productsReducer,
+    productDetails: productDetailsReducer,
+    newProduct: newProductReducer,
+    product: productReducer,
+    newReview: newReviewReducer,
+    productReviews: productReviewsReducer,
+    review: reviewReducer,
+
+    auth: authReducer,
+    user: userReducer,
+    forgotPassword: forgotPasswordReducer,
+    allUsers: allUsersReducer,
+    userDetails: userDetailsReducer,
+
+    cart: cartReducer,
+
+    newOrder: newOrderReducer,
+    myOrders: myOrdersReducer,
+    orderDetails: orderDetailsReducer,
+    allOrders: allOrdersReducer,
+    order: orderReducer,
+  },
+  preloadedState: {
+    cart: {
+      cartItems: readJson(localStorage, "cartItems", []),
+      shippingInfo: readJson(localStorage, "shippingInfo", {}),
+    },
+  },
+  // The legacy reducers keep server data as-is; skip the dev-only checks that
+  // would flag base64 image strings and large payloads as slow.
+  middleware: (getDefault) =>
+    getDefault({ serializableCheck: false, immutableCheck: false }),
+});
 
 export default store;

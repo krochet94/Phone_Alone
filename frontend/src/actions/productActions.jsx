@@ -1,4 +1,5 @@
 import axios from "axios";
+import { errorMessage } from "../lib/api";
 
 import {
   ALL_PRODUCTS_REQUEST,
@@ -44,9 +45,9 @@ export const getProducts = (
 ) => async (dispatch) => {
   try {
     dispatch({ type: ALL_PRODUCTS_REQUEST });
-    let link = `/api/v1/products?keyword=${keyword}&page=${currentPage}&price[lte]=${price[1]}&price[gte]=${price[0]}&rating[gte]=${rating}&specs.memory[gte]=${memory}&specs.storage[gte]=${storage}`;
+    let link = `/api/v1/products?keyword=${encodeURIComponent(keyword)}&page=${currentPage}&price[lte]=${price[1]}&price[gte]=${price[0]}&rating[gte]=${rating}&specs.memory[gte]=${memory}&specs.storage[gte]=${storage}`;
     if (brand) {
-      link = `/api/v1/products?keyword=${keyword}&page=${currentPage}&price[lte]=${price[1]}&price[gte]=${price[0]}&brand=${brand}&rating[gte]=${rating}&specs.memory[gte]=${memory}&specs.storage[gte]=${storage}`;
+      link = `/api/v1/products?keyword=${encodeURIComponent(keyword)}&page=${currentPage}&price[lte]=${price[1]}&price[gte]=${price[0]}&brand=${brand}&rating[gte]=${rating}&specs.memory[gte]=${memory}&specs.storage[gte]=${storage}`;
     }
     const { data } = await axios.get(link);
     dispatch({
@@ -56,7 +57,7 @@ export const getProducts = (
   } catch (error) {
     dispatch({
       type: ALL_PRODUCTS_FAIL,
-      payload: error.response.data.message,
+      payload: errorMessage(error),
     });
   }
 };
@@ -86,7 +87,7 @@ export const newProduct = (productData) => async (dispatch) => {
     } */
     dispatch({
       type: NEW_PRODUCT_FAIL,
-      payload: error.response.data.message,
+      payload: errorMessage(error),
     });
   }
 };
@@ -103,7 +104,7 @@ export const deleteProduct = (id) => async (dispatch) => {
   } catch (error) {
     dispatch({
       type: DELETE_PRODUCT_FAIL,
-      payload: error.response.data.message,
+      payload: errorMessage(error),
     });
   }
 };
@@ -130,7 +131,7 @@ export const updateProduct = (id, productData) => async (dispatch) => {
   } catch (error) {
     dispatch({
       type: UPDATE_PRODUCT_FAIL,
-      payload: error.response.data.message,
+      payload: errorMessage(error),
     });
   }
 };
@@ -147,7 +148,7 @@ export const getProductDetails = (id) => async (dispatch) => {
   } catch (error) {
     dispatch({
       type: PRODUCT_DETAILS_FAIL,
-      payload: error.response.data.message,
+      payload: errorMessage(error),
     });
   }
 };
@@ -169,7 +170,7 @@ export const newReview = (reviewData) => async (dispatch) => {
   } catch (error) {
     dispatch({
       type: NEW_REVIEW_FAIL,
-      payload: error.response.data.message,
+      payload: errorMessage(error),
     });
   }
 };
@@ -186,7 +187,7 @@ export const getAdminProducts = () => async (dispatch) => {
   } catch (error) {
     dispatch({
       type: ADMIN_PRODUCTS_FAIL,
-      payload: error.response.data.message,
+      payload: errorMessage(error),
     });
   }
 };
@@ -203,7 +204,7 @@ export const getProductReviews = (id) => async (dispatch) => {
   } catch (error) {
     dispatch({
       type: GET_REVIEWS_FAIL,
-      payload: error.response.data.message,
+      payload: errorMessage(error),
     });
   }
 };
@@ -220,7 +221,7 @@ export const deleteReview = (id, productId) => async (dispatch) => {
   } catch (error) {
     dispatch({
       type: DELETE_REVIEW_FAIL,
-      payload: error.response.data.message,
+      payload: errorMessage(error),
     });
   }
 };

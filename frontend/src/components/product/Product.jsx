@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 const Product = ({ product, col }) => {
   const imageUrl = product?.images?.[0]?.url || "/images/logo.png";

@@ -7,3 +7,18 @@ frontend/build
 
 # misc
 backend/config/config.env
+
+# build output
+frontend/dist
+frontend/build
+
+# firebase
+.firebase/
+*-debug.log
+functions/.secret.local
+functions/.env.local
+
+# local tooling
+.claude/
+firestore-debug.log
+ui-debug.log

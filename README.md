@@ -1,224 +1,111 @@
-# PhoneAlone E-commerce (MERN)
+# PhoneAlone
 
-Buy smartphone online app built with Node.js, Express, MongoDB (Mongoose), React, Redux, and Stripe.
+A full-stack smartphone store: catalog search and filters, product reviews, cart, Stripe card checkout, order history, and an admin dashboard for products, orders, users and reviews.
 
-## What was updated
+Version 2 (2026) is a rebuild of my 2022 MERN project on **React 19 + Firebase**: Firestore instead of MongoDB, Firebase Auth instead of hand-rolled JWT cookies, and an Express API that runs as a Cloud Function.
 
-This project was modernized for better reliability and Vercel deployment support:
+## Stack
 
-- Updated root/backend and frontend dependencies to newer compatible versions
-- Replaced deprecated backend usage (`remove`, `useFindAndModify`, legacy bcrypt import path)
-- Improved env loading and added `backend/config/config.env.example`
-- Added safer cookie behavior for production (`secure`, `sameSite`)
-- Added Vercel serverless API entrypoint (`api/index.js`)
-- Updated `vercel.json` for fullstack routing (`/api/*` to backend, SPA fallback to frontend)
-- Added GitHub Actions CI workflow (`.github/workflows/ci.yml`)
-- Fixed frontend payment error clearing bug
+| Layer | Tech |
+|---|---|
+| Frontend | React 19, React Router 8, Redux Toolkit, React Bootstrap, Vite 8 |
+| API | Express 5 on Cloud Functions for Firebase (2nd gen, Node 24) |
+| Data | Cloud Firestore |
+| Auth | Firebase Authentication (email/password) |
+| Files | Cloud Storage for Firebase (product images, avatars) |
+| Payments | Stripe PaymentIntents (test mode) |
+| Hosting | Firebase Hosting, `/api/**` rewritten to the `api` function |
+| Quality | Vitest + Supertest against the Firebase Emulator Suite, ESLint, GitHub Actions |
 
----
+## Architecture
 
-## Requirements
-
-- Node.js 20.x
-- npm 10.x
-
----
-
-## Local development
-
-### 1) Install dependencies
-
-From repository root:
-
-```bash
-npm install
-npm run install:frontend
+```
+Browser (React SPA)
+  ├─ Firebase Auth SDK ──── sign in / sign out / password reset
+  └─ /api/v1/*  (Bearer ID token)
+        │
+Firebase Hosting ── rewrite ──> Cloud Function `api` (Express 5)
+                                   ├─ verifies the ID token, loads role from Firestore
+                                   ├─ Firestore: products, users, orders
+                                   ├─ Storage: uploaded images
+                                   └─ Stripe: PaymentIntents
 ```
 
-### 2) Configure env
+Design decisions worth calling out:
 
-Create this file:
+- **Server-side pricing.** The client sends only product ids and quantities. The API prices the cart from Firestore, creates the Stripe PaymentIntent for that amount, and when the order is placed re-prices it inside a transaction and checks it matches what was paid.
+- **One payment, one order.** The order document id is the PaymentIntent id, so retrying or replaying a payment can't create a duplicate order.
+- **Stock is reserved at purchase** (in the same transaction), not when the order ships.
+- **Locked-down rules.** Firestore rules deny all client access; every read and write goes through the API, which validates input and enforces the `admin` role. Storage allows public reads of images only.
+- **Cost guardrails.** The function is capped at 3 instances and 256 MiB. The catalog is small, so search and range filters run in memory rather than needing composite indexes.
 
-`backend/config/config.env`
+## Run it locally
 
-You can copy from:
-
-`backend/config/config.env.example`
-
-Minimum required values:
-
-- `DB_URI`
-- `DB_LOCAL_URI`
-- `JWT_SECRET`
-- `JWT_EXPIRATION`
-- `COOKIE_EXPIRATION`
-- `CLOUDINARY_CLOUD_NAME`
-- `CLOUDINARY_API_KEY`
-- `CLOUDINARY_API_SECRET`
-- `STRIPE_SECRET_KEY`
-- `STRIPE_PUBLISHABLE_KEY` (or legacy `STRIPE_API_KEY`)
-- `FRONTEND_URL`
-
-If you use forgot-password email:
-
-- `SMTP_HOST`
-- `SMTP_PORT`
-- `SMTP_EMAIL`
-- `SMTP_PASSWORD`
-- `SMTP_FROM_NAME`
-- `SMTP_FROM_EMAIL`
-
-### 3) Run app
-
-Run backend and frontend in separate terminals:
-
-Terminal 1 (from repo root):
+Requirements: Node 24 (22.22+ works), Java 21+ (for the Firestore and Storage emulators).
 
 ```bash
-npm run dev
+npm run setup        # installs root, functions and frontend packages
+npm run emulators    # terminal 1: Auth, Firestore, Storage, Functions emulators (UI at http://127.0.0.1:4000)
+npm run seed         # terminal 2: 11 phones + demo accounts
+npm run dev          # terminal 2: Vite on http://localhost:5173 (proxies /api to the function emulator)
 ```
 
-Terminal 2 (frontend dev server):
+Everything runs against the `demo-phone-alone` emulator project. No Firebase account or real keys needed.
+
+Demo accounts (emulators only): `admin@phonealone.test` / `admin12345` and `shopper@phonealone.test` / `shopper12345`.
+
+Checkout needs Stripe **test** keys. Without them, the payment page says payments are not configured.
+- `functions/.secret.local`: `STRIPE_SECRET_KEY=sk_test_...`
+- `frontend/.env.development.local`: `VITE_STRIPE_PUBLISHABLE_KEY=pk_test_...`
+
+Then pay with card `4242 4242 4242 4242`.
+
+If the functions emulator reports "Timeout after 10000" on first start, save any file in `functions/` to reload it. Cold `node_modules` loads on Windows can be slow.
+
+## Tests
 
 ```bash
-npm --prefix frontend run dev
+npm test     # starts the emulators, runs the API suite, shuts them down
+npm run lint
 ```
 
-- Backend: `http://127.0.0.1:4000`
-- Frontend (Vite): `http://127.0.0.1:5173`
+The API suite covers:
+- catalog filtering
+- registration and role checks
+- review upserts and rating maths
+- image upload to Storage
+- the checkout flow with a fake Stripe client: server pricing, the unpaid-intent rejection, the amount-mismatch rejection, duplicate-payment protection, the stock check and order privacy
 
-> If you see `EADDRINUSE: address already in use :::4000`, another backend process is already running.
->
-> On Windows, find and stop it:
->
-> ```bash
-> netstat -ano | findstr :4000
-> taskkill /PID <PID> /F
-> ```
+CI runs lint, tests and the production build on every push and PR to `main`.
 
-> `npm run dev` uses `DB_LOCAL_URI` by default in development.
+## Deploy (Firebase Blaze plan)
 
-To run development against Atlas instead:
+1. Create a Firebase project and upgrade it to Blaze. Set a budget alert in Google Cloud Billing.
+2. Enable these:
+   - Authentication: Email/Password
+   - Firestore
+   - Storage
+3. Run `firebase use --add` and pick the project.
+4. Run `firebase functions:secrets:set STRIPE_SECRET_KEY` and paste your Stripe test secret key.
+5. Copy `frontend/.env.example` to `frontend/.env.production.local` and fill it in with the web app config and your Stripe publishable key.
+6. Run `npm run deploy`. It builds the frontend and deploys Hosting, Functions and the Firestore and Storage rules.
+7. Seed the catalog with:
+   ```bash
+   SEED_ALLOW_PROD=1 SEED_ADMIN_PASSWORD=... SEED_USER_PASSWORD=... GCLOUD_PROJECT=<id> npm --prefix functions run seed
+   ```
+   This needs `gcloud auth application-default login`.
 
-```bash
-npm run dev:atlas
+## Project layout
+
 ```
-
-### 4) Seed database (optional)
-
-```bash
-npm run seeder
+frontend/            React app (Vite)
+  src/lib/           Firebase client, axios auth interceptor, error messages
+functions/           Cloud Function `api`
+  src/routes/        products, users, orders + payments
+  src/lib/           pricing, catalog query, validation, storage helpers
+  test/              Vitest + Supertest suites (run on the emulators)
+  scripts/seed.js    demo data
+firebase.json        Hosting rewrites, emulator ports
+firestore.rules      deny-all (API-only access)
+storage.rules        public read for images
 ```
-
-> `npm run seeder` uses `DB_LOCAL_URI` by default.
-
-To seed Atlas directly:
-
-```bash
-npm run seeder:atlas
-```
-
----
-
-## Deploy to Vercel (recommended flow)
-
-### 1) Push repository to GitHub
-
-### 2) Import project in Vercel
-
-- Framework preset: **Other** (vercel.json is used)
-- Root directory: repository root
-
-### 3) Set Vercel Environment Variables
-
-Set all backend vars in Vercel Project Settings → Environment Variables:
-
-- `NODE_ENV=production`
-- `DB_URI`
-- `JWT_SECRET`
-- `JWT_EXPIRATION`
-- `COOKIE_EXPIRATION`
-- `CLOUDINARY_CLOUD_NAME`
-- `CLOUDINARY_API_KEY`
-- `CLOUDINARY_API_SECRET`
-- `STRIPE_SECRET_KEY`
-- `STRIPE_PUBLISHABLE_KEY` (or legacy `STRIPE_API_KEY`)
-- `FRONTEND_URL=https://<your-vercel-domain>`
-- SMTP vars (if email features are used)
-
-### 4) Deploy
-
-Vercel will:
-
-- Build frontend using `frontend/package.json`
-- Serve backend from `api/index.js`
-- Route `/api/*` to Express app
-- Route non-API requests to frontend SPA
-
-### 5) Post-deploy checks
-
-- `https://<your-domain>/api/health`
-- Register/login flow
-- Protected routes
-- Stripe key endpoint `/api/v1/apikey`
-
----
-
-## CI/CD
-
-CI workflow is added at:
-
-`.github/workflows/ci.yml`
-
-It runs on push/PR to `main` and `master`:
-
-1. install root dependencies
-2. install frontend dependencies
-3. backend load check (`npm run check:backend`)
-4. frontend production build (`npm run build:frontend`)
-
-Recommended deployment model:
-
-- Keep Vercel Git Integration for automatic deploys
-- Use GitHub Actions CI as quality gate before merge
-
----
-
-## Free, Vercel-friendly data/storage services
-
-For your current architecture, best free stack is:
-
-1. **MongoDB Atlas (M0 Free Tier)**
-   - Directly compatible with Mongoose models
-   - Easiest migration path (no rewrite needed)
-
-2. **Cloudinary Free Tier**
-   - Already integrated for product/user images
-
-3. **Email (free options)**
-   - Brevo free tier or Resend free tier
-
-4. **Optional cache/session/rate-limit store**
-   - Upstash Redis free tier (Vercel friendly)
-
-### Suggested backend next steps (optional but recommended)
-
-- Add request rate limiting + brute-force protection for auth endpoints
-- Add input validation layer (e.g., Zod/Joi)
-- Add structured logging for production error tracing
-
----
-
-## Scripts
-
-Root scripts:
-
-- `npm run dev` – run backend in development mode
-- `npm run dev:atlas` – run backend in development mode using Atlas DB
-- `npm run prod` – run backend in production mode locally
-- `npm run seeder` – seed products into local DB
-- `npm run seeder:atlas` – seed products into Atlas DB
-- `npm run install:frontend` – install frontend deps
-- `npm run build:frontend` – build CRA frontend
-- `npm run check:backend` – lightweight backend load check
-- `npm run ci:check` – backend check + frontend build

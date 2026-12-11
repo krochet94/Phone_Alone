@@ -1,0 +1,26 @@
+class HttpError extends Error {
+  constructor(message, statusCode = 400) {
+    super(message);
+    this.statusCode = statusCode;
+  }
+}
+
+const notFound = (what) => new HttpError(`${what} not found`, 404);
+
+// Express 5 forwards rejected promises from handlers to this middleware.
+// eslint-disable-next-line no-unused-vars
+function errorHandler(err, req, res, next) {
+  const statusCode = err.statusCode || 500;
+  if (statusCode >= 500) {
+    console.error(err);
+  }
+  res.status(statusCode).json({
+    success: false,
+    message:
+      statusCode >= 500 && process.env.NODE_ENV === "production"
+        ? "Internal server error"
+        : err.message,
+  });
+}
+
+module.exports = { HttpError, notFound, errorHandler };

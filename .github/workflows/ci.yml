@@ -2,40 +2,43 @@ name: CI
 
 on:
   pull_request:
-    branches: [main, master]
+    branches: [main]
   push:
-    branches: [main, master]
+    branches: [main]
 
 jobs:
-  build-and-check:
+  test-and-build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
           cache-dependency-path: |
             package-lock.json
+            functions/package-lock.json
             frontend/package-lock.json
 
-      - name: Install root dependencies
-        run: npm ci
+      # The Firestore and Storage emulators run on the JVM.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
 
-      - name: Install frontend dependencies
-        run: npm run install:frontend
+      - name: Install
+        run: |
+          npm ci
+          npm ci --prefix functions
+          npm ci --prefix frontend
 
-      - name: Backend load check
-        run: npm run check:backend
-        env:
-          NODE_ENV: test
-          JWT_SECRET: ci_secret
-          JWT_EXPIRATION: 7d
-          COOKIE_EXPIRATION: 7
+      - name: Lint frontend
+        run: npm run lint
 
-      - name: Frontend build check
-        run: npm run build:frontend
+      - name: API tests (Firebase emulators)
+        run: npm test
+
+      - name: Build frontend
+        run: npm run build

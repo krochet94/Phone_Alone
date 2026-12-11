@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
 import {
@@ -352,7 +352,7 @@ const UpdateProduct = () => {
                     type="file"
                     name="product_images"
                     className="custom-file-input"
-                    inputId="customFile2"
+                    id="customFile2"
                     accept="images/*"
                     onChange={onChange}
                     multiple

@@ -1,0 +1,16 @@
+rules_version = '2';
+// Images are uploaded by the `api` Cloud Function (Admin SDK).
+// Clients may only read product images and avatars.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /products/{file} {
+      allow read: if true;
+    }
+    match /avatars/{file} {
+      allow read: if true;
+    }
+    match /{path=**} {
+      allow write: if false;
+    }
+  }
+}

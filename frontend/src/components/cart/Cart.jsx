@@ -1,6 +1,6 @@
 import React from "react";
 import MetaData from "../layouts/MetaData";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { addItemToCart, removeItemFromCart } from "../../actions/cartActions";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
