@@ -1,7 +1,8 @@
 import React from "react";
+// Bootstrap first so the app theme in App.css overrides it.
+import "bootstrap/dist/css/bootstrap.css";
 import ReactDOM from "react-dom/client";
 import App from "./App";
-import "bootstrap/dist/css/bootstrap.css";
 import "./App.css";
 import { Provider } from "react-redux";
 import "./lib/api";

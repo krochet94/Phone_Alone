@@ -47,7 +47,7 @@ export const getProducts = (
     dispatch({ type: ALL_PRODUCTS_REQUEST });
     let link = `/api/v1/products?keyword=${encodeURIComponent(keyword)}&page=${currentPage}&price[lte]=${price[1]}&price[gte]=${price[0]}&rating[gte]=${rating}&specs.memory[gte]=${memory}&specs.storage[gte]=${storage}`;
     if (brand) {
-      link = `/api/v1/products?keyword=${encodeURIComponent(keyword)}&page=${currentPage}&price[lte]=${price[1]}&price[gte]=${price[0]}&brand=${brand}&rating[gte]=${rating}&specs.memory[gte]=${memory}&specs.storage[gte]=${storage}`;
+      link = `/api/v1/products?keyword=${encodeURIComponent(keyword)}&page=${currentPage}&price[lte]=${price[1]}&price[gte]=${price[0]}&brand=${encodeURIComponent(brand)}&rating[gte]=${rating}&specs.memory[gte]=${memory}&specs.storage[gte]=${storage}`;
     }
     const { data } = await axios.get(link);
     dispatch({

@@ -59,7 +59,11 @@ const ListOrders = () => {
             <p style={{ color: "red" }}>{order.orderStatus}</p>
           ),
         actions: (
-          <Link to={`/order/${order._id}`} className="btn btn-primary">
+          <Link
+            to={`/order/${order._id}`}
+            className="btn btn-primary"
+            aria-label={`View order ${order._id}`}
+          >
             <FontAwesomeIcon icon={faEye} />
           </Link>
         ),

@@ -61,6 +61,7 @@ const ProductReviews = () => {
           <>
             <button
               className="btn btn-danger py-1 px-2 ms-2"
+              aria-label={`Delete review by ${review.name}`}
               onClick={() => {
                 if (
                   window.confirm("Are you sure you want to delete this review?")

@@ -10,6 +10,12 @@ const vendor = (name, pattern) => ({ name, test: pattern });
 
 export default defineConfig({
   plugins: [react()],
+  test: {
+    environment: "jsdom",
+    setupFiles: ["./src/test/setup.js"],
+    css: false,
+    restoreMocks: true,
+  },
   server: {
     port: 5173,
     proxy: {

@@ -5,7 +5,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { addItemToCart, removeItemFromCart } from "../../actions/cartActions";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
-import "../../App.css";
+import QuantityStepper from "../layouts/QuantityStepper";
+import { formatPrice, plural } from "../../lib/format";
 
 const Cart = () => {
   const dispatch = useDispatch();
@@ -42,129 +43,79 @@ const Cart = () => {
   return (
     <>
       <MetaData title="Your Cart" />
-      <div className="container container-fluid">
+      <div className="container page">
         {cartItems.length === 0 ? (
-          <h2 className="mt-5">Cart is empty</h2>
+          <div className="empty-state">
+            <h1 className="page-title">Your cart is empty</h1>
+            <p className="text-muted">Browse the catalog and add a phone to get started.</p>
+            <Link to="/" className="btn btn-primary">
+              Shop phones
+            </Link>
+          </div>
         ) : (
           <>
-            <h2 className="mt-5">
-              Your Cart: 
-              {cartItems.length <= 1 ? (
-                <b>{cartItems.length} item</b>
-              ) : (
-                <b>{cartItems.length} items</b>
-              )}
-            </h2>
-            <div className="row d-flex justify-content-around my-4">
+            <h1 className="page-title">
+              Your cart <span className="text-muted fs-5">({plural(cartItems.length, "item")})</span>
+            </h1>
+            <div className="row g-4">
               <div className="col-12 col-lg-8">
-                {cartItems.map((item) => (
-                  <>
-                    <hr />
-                    <div className="cart-item" key={item.product}>
-                      <div className="row">
-                        <div className="col-4 col-lg-3">
-                          <img
-                            src={item.image}
-                            alt={item.name}
-                            height="90"
-                            width="115"
-                          />
-                        </div>
-
-                        <div className="col-5 col-lg-3">
-                          <Link to={`/product/${item.product}`}>
-                            {item.name}
-                          </Link>
-                        </div>
-
-                        <div className="col-4 col-lg-2 mt-4 mt-lg-0">
-                          <p id="card_item_price">${item.price}</p>
-                        </div>
-
-                        <div className="col-4 col-lg-3 mt-4 mt-lg-0">
-                          <div className="stockCounter d-inline">
-                            <span
-                              className="btn btn-danger minus"
-                              onClick={() =>
-                                decQuantity(item.product, item.quantity)
-                              }
-                            >
-                              -
-                            </span>
-                            <input
-                              type="number"
-                              className="form-control count d-inline"
-                              style={{ backgroundColor: "white" }}
-                              value={item.quantity}
-                              readOnly
-                            />
-
-                            <span
-                              className="btn btn-primary plus"
-                              onClick={() =>
-                                incQuantity(
-                                  item.product,
-                                  item.quantity,
-                                  item.stock
-                                )
-                              }
-                            >
-                              +
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="col-4 col-lg-1 mt-4 mt-lg-0">
-                          <FontAwesomeIcon
-                            icon={faTrash}
-                            id="delete_cart_item"
-                            className="btn btn-danger"
-                            onClick={() => {
-                              if (
-                                window.confirm(
-                                  "Are you sure you want to delete this item?"
-                                )
-                              ) {
-                                removeCartItemHandler(item.product);
-                              }
-                            }}
-                          />
-                        </div>
+                <ul className="list-unstyled cart-list">
+                  {cartItems.map((item) => (
+                    <li className="cart-item surface" key={item.product}>
+                      <img src={item.image} alt={item.name} className="cart-item-image" />
+                      <div className="cart-item-info">
+                        <Link to={`/product/${item.product}`} className="cart-item-name">
+                          {item.name}
+                        </Link>
+                        <p className="cart-item-price">{formatPrice(item.price)}</p>
                       </div>
-                    </div>
-                    <hr />
-                  </>
-                ))}
+                      <QuantityStepper
+                        value={item.quantity}
+                        max={item.stock}
+                        label={`Quantity of ${item.name}`}
+                        onDecrease={() => decQuantity(item.product, item.quantity)}
+                        onIncrease={() => incQuantity(item.product, item.quantity, item.stock)}
+                      />
+                      <button
+                        type="button"
+                        id="delete_cart_item"
+                        className="btn btn-link"
+                        aria-label={`Remove ${item.name} from cart`}
+                        onClick={() => {
+                          if (window.confirm("Remove this item from your cart?")) {
+                            removeCartItemHandler(item.product);
+                          }
+                        }}
+                      >
+                        <FontAwesomeIcon icon={faTrash} />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div className="col-12 col-lg-3 my-4">
-                <div id="order_summary">
-                  <h4>Order Summary</h4>
-                  <hr />
-                  <p>
-                    Subtotal:{" "}
-                    <span className="order-summary-values">
-                      {totalUnits <= 1 ? (
-                        <>{totalUnits} Unit</>
-                      ) : (
-                        <>{totalUnits} Units</>
-                      )}
-                    </span>
-                  </p>
-                  <p>
-                    Est. total:{" "}
-                    <span className="order-summary-values">${itemsPrice}</span>
-                  </p>
-
-                  <hr />
+              <div className="col-12 col-lg-4">
+                <section id="order_summary" className="surface" aria-labelledby="summary_heading">
+                  <h2 id="summary_heading" className="h5">Order summary</h2>
+                  <dl className="summary-list">
+                    <div>
+                      <dt>Units</dt>
+                      <dd>{totalUnits}</dd>
+                    </div>
+                    <div className="summary-total">
+                      <dt>Estimated total</dt>
+                      <dd>{formatPrice(itemsPrice)}</dd>
+                    </div>
+                  </dl>
                   <button
+                    type="button"
                     id="checkout_btn"
                     className="btn btn-primary w-100"
                     onClick={checkoutHandler}
                   >
                     Check out
                   </button>
-                </div>
+                </section>
               </div>
             </div>
           </>

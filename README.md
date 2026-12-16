@@ -15,7 +15,7 @@ Version 2 (2026) is a rebuild of my 2022 MERN project on **React 19 + Firebase**
 | Files | Cloud Storage for Firebase (product images, avatars) |
 | Payments | Stripe PaymentIntents (test mode) |
 | Hosting | Firebase Hosting, `/api/**` rewritten to the `api` function |
-| Quality | Vitest + Supertest against the Firebase Emulator Suite, ESLint, GitHub Actions |
+| Quality | Vitest + Supertest against the Firebase Emulator Suite, Vitest + React Testing Library + axe-core, ESLint, GitHub Actions |
 
 ## Architecture
 
@@ -65,9 +65,17 @@ If the functions emulator reports "Timeout after 10000" on first start, save any
 ## Tests
 
 ```bash
-npm test     # starts the emulators, runs the API suite, shuts them down
+npm run test:frontend   # Vitest + React Testing Library + axe-core, no emulators needed
+npm test                # starts the emulators, runs the API suite, shuts them down
 npm run lint
 ```
+
+The frontend suite covers:
+- the catalog: cards, API-driven brand filter, rating filter, search, empty state
+- the cart: quantities, totals, removal, the sign-in redirect
+- login with Firebase Auth mocked, the error messages and the route guards
+- the shipping form, the header and search, and the axios auth interceptor
+- an automated accessibility scan (axe-core) of every page it renders
 
 The API suite covers:
 - catalog filtering
@@ -76,7 +84,7 @@ The API suite covers:
 - image upload to Storage
 - the checkout flow with a fake Stripe client: server pricing, the unpaid-intent rejection, the amount-mismatch rejection, duplicate-payment protection, the stock check and order privacy
 
-CI runs lint, tests and the production build on every push and PR to `main`.
+CI runs lint, both test suites and the production build on every push and PR to `main`.
 
 ## Deploy (Firebase Blaze plan)
 
@@ -99,7 +107,8 @@ CI runs lint, tests and the production build on every push and PR to `main`.
 
 ```
 frontend/            React app (Vite)
-  src/lib/           Firebase client, axios auth interceptor, error messages
+  src/lib/           Firebase client, axios auth interceptor, error messages, formatting
+  src/test/          Vitest + Testing Library + axe suites
 functions/           Cloud Function `api`
   src/routes/        products, users, orders + payments
   src/lib/           pricing, catalog query, validation, storage helpers

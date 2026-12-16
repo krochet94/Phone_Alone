@@ -12,11 +12,11 @@ const Shipping = () => {
   const navigate = useNavigate();
   const countryList = Object.values(countries);
   const { shippingInfo } = useSelector((state) => state.cart);
-  const [address, setAddress] = useState(shippingInfo.address);
-  const [city, setCity] = useState(shippingInfo.city);
-  const [postalCode, setPostalCode] = useState(shippingInfo.postalCode);
-  const [phoneNo, setPhoneNo] = useState(shippingInfo.phoneNo);
-  const [country, setCountry] = useState(shippingInfo.country);
+  const [address, setAddress] = useState(shippingInfo.address ?? "");
+  const [city, setCity] = useState(shippingInfo.city ?? "");
+  const [postalCode, setPostalCode] = useState(shippingInfo.postalCode ?? "");
+  const [phoneNo, setPhoneNo] = useState(shippingInfo.phoneNo ?? "");
+  const [country, setCountry] = useState(shippingInfo.country ?? "");
 
   const submitHandler = (e) => {
     e.preventDefault();
@@ -59,7 +59,7 @@ const Shipping = () => {
             <div className="form-group">
               <label htmlFor="phone_field">Phone No</label>
               <input
-                type="phone"
+                type="tel"
                 id="phone_field"
                 className="form-control"
                 value={phoneNo}
@@ -84,11 +84,14 @@ const Shipping = () => {
               <label htmlFor="country_field">Country</label>
               <select
                 id="country_field"
-                className="form-control"
+                className="form-select"
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
                 required
               >
+                <option value="" disabled>
+                  Select a country
+                </option>
                 {countryList.map((country) => (
                   <option key={country.name} value={country.name}>
                     {country.name}

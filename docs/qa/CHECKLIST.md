@@ -1,0 +1,173 @@
+# PhoneAlone QA checklist
+
+The one list of manual checks. Check IDs are stable: never renumber. Add new checks at the end of a section (`3.7`) or with a letter (`3.4a`).
+
+## How to read a check
+
+```
+### 3.4 <name> · agent
+Where: <page / account / test data> · Needs: <precondition>
+1. step
+Expect: exact result
+```
+
+- **Tags**
+  - `agent`: Codex runs it (see `AGENTS.md`).
+  - `quick`: Claude checks it right after building (under ~5 min). Codex may also run it in a full regression.
+  - `human`: the owner only: real devices/printers, real accounts or money, anything that needs a password typed, cloud dashboards, judgement calls.
+- **Needs:** a precondition. **Blocked:** can't run now; the reason is given.
+- All typed test data starts with `QA-TEST`.
+- Default setup for every check: emulators running, `npm run seed` done, `npm run dev` at http://localhost:5173, browser window at least 1280 px wide unless the check says otherwise.
+
+---
+
+## 1. Catalog and filters
+
+### 1.1 Home shows the catalog · quick
+Where: `/` signed out
+1. Open `/`.
+Expect: header (logo, search box, "Cart" with a count, "Log in"), green "Find your next phone" banner, a Filters panel on the left, "Latest phones" with "11 found", and 8 product cards (brand, name, stars, review count, price like `$1,170.00`). Pagination with page 2 below the cards.
+
+### 1.2 Brand filter comes from the API · agent
+Where: `/`
+1. Open the Brand dropdown.
+2. Pick "Apple".
+Expect: step 1 lists "All brands" then only brands that have phones (Samsung, Apple, Huawei, Xiaomi, Oppo, Vivo, Realme, Poco, Infinix; no Motorola, LG, Sony…). After step 2: "2 found", both cards are Apple. A "Clear all" link appears next to "Filters".
+
+### 1.3 Rating filter uses 0–5 stars · agent
+Where: `/`
+1. Set Minimum rating to "4+ stars".
+Expect: only phones with 4 or 5 stars show (seed: Apple iPhone 13 Pro, Xiaomi 11T Pro, Realme 9 5G Speed). Before the fix this showed nothing.
+
+### 1.4 Clear filters · agent
+Where: `/`
+1. Set Brand "Apple", Minimum memory (RAM) "64 GB+".
+2. Click "Clear filters" in the empty-results box.
+Expect: after step 1 the list says "No phones match these filters." with a "Clear filters" button. After step 2 all filters are back to Any/All and "11 found" shows.
+
+### 1.5 Search · agent
+Where: header search box
+1. Type `galaxy`, press Enter.
+2. Clear the box, press Enter.
+Expect: step 1 goes to `/search/galaxy`, heading `Results for "galaxy"`, only Galaxy phones. Step 2 returns to `/`.
+
+### 1.6 Dead session does not break the catalog · agent
+Where: `/` · Needs: sign in as the demo shopper, then stop and restart the emulators and re-run `npm run seed` (the browser keeps the old session).
+1. Reload `/`.
+2. Pick Brand "Apple".
+Expect: the catalog loads and the Apple filter shows 2 phones. The header shows "Log in" (the dead session was dropped). Before the fix every API call silently failed and the list showed "0 found".
+
+## 2. Product page and reviews
+
+### 2.1 Product details · agent
+Where: `/` → click "Apple iPhone 13 Pro"
+Expect: title, "Brand: Apple", 5 filled stars with "(1 review)", image carousel, price `$1,170.00`, specs with units (Memory "8 GB", Storage "128 GB", Display `6.1"`), "In Stock", "Sold by: …" shows a shop name, and a "Customer reviews" section with the demo shopper's 5-star review drawn as 5 full stars.
+
+### 2.2 Quantity stepper · agent
+Where: product page of a phone with stock ≥ 2
+1. Check the "−" button.
+2. Press "+" until it stops.
+Expect: "−" is disabled at 1. "+" becomes disabled when the count equals the stock. Both work with Tab + Enter/Space.
+
+### 2.3 Write a review with the keyboard · agent
+Where: product page · Needs: signed in as the demo shopper
+1. Click "Submit Your Review".
+2. Using only the keyboard, tab to the stars, use the arrow keys to choose 4 stars, tab to "Your review", type `QA-TEST review`, tab to "Submit", press Enter.
+Expect: "Submit" stays disabled until a star is chosen. A focus ring is visible on the stars. After submit: toast "Review posted successfully" and the review appears under "Customer reviews" with 4 stars.
+
+## 3. Cart and checkout
+
+### 3.1 Add to cart and edit quantities · agent
+Where: product page → `/cart`
+1. On a product page set quantity 2, click "Add to Cart".
+2. Open the cart.
+3. Press "+" once, then "−" once.
+Expect: header shows "Cart" with count 1. The cart row shows the product, its price, quantity 2 and the order summary "Units 2" with the right total (for example `$2,340.00` for the iPhone 13 Pro). "+" makes it 3 and updates the total, "−" back to 2. A reload keeps the cart.
+
+### 3.2 Remove from cart · agent
+Where: `/cart` with one item
+1. Click the trash button, accept the confirm dialog.
+Expect: "Your cart is empty" and a "Shop phones" button that goes to `/`. Header count 0.
+
+### 3.3 Checkout sign-in redirect and steps · agent
+Where: `/cart` with an item, signed out · Needs: demo shopper sign-in (see AGENTS.md rule 3)
+1. Click "Check out", sign in.
+Expect: you land on `/shipping` (not `/`). The step bar shows 1 Shipping (current, green), 2 Confirm order, 3 Payment (grey).
+
+### 3.4 Shipping requires a country · agent
+Where: `/shipping`
+1. Fill Address `QA-TEST 1 Main St`, City `Manila`, Phone No `09170000000`, Postal Code `1000`, leave Country on "Select a country", click "CONTINUE".
+2. Choose "Philippines", click "CONTINUE".
+Expect: step 1 is blocked by the browser's required-field message on Country. Step 2 goes to `/order/confirm` and the address line ends in ", Philippines" (it used to end in "undefined").
+
+### 3.5 Step bar links · agent
+Where: `/order/confirm`
+1. Click "Shipping" in the step bar.
+Expect: goes to `/shipping` with the saved values filled in. On `/payment`, "Confirm order" in the step bar goes to `/order/confirm` (it used to point at a misspelled URL).
+
+### 3.6 Payments not configured · quick
+Where: `/order/confirm` → "Proceed to Payment"
+Expect: "Payments are not configured" page. No card form. (A real Stripe test payment is a `human` check: 3.7.)
+
+### 3.7 Real Stripe test payment · human
+Blocked: needs Stripe test keys from the owner (README → Run it locally).
+
+## 4. Accounts
+
+### 4.1 Log in, log out · agent
+Where: `/login` · Needs: demo shopper sign-in
+1. Sign in.
+2. Open the account menu (your name, top right), click "Log out".
+3. Reload the page.
+Expect: after step 1 the header shows the avatar and name. After step 2 a "Logged out" toast and the header shows "Log in". After step 3 you are still signed out. (Claude saw one logout click that did not sign out during the 2026-12-16 smoke run, then could not reproduce it: try it 3 times.)
+
+### 4.2 Wrong password message · agent
+Where: `/login`
+1. Enter `qa-test-1@phonealone.test` and any wrong password, submit.
+Expect: toast "Invalid email or password"; you stay on the form.
+
+### 4.3 Protected and admin pages · agent
+1. Signed out, open `/me`.
+2. Signed in as the demo shopper, open `/dashboard`.
+Expect: step 1 goes to `/login`. Step 2 goes to `/` (not the dashboard).
+
+## 5. Admin
+
+### 5.1 Dashboard · agent
+Where: `/dashboard` · Needs: demo admin sign-in
+Expect: dark sidebar (Dashboard, Products ▾, Orders, Users, Reviews), cards: Total Amount, Products 11, Orders, Users 2, Out of Stock 1. Text on the yellow and light-blue cards is dark and readable. No site footer on admin pages.
+
+### 5.2 Sidebar products menu with the keyboard · agent
+Where: `/dashboard`
+1. Tab to "Products", press Enter, then Enter again.
+Expect: the first Enter opens "All" and "Create" below it, the second closes them. The URL does not change.
+
+### 5.3 Brand list in the product forms · agent
+Where: `/admin/product` (Create) and edit page of any product
+Expect: the Brand dropdown lists all 17 brands the API accepts, ending in "Others". On the edit page the product's current brand is selected.
+
+### 5.4 Create a product · agent
+Where: `/admin/product`
+1. Fill name `QA-TEST Phone`, price 99, brand "Others", specs, stock 3, seller `QA-TEST`, choose one image file from `frontend/public/images/`, submit.
+2. Delete `QA-TEST Phone` from `/admin/products` afterwards (rule 6).
+Expect: the file picker only offers images. The product appears in the list and on `/`. The icon-only edit and delete buttons in the table read as "Edit QA-TEST Phone" and "Delete QA-TEST Phone" in an accessibility snapshot.
+
+## 6. Look, layout and accessibility
+
+### 6.1 Mobile layout · agent
+Where: `/`, `/product/<id>`, `/cart` at 375 × 812
+Expect: no sideways scrolling. Header: logo and cart/login on the first row, search on its own row. Filters stack above the products. Cards are one per row. Cart rows wrap without overlapping.
+
+### 6.2 Keyboard only · agent
+Where: `/`
+1. Press Tab once on page load.
+2. Press Enter.
+3. Keep tabbing through the header, filters and the first product cards.
+Expect: step 1 shows a "Skip to content" link. Step 2 moves focus to the main content. Every focused element has a visible green focus ring. Each product card is a single tab stop (its title link) and Enter opens the product.
+
+### 6.3 Screen-reader names · agent
+Where: any page (use the accessibility snapshot)
+Expect: cart link reads "Cart, N items"; search box "Search phones"; search button "Search"; star ratings "Rated X out of 5"; quantity buttons "Increase/Decrease quantity …"; the checkout bar is a "Checkout progress" navigation with the current step marked.
+
+### 6.4 Overall look · human
+The owner's judgement: does the refreshed design (dark header, green brand colour, card grid) look like a portfolio-quality store on desktop and phone?

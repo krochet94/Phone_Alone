@@ -7,7 +7,7 @@ const AdminRoute = () => {
   return (
     <>
       {loading === false &&
-        (user.role !== "admin" ? <Navigate to="/" /> : <Outlet />)}
+        (user?.role !== "admin" ? <Navigate to="/" /> : <Outlet />)}
     </>
   );
 };

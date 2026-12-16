@@ -1,31 +1,20 @@
 import React from "react";
-import "../../App.css";
+import Rating from "../layouts/Rating";
 
-const ListReviews = ({ reviews }) => {
-  return (
-    <>
-      <div className="container container-fluid mt-5">
-        <div className="reviews w-90">
-          <h3>Other's Reviews:</h3>
-          <hr />
-          {reviews &&
-            reviews.map((review) => (
-              <div className="review-card my-3" key={review._id}>
-                <div className="rating-outer">
-                  <div
-                    className="rating-inner"
-                    style={{ width: `${review.rating * 5}%` }}
-                  ></div>
-                </div>
-                <p className="review_user">by {review.name}</p>
-                <p className="review_comment">{review.comment}</p>
-                <hr />
-              </div>
-            ))}
-        </div>
-      </div>
-    </>
-  );
-};
+const ListReviews = ({ reviews }) => (
+  <section className="mt-5" aria-labelledby="reviews_heading">
+    <h2 id="reviews_heading" className="h4">Customer reviews</h2>
+    <ul className="list-unstyled">
+      {reviews &&
+        reviews.map((review) => (
+          <li className="review-card surface my-3" key={review._id}>
+            <Rating value={review.rating} />
+            <p className="review_user">by {review.name}</p>
+            <p className="review_comment mb-0">{review.comment}</p>
+          </li>
+        ))}
+    </ul>
+  </section>
+);
 
 export default ListReviews;

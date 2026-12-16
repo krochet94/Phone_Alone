@@ -1,52 +1,39 @@
 import React from "react";
 import { Link } from "react-router";
-import "../../App.css";
 
-const CheckoutSteps = ({ shipping, confirmOrder, payment }) => {
+const STEPS = [
+  { key: "shipping", label: "Shipping", to: "/shipping" },
+  { key: "confirmOrder", label: "Confirm order", to: "/order/confirm" },
+  { key: "payment", label: "Payment", to: "/payment" },
+];
+
+// Steps already reached are links; the last reached step is the current one.
+const CheckoutSteps = (props) => {
+  const reached = STEPS.filter((step) => props[step.key]);
+  const current = reached.at(-1)?.key;
+
   return (
-    <div className="checkout-progress d-flex justify-content-center mt-5">
-      {shipping ? (
-        <Link to="/shipping" className="float-end">
-          <div className="triangle2-active"></div>
-          <div className="step active-step">Shipping</div>
-          <div className="triangle-active"></div>
-        </Link>
-      ) : (
-        <Link to="" disabled>
-          <div className="triangle2-incomplete"></div>
-          <div className="step incomplete">Shipping</div>
-          <div className="triangle-incomplete"></div>
-        </Link>
-      )}
-
-      {confirmOrder ? (
-        <Link to="/order/comfirm" className="float-end">
-          <div className="triangle2-active"></div>
-          <div className="step active-step">Confirm Order</div>
-          <div className="triangle-active"></div>
-        </Link>
-      ) : (
-        <Link to="" disabled>
-          <div className="triangle2-incomplete"></div>
-          <div className="step incomplete">Confirm Order</div>
-          <div className="triangle-incomplete"></div>
-        </Link>
-      )}
-
-      {payment ? (
-        <Link to="/payment" className="float-end">
-          <div className="triangle2-active"></div>
-          <div className="step active-step">Payment</div>
-          <div className="triangle-active"></div>
-        </Link>
-      ) : (
-        <Link to="" disabled>
-          <div className="triangle2-incomplete"></div>
-          <div className="step incomplete">Payment</div>
-          <div className="triangle-incomplete"></div>
-        </Link>
-      )}
-    </div>
+    <nav aria-label="Checkout progress" className="checkout-progress">
+      <ol>
+        {STEPS.map((step, index) => {
+          const done = Boolean(props[step.key]);
+          const isCurrent = step.key === current;
+          const className = `step ${isCurrent ? "step-current" : done ? "step-done" : "step-todo"}`;
+          return (
+            <li key={step.key} className={className}>
+              <span className="step-number" aria-hidden="true">
+                {index + 1}
+              </span>
+              {done && !isCurrent ? (
+                <Link to={step.to}>{step.label}</Link>
+              ) : (
+                <span aria-current={isCurrent ? "step" : undefined}>{step.label}</span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 };
 

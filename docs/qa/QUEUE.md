@@ -1,0 +1,20 @@
+# QA queue
+
+Codex: take the first `todo` line, set it to `running`, run its checks (`CHECKLIST.md`), then set `done → reports/<file>.md`. Re-test `fixed` findings before any line.
+Claude: after building, add a line at the end of **Next** with the new/changed check IDs and the commit. Don't reorder lines Codex is running.
+
+Format: `- [status] Q<n> · <checks> · built in <commit> · <note>`
+Status: `todo` · `running` · `done → reports/…` · `blocked: <why>`
+
+## Next
+
+- [todo] Q1 · 1.1–1.6, 2.1–2.3, 3.1–3.6, 4.1–4.3, 5.1–5.4, 6.1–6.3 · built in revamp after ad8416d (uncommitted until Carl commits; use the hash he commits) · portfolio pass: UI refresh, a11y, brands API, rating/country/session fixes. 4.1: try logout 3 times.
+
+## Blocked (needs the owner first)
+
+- [blocked: needs Stripe test keys] 3.7 real Stripe test payment
+
+## Owner only (`human`)
+
+- 3.7 Stripe test payment once keys are in `functions/.secret.local` and `frontend/.env.development.local`
+- 6.4 overall look on desktop and phone

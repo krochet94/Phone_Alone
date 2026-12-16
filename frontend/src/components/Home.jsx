@@ -17,26 +17,6 @@ const MAX_PRICE = 2000;
 const Home = () => {
   const dispatch = useDispatch();
   const { keyword = "" } = useParams(); // from /search/:keyword
-  const brands = [
-    "-",
-    "Samsung",
-    "Apple",
-    "Huawei",
-    "Xiaomi",
-    "Oppo",
-    "Vivo",
-    "Motorola",
-    "Lenovo",
-    "LG",
-    "Asus",
-    "Realme",
-    "Sony",
-    "ZTE",
-    "Nokia",
-    "Poco",
-    "Infinix",
-    "Others",
-  ];
 
   const [currentPage, setCurrentPage] = useState(1);
   const [price, setPrice] = useState([1, MAX_PRICE]);
@@ -52,11 +32,12 @@ const Home = () => {
     productCount,
     resPerPage,
     filteredProductCount,
+    brands = [],
   } = useSelector((state) => state.products);
 
   const reset = () => {
     setBrand("");
-    //setPrice([1, 100000]);
+    setPrice([1, MAX_PRICE]);
     setRating(0);
     setMemory(0);
     setStorage(0);
@@ -81,10 +62,10 @@ const Home = () => {
     dispatch(getProducts(keyword, currentPage, price, brand, rating, memory, storage));
   }, [dispatch, keyword, currentPage, price, brand, rating, memory, storage]);
 
-  let count = productCount;
-  if (keyword) {
-    count = filteredProductCount;
-  }
+  const filtersActive =
+    brand !== "" || Number(rating) > 0 || Number(memory) > 0 || Number(storage) > 0 ||
+    price[0] !== 1 || price[1] !== MAX_PRICE;
+  const count = keyword || filtersActive ? filteredProductCount : productCount;
 
   const totalPages = Math.ceil(count / resPerPage);
   const maxVisiblePages = 5;
@@ -100,172 +81,148 @@ const Home = () => {
     pages.push(page);
   }
 
+  const selectNumber = (setter) => (e) => setter(Number(e.target.value));
+
   return (
     <>
-      {loading ? (
-        <Loader />
-      ) : (
-        <div className="container">
-          <MetaData title={"Buy Smartphone Online"} />
-          <h1 id="products_heading">Latest Products</h1>
-          <section id="products" className="container mt-5">
-            <div className="row">
-              {keyword !== "" ? (
-                <>
-                  <div className="col-6 col-md-3 my-5">
-                    <div className="px-3">
-                      <Slider
-                        range
-                        marks={{ 1: "$1", [MAX_PRICE]: "$" + MAX_PRICE.toLocaleString() }}
-                        min={1}
-                        max={MAX_PRICE}
-                        value={price}
-                        onChange={(value) => setPrice(value)}
-                        ariaLabelForHandle={["Minimum price", "Maximum price"]}
-                      />
-                      <p className="text-center small mt-4 mb-0">
-                        ${price[0].toLocaleString()} to ${price[1].toLocaleString()}
-                      </p>
+      <MetaData title={keyword ? `Results for "${keyword}"` : "Buy Smartphone Online"} />
+      {!keyword && (
+        <section className="hero">
+          <div className="container">
+            <h1>Find your next phone</h1>
+            <p>Compare specs, read reviews and check out securely with Stripe.</p>
+          </div>
+        </section>
+      )}
+      <div className="container page">
+        <div className="row g-4">
+          <aside className="col-12 col-md-4 col-lg-3" aria-labelledby="filters_heading">
+            <div className="filters surface">
+              <div className="d-flex justify-content-between align-items-center mb-3">
+                <h2 id="filters_heading" className="h6 mb-0">Filters</h2>
+                {filtersActive && (
+                  <button type="button" className="btn btn-link btn-sm p-0" onClick={reset}>
+                    Clear all
+                  </button>
+                )}
+              </div>
 
-                      <hr className="mt-5" />
-                      <div className="mx-1 my-3">
-                        <h4 className="mb-2">Brand</h4>
-                        <select
-                          className="form-control"
-                          id="category_field"
-                          value={brand}
-                          onChange={(e) =>
-                            e.target.value === "-"
-                              ? setBrand("")
-                              : setBrand(e.target.value)
-                          }
-                        >
-                          {brands.map((brand) =>
-                            brand === "-" ? (
-                              <option key={brand} value={brand}>
-                                {brand}
-                              </option>
-                            ) : (
-                              <option key={brand} value={brand}>
-                                {brand}
-                              </option>
-                            )
-                          )}
-                        </select>
-                      </div>
+              <fieldset className="filter-group">
+                <legend className="filter-label">Price</legend>
+                <div className="px-2">
+                  <Slider
+                    range
+                    min={1}
+                    max={MAX_PRICE}
+                    value={price}
+                    onChange={(value) => setPrice(value)}
+                    ariaLabelForHandle={["Minimum price", "Maximum price"]}
+                  />
+                </div>
+                <p className="small text-muted mt-2 mb-0">
+                  ${price[0].toLocaleString()} to ${price[1].toLocaleString()}
+                </p>
+              </fieldset>
 
-                      <hr />
-                      <div className="mt-3 w-100">
-                        <h4 className="mb-3">Rating</h4>
-                        <div className="d-flex align-items-center h-100 justify-content-center">
-                          <p className="h4">&ge;</p>
-                          <select
-                            className="form-control mx-3"
-                            id="category_field"
-                            value={rating}
-                            onChange={(e) => setRating(e.target.value)}
-                          >
-                            {[0, 1, 2, 3, 4, 5].map((star) =>
-                              star === 0 ? (
-                                <option key={star} value={0}>
-                                  {star}
-                                </option>
-                              ) : (
-                                <option key={star} value={star * 2}>
-                                  {star}
-                                </option>
-                              )
-                            )}
-                          </select>
-                          <p className="text-warning h4">&#9733;</p>
-                        </div>
-                      </div>
+              <div className="filter-group">
+                <label htmlFor="brand_filter" className="filter-label">Brand</label>
+                <select
+                  className="form-select"
+                  id="brand_filter"
+                  value={brand}
+                  onChange={(e) => setBrand(e.target.value)}
+                >
+                  <option value="">All brands</option>
+                  {brands.map((name) => (
+                    <option key={name} value={name}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-                      <hr />
-                      <div className="mt-3 w-100">
-                        <h4 className="mb-3">Memory</h4>
-                        <div className="d-flex align-items-center h-100 justify-content-center">
-                          <p className="h4">&ge;</p>
-                          <select
-                            className="form-control mx-3"
-                            value={memory}
-                            onChange={(e) =>
-                              e.target.value === "-"
-                                ? setMemory(0)
-                                : setMemory(e.target.value)
-                            }
-                          >
-                            {["-", 1, 2, 4, 8, 16, 32, 64].map((ram) =>
-                              ram === "-" ? (
-                                <option key={ram} value={ram}>
-                                  {ram}
-                                </option>
-                              ) : (
-                                <option key={ram} value={ram}>
-                                  {ram}
-                                </option>
-                              )
-                            )}
-                          </select>
-                          <p className="h5">GB</p>
-                        </div>
+              <div className="filter-group">
+                <label htmlFor="rating_filter" className="filter-label">Minimum rating</label>
+                <select
+                  className="form-select"
+                  id="rating_filter"
+                  value={rating}
+                  onChange={selectNumber(setRating)}
+                >
+                  <option value={0}>Any rating</option>
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <option key={star} value={star}>
+                      {star === 5 ? "5 stars" : `${star}+ stars`}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-                        <h4 className="mb-3 mt-3">Storage</h4>
-                        <div className="d-flex align-items-center h-100 justify-content-center">
-                          <p className="h4">&ge;</p>
-                          <select
-                            className="form-control mx-3"
-                            value={storage}
-                            onChange={(e) =>
-                              e.target.value === "-"
-                                ? setStorage(0)
-                                : setStorage(e.target.value)
-                            }
-                          >
-                            {["-", 8, 16, 32, 64, 128, 256, 512, 1024].map(
-                              (rom) =>
-                                rom === "-" ? (
-                                  <option key={rom} value={rom}>
-                                    {rom}
-                                  </option>
-                                ) : (
-                                  <option key={rom} value={rom}>
-                                    {rom}
-                                  </option>
-                                )
-                            )}
-                          </select>
-                          <p className="h5">GB</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="col-6 col-md-9">
-                    <div className="row">
-                      {products &&
-                        products.map((product) => (
-                          <Product
-                            key={product._id}
-                            product={product}
-                            col={4}
-                          />
-                        ))}
-                    </div>
-                  </div>
-                </>
-              ) : (
-                /* home */
-                products &&
-                products.map((product) => (
-                  <Product key={product._id} product={product} col={3} />
-                ))
-              )}
+              <div className="filter-group">
+                <label htmlFor="memory_filter" className="filter-label">Minimum memory (RAM)</label>
+                <select
+                  className="form-select"
+                  id="memory_filter"
+                  value={memory}
+                  onChange={selectNumber(setMemory)}
+                >
+                  <option value={0}>Any</option>
+                  {[1, 2, 4, 8, 16, 32, 64].map((ram) => (
+                    <option key={ram} value={ram}>
+                      {ram} GB+
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="filter-group mb-0">
+                <label htmlFor="storage_filter" className="filter-label">Minimum storage</label>
+                <select
+                  className="form-select"
+                  id="storage_filter"
+                  value={storage}
+                  onChange={selectNumber(setStorage)}
+                >
+                  <option value={0}>Any</option>
+                  {[8, 16, 32, 64, 128, 256, 512, 1024].map((rom) => (
+                    <option key={rom} value={rom}>
+                      {rom >= 1024 ? `${rom / 1024} TB+` : `${rom} GB+`}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
-          </section>
+          </aside>
 
-          {/* pagination function  */}
-          {resPerPage < count && (
-            <div className="d-flex justify-content-center mt-5">
+          <section className="col-12 col-md-8 col-lg-9" aria-labelledby="products_heading">
+            <div className="d-flex justify-content-between align-items-baseline mb-3">
+              <h2 id="products_heading" className="h4 mb-0">
+                {keyword ? <>Results for &ldquo;{keyword}&rdquo;</> : "Latest phones"}
+              </h2>
+              {!loading && <p className="text-muted small mb-0">{count ?? 0} found</p>}
+            </div>
+
+            {loading ? (
+              <Loader />
+            ) : products && products.length > 0 ? (
+              <ul id="products" className="list-unstyled row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3">
+                {products.map((product) => (
+                  <Product key={product._id} product={product} />
+                ))}
+              </ul>
+            ) : (
+              <div className="empty-state surface">
+                <p className="mb-2">No phones match these filters.</p>
+                {filtersActive && (
+                  <button type="button" className="btn btn-outline-primary btn-sm" onClick={reset}>
+                    Clear filters
+                  </button>
+                )}
+              </div>
+            )}
+
+          {!loading && resPerPage < count && (
+            <nav className="d-flex justify-content-center mt-5" aria-label="Product pages">
               <Pagination>
                 <Pagination.First
                   onClick={() => {
@@ -313,10 +270,11 @@ const Home = () => {
                   disabled={currentPage === totalPages}
                 />
               </Pagination>
-            </div>
+            </nav>
           )}
+          </section>
         </div>
-      )}
+      </div>
     </>
   );
 };

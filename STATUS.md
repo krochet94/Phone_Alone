@@ -1,45 +1,39 @@
-# STATUS: Phone_Alone revamp (2026-12-11)
+# STATUS: Phone_Alone revamp (2026-12-16)
 
-Branch `revamp` (from `main`). **Nothing is committed yet.** All changes are in the working tree, waiting for Carl's go-ahead to commit.
+Branch `revamp`. Last commit `ad8416d` (React 19 + Firebase rebuild). **The portfolio pass below is uncommitted**, waiting for Carl's go-ahead. Nothing pushed.
 
 ## Decisions
-- Firebase on the **Blaze** plan, all-Firebase (Carl's choice).
-- Hosting serves `frontend/dist`. `/api/**` is rewritten to the Cloud Function `api` (Express 5, asia-southeast1, maxInstances 3).
-- Firestore holds `products`, `users` (profile + role) and `orders` (doc id = Stripe PaymentIntent id). Rules deny all client access; the API uses the Admin SDK.
-- Firebase Auth runs client-side. The API verifies ID tokens. Registration goes through the API.
-- Images go to Firebase Storage, uploaded by the API.
-- Stripe: the server prices the cart and verifies the payment. Stock is reserved at purchase.
+- All-Firebase on Blaze: Hosting + Cloud Function `api` (Express 5, asia-southeast1, max 3 instances), Firestore, Auth, Storage, Stripe PaymentIntents. Details: README.
+- The API owns the brand list (`GET /api/v1/brands`; `brands` in `/products` = brands in stock).
+- QA: Claude builds, Codex tests (`AGENTS.md`, `docs/qa/`). Map for Claude: `CLAUDE.md`.
 
-## Done
-- Security cleanup: `note.txt` removed; old `backend/`, `api/`, `vercel.json`, `Procfile` and `frontend/dist` removed from git.
-- `functions/`: API (Node 24 runtime, helmet 9), seed script, 20 API tests (all pass with `npm test`).
-- `frontend/`:
-  - Firebase Auth (login, register, logout, change password, forgot password)
-  - axios token interceptor
-  - Redux Toolkit store
-  - React 19, React Router 8 (react-router-dom removed), Vite 8, ESLint 10, Stripe React 8, rc-slider 11
-  - lazy routes; app chunk went from 685 kB to 98 kB
-  - ESLint
-- Bugs fixed along the way:
-  - the cart never cleared after an order
-  - the order was created before the payment finished
-  - `/search/:keyword` links didn't work
-  - React DOM warnings
-  - the footer year was hardcoded
-- Browser-verified on the emulators: catalog, search, product page, login, register, profile, admin dashboard, shipping, and the "payments not configured" page.
-- CI (`.github/workflows/ci.yml`) runs lint, the emulator tests and the build. The README is rewritten.
-- Dependencies are current: npm outdated is empty and npm audit reports 0 vulnerabilities in the root, functions and frontend packages (checked 2026-12-11).
+## Done (2026-12-16, portfolio pass)
+- **Frontend tests:** Vitest + Testing Library + axe-core, 42 tests (catalog, filters, cart, login, route guards, header/search, shipping, interceptor). In CI.
+- **Accessibility:** skip link + `main`, labelled filters/search, real buttons for quantity and cart delete, keyboard star picker, aria-labels on icon buttons, visible focus rings, accessible checkout steps, dashboard card contrast.
+- **UI refresh:** new theme (dark header, green brand, card grid, hero, filters always visible, empty states, US-dollar formatting), system font (dropped the third-party "Amazon Ember" font).
+- **Brands from the API:** Home filter and admin forms no longer hard-code brands.
+- **Bugs fixed:**
+  - "N+ stars" filter sent N×2, so 3+ stars matched nothing
+  - review stars drawn at a quarter of their value
+  - a dead saved session broke every API call
+  - shipping saved country "undefined"
+  - checkout step link went to `/order/comfirm`
+  - Bootstrap overrode the theme because of CSS load order
+- **Seed data:** the product "Sold by" names were real adult-film performers. They are now neutral shop names.
+- **Verified:** API 21/21, frontend 42/42, lint clean, build OK (app chunk 99 kB). Smoke check on the emulators covered catalog, filters, product page, cart, login redirect, shipping, confirm, the payments-off page and the admin dashboard.
 
 ## Not verified
-- A real Stripe card payment. There are no test keys yet; the flow is covered by API tests with a fake Stripe client.
-- A real Firebase deploy (no project yet).
+- A real Stripe payment (no test keys) and a real deploy (no Firebase project yet).
+- Logout once didn't take during the smoke run and couldn't be reproduced. Codex check 4.1 tries it 3 times.
 
 ## Next up
-1. Carl: say whether to commit the `revamp` branch, and whether to push or open a PR.
-2. Job-hunt: the master-profile entry is done. Adding it to `base-resume.json` and `linkedin.md` waits until the build is finished (Carl, 2026-12-11).
-3. Portfolio site review and plan.
+1. Carl: commit the `revamp` branch? Push or open a PR? (Still waiting.)
+2. Codex: run queue line Q1 (`docs/qa/QUEUE.md`).
+3. Deploy (README → Deploy), which needs Carl's Firebase project on Blaze plus a budget alert. A live demo link is the biggest portfolio win.
+4. Stripe end-to-end checkout once Carl adds test keys.
+5. After the build is done and Carl says so: job-hunt resume/LinkedIn entry, then the Portfolio site phase.
 
 ## For Carl
 - Rotate the leaked MongoDB Atlas user and the PayPal sandbox secret. They're still in the public git history.
-- To deploy, follow README → Deploy: create the project on Blaze, set a budget alert, set the Stripe secret, then `npm run deploy`.
-- `backend/config/config.env` (your old local secrets, git-ignored) is still on disk.
+- The old seller names are also in git history (`functions/src/data/products.json` and the old `backend/`). Rewriting history is your call.
+- `backend/config/config.env` (old local secrets, git-ignored) is still on disk.

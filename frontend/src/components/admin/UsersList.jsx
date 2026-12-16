@@ -64,11 +64,13 @@ const UserList = () => {
             <Link
               to={`/admin/user/${user._id}`}
               className="btn btn-primary py-1 px-2"
+              aria-label={`Edit ${user.name}`}
             >
               <FontAwesomeIcon icon={faPencil} />
             </Link>
             <button
               className="btn btn-danger py-1 px-2"
+              aria-label={`Delete ${user.name}`}
               onClick={() => {
                 if (
                   window.confirm("Are you sure you want to delete this user?")

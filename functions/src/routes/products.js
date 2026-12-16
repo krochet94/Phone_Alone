@@ -5,7 +5,7 @@ const { authenticate, authorizeRoles } = require("../middleware/auth");
 const { HttpError, notFound } = require("../lib/http");
 const { serializeDoc } = require("../lib/serialize");
 const { filterProducts, paginate, RES_PER_PAGE } = require("../lib/productQuery");
-const { parseProduct, parseImages, requireNumber, requireString } = require("../lib/validate");
+const { BRANDS, parseProduct, parseImages, requireNumber, requireString } = require("../lib/validate");
 const { uploadDataUrl, deleteImage } = require("../lib/storage");
 
 const router = Router();
@@ -31,6 +31,13 @@ const averageRating = (reviews) =>
     ? 0
     : reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
 
+// Brands that have at least one product, in the order of the BRANDS list
+// ("Others" last), so the catalog filter never offers an empty brand.
+const brandsInCatalog = (all) => {
+  const present = new Set(all.map((p) => p.brand));
+  return BRANDS.filter((brand) => present.has(brand));
+};
+
 // GET /products?keyword=&brand=&page=&price[gte]=&rating[gte]=&specs.memory[gte]=
 router.get("/products", async (req, res) => {
   const all = await listAll();
@@ -40,8 +47,14 @@ router.get("/products", async (req, res) => {
     productCount: all.length,
     resPerPage: RES_PER_PAGE,
     filteredProductCount: filtered.length,
+    brands: brandsInCatalog(all),
     products: paginate(filtered, req.query.page),
   });
+});
+
+// Every brand a product may be saved with (the admin forms use this list).
+router.get("/brands", (req, res) => {
+  res.json({ success: true, brands: BRANDS });
 });
 
 router.get("/product/:id", async (req, res) => {

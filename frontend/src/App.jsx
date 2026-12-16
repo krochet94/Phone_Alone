@@ -43,9 +43,9 @@ const stripeKey = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY;
 const stripePromise = stripeKey ? loadStripe(stripeKey) : null;
 
 const PaymentsDisabled = () => (
-  <div className="row wrapper">
-    <div className="col-10 col-lg-5 text-center mt-5">
-      <h2>Payments are not configured</h2>
+  <div className="container page">
+    <div className="empty-state">
+      <h1 className="page-title">Payments are not configured</h1>
       <p>Set VITE_STRIPE_PUBLISHABLE_KEY (and the API's STRIPE_SECRET_KEY) to enable checkout.</p>
     </div>
   </div>
@@ -61,7 +61,11 @@ function App() {
   return (
     <Router>
       <div className="App">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <Header />
+        <main id="main" tabIndex={-1}>
         <Suspense fallback={<Loader />}>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -110,6 +114,7 @@ function App() {
             </Route>
           </Routes>
         </Suspense>
+        </main>
         {!loading && (!user || user.role !== "admin") && <Footer />}
       </div>
     </Router>

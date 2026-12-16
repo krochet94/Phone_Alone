@@ -71,11 +71,13 @@ const OrderList = () => {
             <Link
               to={`/admin/order/${order._id}`}
               className="btn btn-primary py-1 px-2"
+              aria-label={`View order ${order._id}`}
             >
               <FontAwesomeIcon icon={faEye} />
             </Link>
             <button
               className="btn btn-danger py-1 px-2 ms-2"
+              aria-label={`Delete order ${order._id}`}
               onClick={() => {
                 if (
                   window.confirm("Are you sure you want to delete this order?")
