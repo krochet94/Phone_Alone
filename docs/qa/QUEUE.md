@@ -8,7 +8,7 @@ Status: `todo` · `running` · `done → reports/…` · `blocked: <why>`
 
 ## Next
 
-- [todo] Q1 · 1.1–1.6, 2.1–2.3, 3.1–3.6, 4.1–4.3, 5.1–5.4, 6.1–6.3 · built in revamp after ad8416d (uncommitted until Carl commits; use the hash he commits) · portfolio pass: UI refresh, a11y, brands API, rating/country/session fixes. 4.1: try logout 3 times.
+- [todo] Q1 · 1.1–1.6, 2.1–2.3, 3.1–3.6, 4.1–4.3, 5.1–5.4, 6.1–6.3 · built in 8961acb · portfolio pass: UI refresh, a11y, brands API, rating/country/session fixes. 4.1: try logout 3 times.
 
 ## Blocked (needs the owner first)
 
