@@ -23,12 +23,19 @@ describe("catalog", () => {
 
     const all = await request(app).get("/api/v1/products").expect(200);
     expect(all.body).toMatchObject({ productCount: 2, filteredProductCount: 2, resPerPage: 8 });
+    expect(all.body.brands).toEqual(["Samsung", "Apple"]);
 
     const cheap = await request(app).get("/api/v1/products?price[lte]=500").expect(200);
     expect(cheap.body.products.map((p) => p.name)).toEqual(["iPhone SE"]);
 
     const one = await request(app).get(`/api/v1/product/${id}`).expect(200);
     expect(one.body.product).toMatchObject({ _id: id, name: "Galaxy S21" });
+  });
+
+  it("lists every brand a product may use", async () => {
+    const res = await request(app).get("/api/v1/brands").expect(200);
+    expect(res.body.brands).toContain("Apple");
+    expect(res.body.brands.at(-1)).toBe("Others");
   });
 
   it("returns 404 JSON for unknown products and routes", async () => {

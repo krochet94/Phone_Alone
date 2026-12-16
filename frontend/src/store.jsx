@@ -32,41 +32,47 @@ const readJson = (storage, key, fallback) => {
   }
 };
 
+export const reducer = {
+  products: productsReducer,
+  productDetails: productDetailsReducer,
+  newProduct: newProductReducer,
+  product: productReducer,
+  newReview: newReviewReducer,
+  productReviews: productReviewsReducer,
+  review: reviewReducer,
+
+  auth: authReducer,
+  user: userReducer,
+  forgotPassword: forgotPasswordReducer,
+  allUsers: allUsersReducer,
+  userDetails: userDetailsReducer,
+
+  cart: cartReducer,
+
+  newOrder: newOrderReducer,
+  myOrders: myOrdersReducer,
+  orderDetails: orderDetailsReducer,
+  allOrders: allOrdersReducer,
+  order: orderReducer,
+};
+
 // Redux Toolkit store: thunk and the DevTools hookup come built in.
-const store = configureStore({
-  reducer: {
-    products: productsReducer,
-    productDetails: productDetailsReducer,
-    newProduct: newProductReducer,
-    product: productReducer,
-    newReview: newReviewReducer,
-    productReviews: productReviewsReducer,
-    review: reviewReducer,
+// Tests call makeStore() with their own state; the app uses the default export.
+export const makeStore = (preloadedState) =>
+  configureStore({
+    reducer,
+    preloadedState,
+    // The legacy reducers keep server data as-is; skip the dev-only checks that
+    // would flag base64 image strings and large payloads as slow.
+    middleware: (getDefault) =>
+      getDefault({ serializableCheck: false, immutableCheck: false }),
+  });
 
-    auth: authReducer,
-    user: userReducer,
-    forgotPassword: forgotPasswordReducer,
-    allUsers: allUsersReducer,
-    userDetails: userDetailsReducer,
-
-    cart: cartReducer,
-
-    newOrder: newOrderReducer,
-    myOrders: myOrdersReducer,
-    orderDetails: orderDetailsReducer,
-    allOrders: allOrdersReducer,
-    order: orderReducer,
+const store = makeStore({
+  cart: {
+    cartItems: readJson(localStorage, "cartItems", []),
+    shippingInfo: readJson(localStorage, "shippingInfo", {}),
   },
-  preloadedState: {
-    cart: {
-      cartItems: readJson(localStorage, "cartItems", []),
-      shippingInfo: readJson(localStorage, "shippingInfo", {}),
-    },
-  },
-  // The legacy reducers keep server data as-is; skip the dev-only checks that
-  // would flag base64 image strings and large payloads as slow.
-  middleware: (getDefault) =>
-    getDefault({ serializableCheck: false, immutableCheck: false }),
 });
 
 export default store;

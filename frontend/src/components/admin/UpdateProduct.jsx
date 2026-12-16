@@ -9,6 +9,7 @@ import {
 } from "../../actions/productActions";
 import MetaData from "../layouts/MetaData";
 import Sidebar from "./Sidebar";
+import { useBrands } from "../../lib/useBrands";
 import "../../App.css";
 
 const UpdateProduct = () => {
@@ -41,25 +42,7 @@ const UpdateProduct = () => {
     (state) => state.product
   );
   const UPDATE_PRODUCT_RESET = "UPDATE_PRODUCT_RESET";
-  const brands = [
-    "Samsung",
-    "Apple",
-    "Huawei",
-    "Xiaomi",
-    "Oppo",
-    "Vivo",
-    "Motorola",
-    "Lenovo",
-    "LG",
-    "Asus",
-    "Realme",
-    "Sony",
-    "ZTE",
-    "Nokia",
-    "Poco",
-    "Infinix",
-    "Others",
-  ];
+  const brands = useBrands();
 
   const onChange = (e) => {
     const files = Array.from(e.target.files);
@@ -174,10 +157,10 @@ const UpdateProduct = () => {
               </div>
 
               <div className="form-group">
-                <label htmlFor="category_field">Brand</label>
+                <label htmlFor="brand_field">Brand</label>
                 <select
                   className="form-control"
-                  id="category_field"
+                  id="brand_field"
                   value={brand}
                   onChange={(e) => setBrand(e.target.value)}
                 >
@@ -345,7 +328,7 @@ const UpdateProduct = () => {
               </div>
 
               <div className="form-group">
-                <label>Images</label>
+                <p className="form-label mb-2">Images</p>
 
                 <div className="custom-file">
                   <input
@@ -353,7 +336,7 @@ const UpdateProduct = () => {
                     name="product_images"
                     className="custom-file-input"
                     id="customFile2"
-                    accept="images/*"
+                    accept="image/*"
                     onChange={onChange}
                     multiple
                   />
@@ -367,7 +350,7 @@ const UpdateProduct = () => {
                     height="55"
                     src={img.url}
                     key={img.url}
-                    alt={img.url}
+                    alt="Current product image"
                   />
                 ))}
                 {imagesPreview.map((img) => (

@@ -1,74 +1,63 @@
-import React, { Fragment } from "react";
-import { NavLink } from "react-router";
+import React from "react";
+import { Link, NavLink } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
+import { Dropdown } from "react-bootstrap";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCartShopping } from "@fortawesome/free-solid-svg-icons";
 import Search from "./Search";
 import { logout } from "../../actions/userActions";
-import { Dropdown, Row, Col } from "react-bootstrap";
-import "../../App.css";
 
 const Header = () => {
   const dispatch = useDispatch();
   const { loading, user } = useSelector((state) => state.auth);
   const { cartItems } = useSelector((state) => state.cart);
+  const cartCount = cartItems.length;
+
   const logoutHandler = () => {
     dispatch(logout());
-    toast.success("Successfully logged out...");
+    toast.success("Logged out");
   };
 
   return (
-    <Fragment>
-      <Row className="navbar">
-        <Col xs={{ span: 6, order: 1 }} md={{ span: 3, order: 1 }}>
-          <div className="navbar-brand">
-            <NavLink to="/" state={{ keyword: "" }}>
-              <img src="/images/logo.png" id="nav-logo" alt="PhoneAlone Logo" />
-            </NavLink>
-          </div>
-        </Col>
+    <header className="site-header">
+      <nav className="container header-inner" aria-label="Main">
+        <Link to="/" className="brand" aria-label="PhoneAlone home">
+          <img src="/images/logo.png" id="nav-logo" alt="" />
+        </Link>
 
-        <Col
-          className="my-2 mt-md-0"
-          xs={{
-            span: 12,
-            order: 3,
-          }}
-          md={{ span: 6, order: 2 }}
-        >
+        <div className="header-search">
           <Search />
-        </Col>
+        </div>
 
-        <Col
-          className="text-center d-flex justify-content-end align-items-center"
-          xs={{ span: 6, order: 2 }}
-          md={{ span: 3, order: 3 }}
-        >
+        <div className="header-actions">
           <NavLink
             to="/cart"
-            style={{ textDecoration: "none" }}
-            className="pe-2"
+            className="cart-link"
+            aria-label={`Cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
           >
-            <span id="cart" className="">
+            <FontAwesomeIcon icon={faCartShopping} aria-hidden="true" />
+            <span className="d-none d-sm-inline ms-2" aria-hidden="true">
               Cart
             </span>
-            <span className="ms-1" id="cart_count">
-              {cartItems.length}
+            <span id="cart_count" aria-hidden="true">
+              {cartCount}
             </span>
           </NavLink>
+
           {user ? (
-            <Dropdown className="d-inline dropdown">
-              <Dropdown.Toggle className="dropdown-toggle-prof text-white">
-                <figure className="avatar avatar-nav">
-                  <img
-                    src={user.avatar && user.avatar.url}
-                    alt={user && user.name}
-                    className="rounded-circle"
-                  />
-                </figure>
-                <span>{user && user.name}</span>
+            <Dropdown align="end">
+              <Dropdown.Toggle className="dropdown-toggle-prof" id="user_menu">
+                <img
+                  src={user.avatar?.url || "/images/default-user_1.jpg"}
+                  alt=""
+                  className="avatar-nav rounded-circle"
+                />
+                <span className="d-none d-md-inline">{user.name}</span>
+                <span className="visually-hidden d-md-none">Account menu for {user.name}</span>
               </Dropdown.Toggle>
-              <Dropdown.Menu className="dropdown-menu text-center">
-                {user && user.role === "admin" && (
+              <Dropdown.Menu>
+                {user.role === "admin" && (
                   <Dropdown.Item as={NavLink} to="/dashboard">
                     Dashboard
                   </Dropdown.Item>
@@ -79,28 +68,22 @@ const Header = () => {
                 <Dropdown.Item as={NavLink} to="/orders/me">
                   Orders
                 </Dropdown.Item>
-                <Dropdown.Divider className="dropdown-divider" />
-                <Dropdown.Item
-                  as={NavLink}
-                  to="/"
-                  className="text-danger"
-                  onClick={logoutHandler}
-                  style={{ backgroundColor: "transparent" }}
-                >
-                  Logout
+                <Dropdown.Divider />
+                <Dropdown.Item as={Link} to="/" className="text-danger" onClick={logoutHandler}>
+                  Log out
                 </Dropdown.Item>
               </Dropdown.Menu>
             </Dropdown>
           ) : (
             loading === false && (
-              <NavLink to="/login" className="btn ms-4" id="login_btn">
-                Login
+              <NavLink to="/login" className="btn btn-primary" id="login_btn">
+                Log in
               </NavLink>
             )
           )}
-        </Col>
-      </Row>
-    </Fragment>
+        </div>
+      </nav>
+    </header>
   );
 };
 

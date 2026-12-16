@@ -50,6 +50,7 @@ export const productsReducer = (state = { products: [] }, action) => {
         productCount: action.payload.productCount,
         resPerPage: action.payload.resPerPage,
         filteredProductCount: action.payload.filteredProductCount,
+        brands: action.payload.brands ?? [],
       };
     case ADMIN_PRODUCTS_SUCCESS:
       return {

@@ -18,7 +18,7 @@ const Sidebar = () => {
   return (
     <>
       <div className="sidebar-wrapper">
-        <nav id="sidebar">
+        <nav id="sidebar" aria-label="Admin">
           <ul className="list-unstyled components">
             <li>
               <NavLink to="/dashboard">
@@ -27,14 +27,16 @@ const Sidebar = () => {
             </li>
 
             <li>
-              <NavLink
-                to=""
-                className="dropdown-toggle"
+              <button
+                type="button"
+                className="sidebar-toggle"
+                aria-expanded={showProductMenu}
+                aria-controls="productSubmenu"
                 onClick={() => setShowProductMenu(!showProductMenu)}
               >
                 <FontAwesomeIcon icon={faProductHunt} /> Products
                 <FontAwesomeIcon icon={faCaretDown} className="ms-4" />
-              </NavLink>
+              </button>
               {showProductMenu && (
                 <ul className="list-unstyled" id="productSubmenu">
                   <li>

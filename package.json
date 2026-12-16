@@ -11,6 +11,7 @@
     "seed": "cross-env FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 GCLOUD_PROJECT=demo-phone-alone npm --prefix functions run seed",
     "dev": "npm --prefix frontend run dev",
     "test": "firebase emulators:exec --project demo-phone-alone --only auth,firestore,storage \"npm --prefix functions test\"",
+    "test:frontend": "npm --prefix frontend test",
     "lint": "npm --prefix frontend run lint",
     "build": "npm --prefix frontend run build",
     "deploy": "firebase deploy"

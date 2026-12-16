@@ -1,8 +1,9 @@
 import React from "react";
-import "../../App.css";
 
-const Loader = () => {
-  return <div className="loader"></div>;
-};
+const Loader = () => (
+  <div className="loader" role="status">
+    <span className="visually-hidden">Loading…</span>
+  </div>
+);
 
 export default Loader;

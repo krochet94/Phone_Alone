@@ -1,4 +1,5 @@
 import axios from "axios";
+import { signOut } from "firebase/auth";
 import { auth } from "./firebase";
 
 // FormData from the existing forms becomes JSON (repeated keys become arrays),
@@ -22,7 +23,14 @@ axios.interceptors.request.use(async (config) => {
   }
   const user = auth.currentUser;
   if (user) {
-    config.headers.Authorization = `Bearer ${await user.getIdToken()}`;
+    try {
+      config.headers.Authorization = `Bearer ${await user.getIdToken()}`;
+    } catch {
+      // The saved session can no longer be refreshed (expired, revoked, or the
+      // emulator was reset). Drop it and send the request signed out, so public
+      // pages keep working and private ones answer 401 instead of never loading.
+      await signOut(auth).catch(() => {});
+    }
   }
   return config;
 });

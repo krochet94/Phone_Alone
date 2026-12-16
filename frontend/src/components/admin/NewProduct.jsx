@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { newProduct, clearErrors } from "../../actions/productActions";
 import MetaData from "../layouts/MetaData";
 import Sidebar from "./Sidebar";
+import { useBrands } from "../../lib/useBrands";
 import "../../App.css";
 
 const NewProduct = () => {
@@ -31,25 +32,7 @@ const NewProduct = () => {
   const [imagesPreview, setImagesPreview] = useState([]);
   const { loading, error, success } = useSelector((state) => state.newProduct);
   const NEW_PRODUCT_RESET = "NEW_PRODUCT_RESET";
-  const brands = [
-    "Samsung",
-    "Apple",
-    "Huawei",
-    "Xiaomi",
-    "Oppo",
-    "Vivo",
-    "Motorola",
-    "Lenovo",
-    "LG",
-    "Asus",
-    "Realme",
-    "Sony",
-    "ZTE",
-    "Nokia",
-    "Poco",
-    "Infinix",
-    "Others",
-  ];
+  const brands = useBrands();
 
   const onChange = (e) => {
     const files = Array.from(e.target.files);
@@ -311,7 +294,7 @@ const NewProduct = () => {
               </div>
 
               <div className="form-group">
-                <label>Images</label>
+                <p className="form-label mb-2">Images</p>
 
                 <div className="custom-file">
                   <input
@@ -319,7 +302,7 @@ const NewProduct = () => {
                     name="product_images"
                     className="custom-file-input"
                     id="customFile"
-                    accept="images/*"
+                    accept="image/*"
                     onChange={onChange}
                     multiple
                   />

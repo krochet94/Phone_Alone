@@ -39,16 +39,18 @@ const Login = () => {
         <Loader />
       ) : (
         <>
-          <MetaData title={`Login`} />
+          <MetaData title="Log in" />
           <div className="row wrapper">
             <div className="col-10 col-lg-5">
               <form className="shadow-lg" onSubmit={submitHandler}>
-                <h1 className="mb-3">Login</h1>
+                <h1 className="mb-3">Log in</h1>
                 <div className="form-group">
                   <label htmlFor="email_field">Email</label>
                   <input
                     type="email"
                     id="email_field"
+                    autoComplete="email"
+                    required
                     className="form-control"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -60,6 +62,8 @@ const Login = () => {
                   <input
                     type="password"
                     id="password_field"
+                    autoComplete="current-password"
+                    required
                     className="form-control"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -75,12 +79,12 @@ const Login = () => {
                   type="submit"
                   className="btn w-100 py-3 mt-3 mb-4"
                 >
-                  LOGIN
+                  Log in
                 </button>
 
-                <Link to="/register" className="float-end">
-                  New User?
-                </Link>
+                <p className="text-center mb-0">
+                  New here? <Link to="/register">Create an account</Link>
+                </p>
               </form>
             </div>
           </div>

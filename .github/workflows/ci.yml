@@ -37,6 +37,9 @@ jobs:
       - name: Lint frontend
         run: npm run lint
 
+      - name: Frontend tests (Vitest + Testing Library + axe)
+        run: npm run test:frontend
+
       - name: API tests (Firebase emulators)
         run: npm test
 

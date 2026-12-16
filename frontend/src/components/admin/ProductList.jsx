@@ -60,7 +60,7 @@ const ProductList = () => {
         id: product._id,
         name: (
           <>
-            <Link to={`/product/${product._id}`} target="_blank">
+            <Link to={`/product/${product._id}`} target="_blank" rel="noreferrer">
               {product.name}
             </Link>
           </>
@@ -72,11 +72,13 @@ const ProductList = () => {
             <Link
               to={`/admin/product/${product._id}`}
               className="btn btn-primary py-1 px-2"
+              aria-label={`Edit ${product.name}`}
             >
               <FontAwesomeIcon icon={faPencil} />
             </Link>
             <button
               className="btn btn-danger py-1 px-2"
+              aria-label={`Delete ${product.name}`}
               onClick={() => {
                 if (
                   window.confirm(

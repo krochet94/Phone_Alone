@@ -62,7 +62,7 @@ const Dashboard = () => {
                       </div>
                     </div>
                     <Link
-                      className="card-footer text-white clearfix small z-1"
+                      className="card-footer stat-link clearfix small z-1"
                       to="/admin/products"
                     >
                       <span className="float-start">View Details</span>
@@ -82,7 +82,7 @@ const Dashboard = () => {
                       </div>
                     </div>
                     <Link
-                      className="card-footer text-white clearfix small z-1"
+                      className="card-footer stat-link clearfix small z-1"
                       to="/admin/orders"
                     >
                       <span className="float-start">View Details</span>
@@ -94,7 +94,7 @@ const Dashboard = () => {
                 </div>
 
                 <div className="col-xl-3 col-sm-6 mb-3">
-                  <div className="card text-white bg-info o-hidden h-100">
+                  <div className="card text-dark bg-info o-hidden h-100">
                     <div className="card-body">
                       <div className="text-center card-font-size">
                         Users
@@ -102,7 +102,7 @@ const Dashboard = () => {
                       </div>
                     </div>
                     <Link
-                      className="card-footer text-white clearfix small z-1"
+                      className="card-footer stat-link clearfix small z-1"
                       to="/admin/users"
                     >
                       <span className="float-start">View Details</span>
@@ -114,7 +114,7 @@ const Dashboard = () => {
                 </div>
 
                 <div className="col-xl-3 col-sm-6 mb-3">
-                  <div className="card text-white bg-warning o-hidden h-100">
+                  <div className="card text-dark bg-warning o-hidden h-100">
                     <div className="card-body">
                       <div className="text-center card-font-size">
                         Out of Stock

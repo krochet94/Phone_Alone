@@ -12,7 +12,6 @@ import {
 import { addItemToCart } from "../../actions/cartActions";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faStar,
   faMicrochip,
   faMemory,
   faHdd,
@@ -23,7 +22,10 @@ import {
 import { Carousel, Modal } from "react-bootstrap";
 import ShowMoreText from "react-show-more-text";
 import ListReviews from "../review/ListReviews";
-import "../../App.css";
+import StarPicker from "../review/StarPicker";
+import QuantityStepper from "../layouts/QuantityStepper";
+import Rating from "../layouts/Rating";
+import { formatPrice } from "../../lib/format";
 
 const ProductDetails = () => {
   const dispatch = useDispatch();
@@ -31,7 +33,6 @@ const ProductDetails = () => {
   const NEW_REVIEW_RESET = "NEW_REVIEW_RESET";
   const [quantity, setQuantity] = useState(1);
   const [rating, setRating] = useState(0);
-  const [tempRating, setTempRating] = useState(true);
   const [comment, setComment] = useState("");
   const [reviewShow, setReviewShow] = useState(false);
   const { loading, error, product } = useSelector(
@@ -42,49 +43,12 @@ const ProductDetails = () => {
   );
   const { user } = useSelector((state) => state.auth);
 
-  const incQuantity = () => {
-    const count = document.querySelector(".count");
-    if (count.valueAsNumber >= product.stock) return;
-    setQuantity(count.valueAsNumber + 1);
-  };
-
-  const decQuantity = () => {
-    const count = document.querySelector(".count");
-    if (count.valueAsNumber <= 1) return;
-    setQuantity(count.valueAsNumber - 1);
-  };
+  const incQuantity = () => setQuantity((q) => Math.min(q + 1, product.stock));
+  const decQuantity = () => setQuantity((q) => Math.max(q - 1, 1));
 
   const addToCart = () => {
     dispatch(addItemToCart(id, quantity));
     toast.success("Item added to cart");
-  };
-
-  const starClick = (el) => {
-    setTempRating(false);
-    setRating(el);
-    [1, 2, 3, 4, 5].forEach((index) => {
-      document.getElementById(`star${index}`).classList.remove("orange");
-    });
-
-    [1, 2, 3, 4, 5].forEach((index) => {
-      if (el >= index) {
-        document.getElementById(`star${index}`).classList.add("orange");
-      }
-    });
-  };
-
-  const starMover = (el) => {
-    [1, 2, 3, 4, 5].forEach((index) => {
-      if (el >= index) {
-        document.getElementById(`star${index}`).classList.add("yellow");
-      }
-    });
-  };
-
-  const starMout = () => {
-    [1, 2, 3, 4, 5].forEach((index) => {
-      document.getElementById(`star${index}`).classList.remove("yellow");
-    });
   };
 
   const reviewHandler = () => {
@@ -124,23 +88,14 @@ const ProductDetails = () => {
           <div className="container container-fluid">
             <div className="row d-flex justify-content-around mt-5">
               <div className="col-12 col-lg-5">
-                <h3>{product.name}</h3>
+                <h1 className="product-title">{product.name}</h1>
                 <p id="product_id">
                   Brand: {product.brand}
                   <br />
                   Product # {product._id}
                 </p>
                 <hr />
-                <div className="rating-outer">
-                  <div
-                    className="rating-inner"
-                    style={{ width: `${(product.rating / 5) * 100}%` }}
-                  ></div>
-                </div>
-                <span id="no_of_reviews">
-                  ({product.numOfReviews} Review
-                  {product.numOfReviews > 1 && <>s</>})
-                </span>
+                <Rating value={product.rating} reviews={product.numOfReviews} />
                 <div className="img-fluid mt-3">
                   <Carousel pause="hover">
                     {product.images &&
@@ -149,7 +104,7 @@ const ProductDetails = () => {
                           <img
                             className="d-block w-100"
                             src={image.url}
-                            alt={product.title}
+                            alt={product.name}
                           />
                         </Carousel.Item>
                       ))}
@@ -157,13 +112,13 @@ const ProductDetails = () => {
                 </div>
               </div>
               <div className="col-12 col-lg-5 mt-5">
-                <p id="product_price">${product.price}</p>
+                <p id="product_price">{formatPrice(product.price)}</p>
                 <div className="mt-2 container bg-light border border-dark rounded">
                   <ul className="list-unstyled row ">
                     <li className="col-12 col-lg-6 d-flex justify-content-start align-items-center p-3">
                       <FontAwesomeIcon
                         icon={faMicrochip}
-                        className="col-6 h1"
+                        className="col-6 h1" aria-hidden="true"
                       />
                       <div className="col-6">
                         <span>Processor</span>
@@ -174,38 +129,38 @@ const ProductDetails = () => {
                       </div>
                     </li>
                     <li className="col-12 col-lg-6 d-flex justify-content-start align-items-center p-2">
-                      <FontAwesomeIcon icon={faMemory} className="col-6 h1" />
+                      <FontAwesomeIcon icon={faMemory} className="col-6 h1" aria-hidden="true" />
                       <div className="col-6">
                         <span>Memory</span>
                         <br />
-                        <strong>{product.specs && product.specs.memory}</strong>
+                        <strong>{product.specs && `${product.specs.memory} GB`}</strong>
                       </div>
                     </li>
                     <li className="col-12 col-lg-6 d-flex justify-content-start align-items-center p-2">
-                      <FontAwesomeIcon icon={faHdd} className="col-6 h1" />
+                      <FontAwesomeIcon icon={faHdd} className="col-6 h1" aria-hidden="true" />
                       <div className="col-6">
                         <span>Storage</span>
                         <br />
                         <strong>
-                          {product.specs && product.specs.storage}
+                          {product.specs && `${product.specs.storage} GB`}
                         </strong>
                       </div>
                     </li>
                     <li className="col-12 col-lg-6 d-flex justify-content-start align-items-center p-2">
                       <FontAwesomeIcon
                         icon={faMobileAlt}
-                        className="col-6 h1"
+                        className="col-6 h1" aria-hidden="true"
                       />
                       <div className="col-6">
                         <span>Display</span>
                         <br />
                         <strong>
-                          {product.specs && product.specs.display}
+                          {product.specs && `${product.specs.display}"`}
                         </strong>
                       </div>
                     </li>
                     <li className="col-12 col-lg-6 d-flex justify-content-start align-items-center p-2">
-                      <FontAwesomeIcon icon={faCamera} className="col-6 h1" />
+                      <FontAwesomeIcon icon={faCamera} className="col-6 h1" aria-hidden="true" />
                       <div className="col-6">
                         <span>Camera</span>
                         <br />
@@ -216,7 +171,7 @@ const ProductDetails = () => {
                       </div>
                     </li>
                     <li className="col-12 col-lg-6 d-flex justify-content-start align-items-center p-2">
-                      <FontAwesomeIcon icon={faCog} className="col-6 h1" />
+                      <FontAwesomeIcon icon={faCog} className="col-6 h1" aria-hidden="true" />
                       <div className="col-6">
                         <span>OS</span>
                         <br />
@@ -226,32 +181,23 @@ const ProductDetails = () => {
                   </ul>
                 </div>
                 <hr />
-                <div className="stockCounter d-inline">
-                  <span className="btn btn-danger minus" onClick={decQuantity}>
-                    -
-                  </span>
-
-                  <input
-                    type="number"
-                    className="form-control count d-inline"
-                    style={{ backgroundColor: "white" }}
+                <div className="d-flex align-items-center flex-wrap gap-3">
+                  <QuantityStepper
                     value={quantity}
-                    readOnly
+                    max={product.stock}
+                    onDecrease={decQuantity}
+                    onIncrease={incQuantity}
                   />
-
-                  <span className="btn btn-primary plus" onClick={incQuantity}>
-                    +
-                  </span>
-                </div>
                 <button
                   type="button"
                   id="cart_btn"
-                  className="btn btn-primary d-inline ms-4"
+                  className="btn btn-primary"
                   onClick={addToCart}
-                  disabled={product.stock === 0 ? true : false}
+                  disabled={product.stock === 0}
                 >
                   Add to Cart
                 </button>
+                </div>
                 <p className="mt-2">
                   Status:{" "}
                   <span
@@ -264,14 +210,14 @@ const ProductDetails = () => {
 
                 <hr />
 
-                <h4 className="mt-2">Description:</h4>
+                <h2 className="h5 mt-2">Description</h2>
                 <div style={{ textAlign: "justify" }}>
                   <ShowMoreText lines={2} more="More" less="Less">
                     {product.description}
                   </ShowMoreText>
                 </div>
                 <hr />
-                <p id="product_seller mb-3">
+                <p id="product_seller" className="mb-3">
                   Sold by: <strong>{product.seller}</strong>
                 </p>
 
@@ -281,14 +227,14 @@ const ProductDetails = () => {
                     type="button"
                     className="btn btn-primary mt-4"
                     onClick={() => {
-                      setTempRating(true);
+                      setRating(0);
                       setReviewShow(true);
                     }}
                   >
                     Submit Your Review
                   </button>
                 ) : (
-                  <div className="alert alert-danger mt-5" type="alert">
+                  <div className="alert alert-light border mt-4">
                     <Link to="/login">Login</Link> to post your review
                   </div>
                 )}
@@ -298,38 +244,29 @@ const ProductDetails = () => {
                     <Modal.Title>Submit Review</Modal.Title>
                   </Modal.Header>
                   <Modal.Body>
-                    <ul className="stars">
-                      {[1, 2, 3, 4, 5].map((index) => (
-                        <li
-                          className="star"
-                          key={index}
-                          id={`star${index}`}
-                          onClick={() => starClick(index)}
-                          onMouseOver={() => starMover(index)}
-                          onMouseOut={() => starMout()}
-                        >
-                          <FontAwesomeIcon icon={faStar} />
-                        </li>
-                      ))}
-                    </ul>
+                    <StarPicker value={rating} onChange={setRating} />
 
+                    <label htmlFor="review" className="form-label mt-3">
+                      Your review
+                    </label>
                     <textarea
                       name="review"
                       id="review"
-                      className="form-control mt-3"
+                      className="form-control"
                       value={comment}
                       onChange={(e) => setComment(e.target.value)}
                     ></textarea>
                   </Modal.Body>
                   <Modal.Footer>
                     <button
-                      id={tempRating ? "review_btn_greyed" : "review_btn"}
-                      className="my-3 float-end px-4 text-white"
+                      type="button"
+                      id="review_btn"
+                      className="btn btn-primary"
                       onClick={() => {
                         reviewHandler();
                         setReviewShow(false);
                       }}
-                      disabled={tempRating}
+                      disabled={rating === 0}
                     >
                       Submit
                     </button>
