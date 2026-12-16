@@ -1,6 +1,6 @@
 # STATUS: Phone_Alone revamp (2026-12-16)
 
-Branch `revamp`. Last commit `ad8416d` (React 19 + Firebase rebuild). **The portfolio pass below is uncommitted**, waiting for Carl's go-ahead. Nothing pushed.
+Branch `revamp`: `ad8416d` (React 19 + Firebase rebuild), then `8961acb` (portfolio pass below). Committed locally; **nothing pushed**.
 
 ## Decisions
 - All-Firebase on Blaze: Hosting + Cloud Function `api` (Express 5, asia-southeast1, max 3 instances), Firestore, Auth, Storage, Stripe PaymentIntents. Details: README.
@@ -27,7 +27,7 @@ Branch `revamp`. Last commit `ad8416d` (React 19 + Firebase rebuild). **The port
 - Logout once didn't take during the smoke run and couldn't be reproduced. Codex check 4.1 tries it 3 times.
 
 ## Next up
-1. Carl: commit the `revamp` branch? Push or open a PR? (Still waiting.)
+1. Carl: push `revamp` and open a PR to `main`? (Waiting on Carl.)
 2. Codex: run queue line Q1 (`docs/qa/QUEUE.md`).
 3. Deploy (README → Deploy), which needs Carl's Firebase project on Blaze plus a budget alert. A live demo link is the biggest portfolio win.
 4. Stripe end-to-end checkout once Carl adds test keys.
