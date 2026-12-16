@@ -1,6 +1,6 @@
 # STATUS: Phone_Alone revamp (2026-12-16)
 
-Branch `revamp`: `ad8416d` (React 19 + Firebase rebuild), then `8961acb` (portfolio pass below). Committed locally; **nothing pushed**.
+`main` on GitHub = `d6f6f61` (pushed 2026-12-16 at Carl's request, fast-forward from `revamp`). CI green on `d6f6f61`. Work continues on `revamp`; push only when Carl says so.
 
 ## Decisions
 - All-Firebase on Blaze: Hosting + Cloud Function `api` (Express 5, asia-southeast1, max 3 instances), Firestore, Auth, Storage, Stripe PaymentIntents. Details: README.
@@ -27,11 +27,10 @@ Branch `revamp`: `ad8416d` (React 19 + Firebase rebuild), then `8961acb` (portfo
 - Logout once didn't take during the smoke run and couldn't be reproduced. Codex check 4.1 tries it 3 times.
 
 ## Next up
-1. Carl: push `revamp` and open a PR to `main`? (Waiting on Carl.)
-2. Codex: run queue line Q1 (`docs/qa/QUEUE.md`).
-3. Deploy (README → Deploy), which needs Carl's Firebase project on Blaze plus a budget alert. A live demo link is the biggest portfolio win.
-4. Stripe end-to-end checkout once Carl adds test keys.
-5. After the build is done and Carl says so: job-hunt resume/LinkedIn entry, then the Portfolio site phase.
+1. Codex: run queue line Q1 (`docs/qa/QUEUE.md`); then Claude fixes any `docs/qa/findings/` marked open.
+2. Deploy (README → Deploy), which needs Carl's Firebase project on Blaze plus a budget alert. A live demo link is the biggest portfolio win.
+3. Stripe end-to-end checkout once Carl adds test keys.
+4. After the build is done and Carl says so: job-hunt resume/LinkedIn entry, then the Portfolio site phase.
 
 ## For Carl
 - Rotate the leaked MongoDB Atlas user and the PayPal sandbox secret. They're still in the public git history.
