@@ -181,3 +181,28 @@ Needs: admin login
 1. Add a product in the admin with any image.
 2. Open `/`.
 Expect: the new phone's card uses the neutral dark room colours and its label is readable.
+
+---
+
+## 7. Live site (https://phonealone.web.app)
+
+These run against production, not the emulators. Never type real data; don't place orders.
+
+### 7.1 Live catalog and cart · quick
+Where: https://phonealone.web.app
+1. Open the home page, then a phone that is in stock (e.g. Infinix Hot 11s).
+2. Add it to the cart and open `/cart`.
+Expect: "11 found" with room images loaded; the product page shows both room views; the cart lists the phone with its price. No console errors.
+
+### 7.2 CDN cache and rate limit headers · quick
+1. `curl -sI https://phonealone.web.app/api/v1/brands` twice.
+2. `curl -sI https://phonealone.web.app/api/v1/me` a few times.
+Expect: step 1 has `Cache-Control: public, max-age=0, s-maxage=3600` and the second answer `X-Cache: HIT`. Step 2 answers 401 with a `RateLimit` header whose `r=` drops by one each time.
+
+### 7.3 Admin on the live site · human
+Needs: an account Carl registered himself, promoted with `functions/scripts/make-admin.js`.
+Expect: after logging in, the admin dashboard, product list, orders and users pages load; editing a product's stock saves.
+
+### 7.4 Billing kill switch wiring · human
+Where: Google Cloud console → Billing → Budgets & alerts
+Expect: the PhoneAlone budget is connected to `projects/phonealone/topics/billing-alerts`, and the `billingKillSwitch` logs show a "Budget check" line at least once a day.

@@ -3,13 +3,16 @@
  * Emulators (default):  npm run seed            (from the repo root, emulators running)
  * Real project:         SEED_ALLOW_PROD=1 SEED_ADMIN_PASSWORD=... SEED_USER_PASSWORD=...
  *                       GCLOUD_PROJECT=<id> npm --prefix functions run seed
+ * Real project, catalog only (no demo accounts or reviews; make an admin with
+ * scripts/make-admin.js):  add SEED_PRODUCTS_ONLY=1 and leave out the passwords.
  */
 const usingEmulators = Boolean(process.env.FIRESTORE_EMULATOR_HOST);
 if (!usingEmulators && process.env.SEED_ALLOW_PROD !== "1") {
   console.error("Refusing to seed: start the emulators first, or set SEED_ALLOW_PROD=1.");
   process.exit(1);
 }
-if (!usingEmulators && (!process.env.SEED_ADMIN_PASSWORD || !process.env.SEED_USER_PASSWORD)) {
+const productsOnly = process.env.SEED_PRODUCTS_ONLY === "1";
+if (!usingEmulators && !productsOnly && (!process.env.SEED_ADMIN_PASSWORD || !process.env.SEED_USER_PASSWORD)) {
   console.error("Set SEED_ADMIN_PASSWORD and SEED_USER_PASSWORD when seeding a real project.");
   process.exit(1);
 }
@@ -58,7 +61,8 @@ async function upsertAccount({ email, password, name, role }) {
 }
 
 async function main() {
-  const [, shopper] = await Promise.all(ACCOUNTS.map(upsertAccount));
+  const accounts = productsOnly ? [] : await Promise.all(ACCOUNTS.map(upsertAccount));
+  const shopper = accounts[1];
 
   const existing = await db.collection("products").get();
   const batch = db.batch();
@@ -66,7 +70,7 @@ async function main() {
 
   const now = Date.now();
   catalog.forEach((product, index) => {
-    const demo = DEMO_REVIEWS[product.name];
+    const demo = shopper && DEMO_REVIEWS[product.name];
     const reviews = demo
       ? [{ _id: shopper.uid, user: shopper.uid, name: shopper.name, rating: demo[0], comment: demo[1] }]
       : [];
@@ -89,7 +93,7 @@ async function main() {
   });
   await batch.commit();
 
-  console.log(`Seeded ${catalog.length} products and ${ACCOUNTS.length} accounts.`);
+  console.log(`Seeded ${catalog.length} products and ${accounts.length} accounts.`);
 }
 
 main().then(

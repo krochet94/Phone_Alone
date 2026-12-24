@@ -19,3 +19,21 @@ exports.api = onRequest({ secrets: [STRIPE_SECRET_KEY] }, (req, res) => {
   }
   return app(req, res);
 });
+
+// Billing kill switch (src/killSwitch.js). Runs as its own service account, the
+// only identity in the project allowed to unlink billing.
+const { onMessagePublished } = require("firebase-functions/v2/pubsub");
+
+exports.billingKillSwitch = onMessagePublished(
+  {
+    topic: "billing-alerts",
+    serviceAccount: "billing-kill-switch@",
+    maxInstances: 1,
+  },
+  async (event) => {
+    const { handleBudgetMessage, DEFAULT_CAP_USD } = require("./src/killSwitch");
+    const capUsd = Number(process.env.BILLING_CAP_USD) || DEFAULT_CAP_USD;
+    const projectId = process.env.GCLOUD_PROJECT || process.env.GOOGLE_CLOUD_PROJECT;
+    await handleBudgetMessage(event.data.message.json, { projectId, capUsd });
+  },
+);

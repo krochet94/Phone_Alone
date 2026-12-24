@@ -13,6 +13,8 @@ function errorHandler(err, req, res, next) {
   const statusCode = err.statusCode || 500;
   if (statusCode >= 500) {
     console.error(err);
+    // Never let the CDN keep a server error for a cached route.
+    res.set("Cache-Control", "no-store");
   }
   res.status(statusCode).json({
     success: false,

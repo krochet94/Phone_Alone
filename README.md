@@ -88,20 +88,40 @@ CI runs lint, both test suites and the production build on every push and PR to 
 
 ## Deploy (Firebase Blaze plan)
 
+Live: https://phonealone.web.app (project `phonealone`, alias `prod` in `.firebaserc`).
+
 1. Create a Firebase project and upgrade it to Blaze. Set a budget alert in Google Cloud Billing.
 2. Enable these:
    - Authentication: Email/Password
-   - Firestore
-   - Storage
-3. Run `firebase use --add` and pick the project.
-4. Run `firebase functions:secrets:set STRIPE_SECRET_KEY` and paste your Stripe test secret key.
-5. Copy `frontend/.env.example` to `frontend/.env.production.local` and fill it in with the web app config and your Stripe publishable key.
-6. Run `npm run deploy`. It builds the frontend and deploys Hosting, Functions and the Firestore and Storage rules.
-7. Seed the catalog with:
+   - Firestore (`asia-southeast1`, next to the API)
+   - Storage (`us-central1`: only US buckets get the free tier, and only admin uploads use it)
+3. Run `firebase use --add <project-id> --alias prod`.
+4. Run `firebase functions:secrets:set STRIPE_SECRET_KEY --project prod` and paste your Stripe test secret key.
+5. Copy `frontend/.env.example` to `frontend/.env.production.local` and fill it in with the web app config (`firebase apps:sdkconfig web --project prod`) and your Stripe publishable key.
+6. Create the kill switch's service account (see "Cost guards" below), then run `firebase deploy --project prod`. It builds the frontend and deploys Hosting, both functions and the Firestore and Storage rules.
+7. Seed the catalog (needs `gcloud auth application-default login`):
    ```bash
-   SEED_ALLOW_PROD=1 SEED_ADMIN_PASSWORD=... SEED_USER_PASSWORD=... GCLOUD_PROJECT=<id> npm --prefix functions run seed
+   SEED_ALLOW_PROD=1 SEED_PRODUCTS_ONLY=1 GCLOUD_PROJECT=<id> npm --prefix functions run seed
    ```
-   This needs `gcloud auth application-default login`.
+   Then sign up on the live site and make that account the admin:
+   ```bash
+   GCLOUD_PROJECT=<id> node functions/scripts/make-admin.js <your-email>
+   ```
+   (Leave out `SEED_PRODUCTS_ONLY` and set `SEED_ADMIN_PASSWORD` / `SEED_USER_PASSWORD` to create the demo accounts and reviews instead.)
+
+### Cost guards
+
+A public API on a pay-as-you-go plan needs a ceiling. Three layers, cheapest first:
+
+- **CDN caching** (`functions/src/lib/guard.js`): `GET /products` and `/product/:id` send `s-maxage=60`, `/brands` `s-maxage=3600`. Firebase Hosting serves repeats from its CDN, so a flood of catalog requests never runs the function or reads Firestore.
+- **Per-IP rate limits** (`express-rate-limit`, keyed on the `fastly-client-ip` header Hosting forwards): 300 requests per 5 minutes on the API, 20 per 15 minutes on sign-up, checkout and reviews. The API also runs on at most 3 instances.
+- **Billing kill switch** (`functions/src/killSwitch.js`, function `billingKillSwitch`): the budget publishes to the `billing-alerts` Pub/Sub topic; at $10 in a month the function unlinks billing, so every paid service stops instead of the bill growing. It runs as its own service account with only Project Billing Manager on the project:
+  ```bash
+  gcloud iam service-accounts create billing-kill-switch --project <id>
+  gcloud projects add-iam-policy-binding <id> --member serviceAccount:billing-kill-switch@<id>.iam.gserviceaccount.com --role roles/billing.projectManager --condition None
+  gcloud projects add-iam-policy-binding <id> --member serviceAccount:billing-kill-switch@<id>.iam.gserviceaccount.com --role roles/run.invoker --condition None
+  ```
+  After the first deploy, connect the budget to the topic: Billing → Budgets & alerts → edit the budget → "Connect a Pub/Sub topic". To restore service after it trips: Billing → Account management → link the project again.
 
 ## Project layout
 

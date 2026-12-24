@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "demo-phone-alone"
-  }
+    "default": "demo-phone-alone",
+    "prod": "phonealone"
+  },
+  "targets": {},
+  "etags": {}
 }
