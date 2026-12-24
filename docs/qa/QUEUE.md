@@ -8,9 +8,10 @@ Status: `todo` · `running` · `done → reports/…` · `blocked: <why>`
 
 ## Next
 
-- [todo] Q1 · 1.1–1.6, 2.1–2.3, 3.1–3.6, 4.1–4.3, 5.1–5.4, 6.1–6.3 · built in 8961acb · portfolio pass: UI refresh, a11y, brands API, rating/country/session fixes. 4.1: try logout 3 times.
-- [todo] Q2 · 1.1–1.6, 2.1, 3.1, 6.1–6.3, 6.5, 6.6 · built in 93fd7ee · rooms redesign: Blender renders, new layout, fonts, room colours, empty-cart room.
-- [todo] Q3 · 7.1, 7.2 · built in 85f25a6 · live deploy: CDN cache, per-IP rate limits, billing kill switch.
+- [blocked: merged into Q4] Q1 · 1.1–1.6, 2.1–2.3, 3.1–3.6, 4.1–4.3, 5.1–5.4, 6.1–6.3 · built in 8961acb · portfolio pass: UI refresh, a11y, brands API, rating/country/session fixes.
+- [blocked: merged into Q4] Q2 · 1.1–1.6, 2.1, 3.1, 6.1–6.3, 6.5, 6.6 · built in 93fd7ee · rooms redesign: Blender renders, new layout, fonts, room colours, empty-cart room.
+- [blocked: merged into Q4] Q3 · 7.1, 7.2 · built in 85f25a6 · live deploy: CDN cache, per-IP rate limits, billing kill switch.
+- [todo] Q4 · full regression: 1.1–1.6, 2.1–2.3, 3.1–3.6, 4.1–4.3, 5.1–5.4, 6.1–6.3, 6.5, 6.6 on the emulators, then 7.1–7.2 on the live site (read-only: browse, add to cart, `curl -sI`; never log in, register, review, check out or burst requests there) · built in 4027737 · final pass before the portfolio. 4.1: try logout 3 times. Room images are local renders in `frontend/public/images/rooms/`: a broken one is a finding.
 
 ## Blocked (needs the owner first)
 
