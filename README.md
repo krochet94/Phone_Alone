@@ -99,7 +99,7 @@ Live: https://phonealone.web.app (project `phonealone`, alias `prod` in `.fireba
 4. Run `firebase functions:secrets:set STRIPE_SECRET_KEY --project prod` and paste your Stripe test secret key.
 5. Copy `frontend/.env.example` to `frontend/.env.production.local` and fill it in with the web app config (`firebase apps:sdkconfig web --project prod`) and your Stripe publishable key.
 6. Create the kill switch's service account (see "Cost guards" below), then run `firebase deploy --project prod`. It builds the frontend and deploys Hosting, both functions and the Firestore and Storage rules.
-7. Seed the catalog (needs `gcloud auth application-default login`):
+7. Seed the catalog (needs `gcloud auth application-default login`; if Auth calls fail with `SERVICE_DISABLED` / "requires a quota project", also set `GOOGLE_CLOUD_QUOTA_PROJECT=<id>` for the command):
    ```bash
    SEED_ALLOW_PROD=1 SEED_PRODUCTS_ONLY=1 GCLOUD_PROJECT=<id> npm --prefix functions run seed
    ```
@@ -107,7 +107,7 @@ Live: https://phonealone.web.app (project `phonealone`, alias `prod` in `.fireba
    ```bash
    GCLOUD_PROJECT=<id> node functions/scripts/make-admin.js <your-email>
    ```
-   (Leave out `SEED_PRODUCTS_ONLY` and set `SEED_ADMIN_PASSWORD` / `SEED_USER_PASSWORD` to create the demo accounts and reviews instead.)
+   (Leave out `SEED_PRODUCTS_ONLY` and set `SEED_ADMIN_PASSWORD` / `SEED_USER_PASSWORD`, plus optional `SEED_ADMIN_EMAIL` / `SEED_USER_EMAIL`, to create the demo accounts and reviews instead.)
 
 ### Cost guards
 

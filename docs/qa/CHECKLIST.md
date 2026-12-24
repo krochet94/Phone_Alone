@@ -200,7 +200,7 @@ Expect: "11 found" with room images loaded; the product page shows both room vie
 Expect: step 1 has `Cache-Control: public, max-age=0, s-maxage=3600` and the second answer `X-Cache: HIT`. Step 2 answers 401 with a `RateLimit` header whose `r=` drops by one each time.
 
 ### 7.3 Admin on the live site · human
-Needs: an account Carl registered himself, promoted with `functions/scripts/make-admin.js`.
+Needs: Carl's password for `admin1@phonealone.test` (`customer1@phonealone.test` is the shopper).
 Expect: after logging in, the admin dashboard, product list, orders and users pages load; editing a product's stock saves.
 
 ### 7.4 Billing kill switch wiring · human

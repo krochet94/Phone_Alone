@@ -8,7 +8,7 @@
   - Web app "PhoneAlone Web" config is in `frontend/.env.production.local` (git-ignored). The Stripe publishable key is empty, so checkout is off.
   - `STRIPE_SECRET_KEY` = `sk_test_placeholder` (v1).
   - Artifact Registry cleanup policy: images are deleted after 1 day.
-  - Catalog seeded products-only (11 phones, no demo accounts or reviews; passwords are Carl's).
+  - Seeded by Carl with the full seed: 11 phones, 3 demo reviews, accounts `admin1@phonealone.test` (admin) and `customer1@phonealone.test` (user). Passwords are Carl's only. The seed needed `GOOGLE_CLOUD_QUOTA_PROJECT=phonealone` (README step 7).
   - Checked live: catalog, product page with both room views, cart, login page, admin API 401, no console errors.
 - **Cost guards:** see README → Deploy → Cost guards.
   - CDN caching on the public catalog (a repeat request was a `HIT` from the MNL edge).
@@ -23,7 +23,7 @@
 
 ## Next up
 1. Carl looks at the redesign (QA check 6.4, `human`).
-2. **Live admin:** Carl signs up on the live site with his own password, then run `GCLOUD_PROJECT=phonealone node functions/scripts/make-admin.js <his email>` (with his OK). QA 7.3.
+2. **Live admin UI:** Carl logs in as `admin1@phonealone.test` and checks the admin pages (QA 7.3). Admin role confirmed in Firestore, and the admin API returns 401 when logged out. Not checked live with a token: that needs the Token Creator IAM role.
 3. Stripe end-to-end checkout once Carl has test keys.
 4. After Carl says the build is finished:
    - Job-hunt (`C:\Users\carlj\Documents\Work\job-hunt`): read its CLAUDE.md, ask before adding PhoneAlone to `profile/base-resume.json` and `profile/linkedin.md`, refresh the `master-profile.md` entry (26 API + 45 frontend tests, rooms redesign, live on Firebase with cost guards), and update its STATUS.md.
