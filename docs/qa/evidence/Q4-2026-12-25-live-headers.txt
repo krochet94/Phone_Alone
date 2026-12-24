@@ -1,0 +1,26 @@
+[2026-12-25 01:30:03 +08:00] HEAD https://phonealone.web.app/api/v1/brands
+HTTP/1.1 200 OK
+Cache-Control: public, max-age=0, s-maxage=3600
+Ratelimit: "300-in-5min"; r=299; t=300
+X-Cache: HIT
+
+[2026-12-25 01:30:07 +08:00] HEAD https://phonealone.web.app/api/v1/brands
+HTTP/1.1 200 OK
+Cache-Control: public, max-age=0, s-maxage=3600
+Ratelimit: "300-in-5min"; r=299; t=300
+X-Cache: HIT
+
+[2026-12-25 01:30:11 +08:00] HEAD https://phonealone.web.app/api/v1/me
+HTTP/1.1 401 Unauthorized
+Ratelimit: "300-in-5min"; r=294; t=116
+X-Cache: MISS
+
+[2026-12-25 01:30:16 +08:00] HEAD https://phonealone.web.app/api/v1/me
+HTTP/1.1 401 Unauthorized
+Ratelimit: "300-in-5min"; r=293; t=112
+X-Cache: MISS
+
+[2026-12-25 01:30:20 +08:00] HEAD https://phonealone.web.app/api/v1/me
+HTTP/1.1 401 Unauthorized
+Ratelimit: "300-in-5min"; r=292; t=108
+X-Cache: MISS
