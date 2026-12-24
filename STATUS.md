@@ -1,4 +1,4 @@
-# STATUS: Phone_Alone revamp (2026-12-16)
+# STATUS: Phone_Alone revamp (2026-12-24)
 
 `main` on GitHub = `d6f6f61` (pushed 2026-12-16 at Carl's request, fast-forward from `revamp`). CI green on `d6f6f61`. Work continues on `revamp`; push only when Carl says so.
 
@@ -26,13 +26,22 @@
 - A real Stripe payment (no test keys) and a real deploy (no Firebase project yet).
 - Logout once didn't take during the smoke run and couldn't be reproduced. Codex check 4.1 tries it 3 times.
 
+## In progress
+- **UI redesign with Blender assets and a demo catalog** (session "PhoneAlone: UI redesign with Blender assets", from 2026-12-24). Nothing in the repo has changed yet.
+  - Waiting for Carl to open Blender 5.3 and start the MCP add-on's server (localhost:9876), then say "Blender is open" there.
+  - It shows a sample render, a sample page and the proposal first. Build only after Carl's OK.
+  - Draft direction: "Every phone gets its own room". Recommended, not decided: 12 made-up phones from 4 made-up brands.
+
 ## Next up
-1. Codex: run queue line Q1 (`docs/qa/QUEUE.md`); then Claude fixes any `docs/qa/findings/` marked open.
-2. Deploy (README → Deploy), which needs Carl's Firebase project on Blaze plus a budget alert. A live demo link is the biggest portfolio win.
-3. Stripe end-to-end checkout once Carl adds test keys.
-4. After the build is done and Carl says so: job-hunt resume/LinkedIn entry, then the Portfolio site phase.
+1. Finish the UI redesign and demo catalog above.
+2. Deploy (README → Deploy), best after the redesign. The session "PhoneAlone: fix QA findings or deploy" is waiting for Carl's project ID: he creates the Firebase project on Blaze and sets a budget alert.
+3. Codex: run queue line Q1 (`docs/qa/QUEUE.md`); then Claude fixes any open findings. There were none on 2026-12-24.
+4. Stripe end-to-end checkout once Carl adds test keys.
+5. After the build is done and Carl says so: job-hunt resume/LinkedIn entry, then the Portfolio site phase.
 
 ## For Carl
 - Rotate the leaked MongoDB Atlas user and the PayPal sandbox secret. They're still in the public git history.
 - The old seller names are also in git history (`functions/src/data/products.json` and the old `backend/`). Rewriting history is your call.
 - `backend/config/config.env` (old local secrets, git-ignored) is still on disk.
+- Old MongoDB data was not copied to Firebase; the store uses seed data. Check for anything worth keeping before deleting the old database.
+- `7955c33` and later commits are on `revamp` only. Say if you want them pushed to `main`.
