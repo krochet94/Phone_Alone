@@ -1,6 +1,8 @@
 import React from "react";
 // Bootstrap first so the app theme in App.css overrides it.
 import "bootstrap/dist/css/bootstrap.css";
+import "@fontsource-variable/gabarito";
+import "@fontsource-variable/instrument-sans";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./App.css";

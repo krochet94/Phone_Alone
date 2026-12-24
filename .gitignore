@@ -22,3 +22,5 @@ functions/.env.local
 .claude/
 firestore-debug.log
 ui-debug.log
+design/blender/*.blend
+design/blender/*.blend1

@@ -23,7 +23,8 @@ const Header = () => {
     <header className="site-header">
       <nav className="container header-inner" aria-label="Main">
         <Link to="/" className="brand" aria-label="PhoneAlone home">
-          <img src="/images/logo.png" id="nav-logo" alt="" />
+          <span className="brand-mark" aria-hidden="true" />
+          <span className="brand-word" aria-hidden="true">PhoneAlone</span>
         </Link>
 
         <div className="header-search">

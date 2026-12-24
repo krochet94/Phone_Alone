@@ -45,7 +45,8 @@ const Cart = () => {
       <MetaData title="Your Cart" />
       <div className="container page">
         {cartItems.length === 0 ? (
-          <div className="empty-state">
+          <div className="empty-state empty-cart">
+            <img src="/images/rooms/empty.webp" alt="" width="800" height="1000" />
             <h1 className="page-title">Your cart is empty</h1>
             <p className="text-muted">Browse the catalog and add a phone to get started.</p>
             <Link to="/" className="btn btn-primary">

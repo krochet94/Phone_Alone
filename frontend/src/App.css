@@ -3,33 +3,38 @@
    Colours are checked for WCAG AA contrast against the surfaces they sit on. */
 
 :root {
-  --pa-ink: #0f172a;
-  --pa-text: #1e293b;
-  --pa-muted: #556070;
-  --pa-bg: #f8fafc;
+  --pa-ink: #211a33;
+  --pa-text: #211a33;
+  --pa-muted: #5c5570;
+  --pa-bg: #ecebf2;
   --pa-surface: #ffffff;
-  --pa-border: #e2e8f0;
-  --pa-brand: #15803d;
-  --pa-brand-hover: #166534;
-  --pa-brand-soft: #dcfce7;
+  --pa-panel: #f6f5fa;
+  --pa-border: #cfcbdc;
+  --pa-brand: #211a33;
+  --pa-brand-hover: #3a3052;
+  --pa-brand-soft: #e4e0f0;
+  --pa-accent: #f0c24b;
+  --pa-link: #4a3aa8;
+  --pa-font: "Instrument Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --pa-display: "Gabarito Variable", var(--pa-font);
   --pa-star: #f59e0b;
   --pa-danger: #b91c1c;
   --pa-radius: 12px;
   --pa-radius-sm: 8px;
   --pa-shadow: 0 1px 2px rgb(15 23 42 / 6%), 0 4px 16px rgb(15 23 42 / 6%);
   --pa-shadow-hover: 0 2px 4px rgb(15 23 42 / 8%), 0 12px 28px rgb(15 23 42 / 12%);
-  --pa-focus: 0 0 0 3px rgb(21 128 61 / 35%);
+  --pa-focus: 0 0 0 3px rgb(74 58 168 / 40%);
 
   /* Bootstrap 5.3 variables */
-  --bs-body-font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bs-body-font-family: var(--pa-font);
   --bs-body-color: var(--pa-text);
   --bs-body-bg: var(--pa-bg);
   --bs-primary: var(--pa-brand);
-  --bs-primary-rgb: 21, 128, 61;
-  --bs-link-color: var(--pa-brand);
-  --bs-link-color-rgb: 21, 128, 61;
-  --bs-link-hover-color: var(--pa-brand-hover);
-  --bs-link-hover-color-rgb: 22, 101, 52;
+  --bs-primary-rgb: 33, 26, 51;
+  --bs-link-color: var(--pa-link);
+  --bs-link-color-rgb: 74, 58, 168;
+  --bs-link-hover-color: var(--pa-ink);
+  --bs-link-hover-color-rgb: 33, 26, 51;
   --bs-border-color: var(--pa-border);
   --bs-border-radius: var(--pa-radius-sm);
   --bs-secondary-color: var(--pa-muted);
@@ -64,8 +69,9 @@ h4,
 h5,
 h6 {
   color: var(--pa-ink);
+  font-family: var(--pa-display);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .text-muted {
@@ -74,7 +80,7 @@ h6 {
 
 /* Visible keyboard focus everywhere (mouse clicks stay clean). */
 :focus-visible {
-  outline: 3px solid var(--pa-brand);
+  outline: 3px solid var(--pa-link);
   outline-offset: 2px;
 }
 
@@ -115,8 +121,8 @@ h6 {
   --bs-btn-hover-border-color: var(--pa-brand-hover);
   --bs-btn-active-bg: var(--pa-brand-hover);
   --bs-btn-active-border-color: var(--pa-brand-hover);
-  --bs-btn-disabled-bg: #86a893;
-  --bs-btn-disabled-border-color: #86a893;
+  --bs-btn-disabled-bg: #8f89a3;
+  --bs-btn-disabled-border-color: #8f89a3;
 }
 
 .btn-outline-primary {
@@ -162,8 +168,8 @@ h6 {
 #login_button:disabled,
 #review_btn:disabled,
 #cart_btn:disabled {
-  background-color: #86a893;
-  border-color: #86a893;
+  background-color: #8f89a3;
+  border-color: #8f89a3;
 }
 
 /* Surfaces */
@@ -194,8 +200,9 @@ h6 {
   position: sticky;
   top: 0;
   z-index: 1020;
-  background: var(--pa-ink);
-  box-shadow: 0 1px 0 rgb(255 255 255 / 6%);
+  background: rgb(236 235 242 / 92%);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--pa-border);
 }
 
 .header-inner {
@@ -212,11 +219,33 @@ h6 {
   align-items: center;
 }
 
-#nav-logo {
-  /* The logo PNG is dark; invert it to sit on the dark header. */
-  filter: invert(100%) brightness(110%);
-  width: 150px;
-  height: auto;
+.brand {
+  gap: 0.55rem;
+  color: var(--pa-ink);
+  text-decoration: none;
+}
+
+/* A phone standing alone: dark body, yellow screen. */
+.brand-mark {
+  width: 22px;
+  height: 30px;
+  border-radius: 4px;
+  background: var(--pa-ink);
+  display: grid;
+  place-items: center;
+}
+
+.brand-mark::before {
+  content: "";
+  width: 14px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--pa-accent);
+}
+
+.brand-word {
+  font: 800 1.5rem/1 var(--pa-display);
+  letter-spacing: -0.03em;
 }
 
 .header-actions {
@@ -228,7 +257,7 @@ h6 {
 .cart-link {
   display: inline-flex;
   align-items: center;
-  color: #e2e8f0;
+  color: var(--pa-ink);
   text-decoration: none;
   font-weight: 600;
   padding: 0.4rem 0.5rem;
@@ -236,8 +265,8 @@ h6 {
 }
 
 .cart-link:hover {
-  color: #fff;
-  background: rgb(255 255 255 / 8%);
+  color: var(--pa-ink);
+  background: var(--pa-brand-soft);
 }
 
 #cart_count {
@@ -245,7 +274,7 @@ h6 {
   min-width: 1.4rem;
   padding: 0.05rem 0.4rem;
   border-radius: 999px;
-  background: #4ade80;
+  background: var(--pa-accent);
   color: var(--pa-ink);
   font-size: 0.8rem;
   font-weight: 700;
@@ -258,7 +287,7 @@ h6 {
   gap: 0.5rem;
   background: transparent !important;
   border: none !important;
-  color: #e2e8f0 !important;
+  color: var(--pa-ink) !important;
   font-weight: 600;
 }
 
@@ -270,7 +299,7 @@ h6 {
   width: 2.2rem;
   height: 2.2rem;
   object-fit: cover;
-  border: 2px solid rgb(255 255 255 / 20%);
+  border: 2px solid var(--pa-border);
 }
 
 .dropdown-menu {
@@ -294,21 +323,23 @@ h6 {
 }
 
 #search_field {
-  height: 2.5rem;
-  border: none;
+  height: 2.75rem;
+  border: 1.5px solid var(--pa-border);
+  border-right: 0;
   border-radius: var(--pa-radius-sm) 0 0 var(--pa-radius-sm);
   padding: 0 1rem;
 }
 
 #search_btn {
   border-radius: 0 var(--pa-radius-sm) var(--pa-radius-sm) 0;
-  background: #4ade80;
+  background: var(--pa-accent);
   color: var(--pa-ink);
   padding: 0 1rem;
 }
 
 #search_btn:hover {
-  background: #86efac;
+  background: var(--pa-brand-hover);
+  color: #fff;
 }
 
 @media (max-width: 767.98px) {
@@ -322,31 +353,7 @@ h6 {
   }
 }
 
-/* Hero */
-.hero {
-  background: linear-gradient(135deg, #14532d 0%, var(--pa-brand) 55%, #22c55e 100%);
-  color: #fff;
-  padding: 2.75rem 0;
-}
-
-.hero h1 {
-  color: #fff;
-  font-size: clamp(1.75rem, 3vw + 1rem, 2.75rem);
-  margin-bottom: 0.5rem;
-}
-
-.hero p {
-  margin: 0;
-  font-size: 1.1rem;
-  opacity: 0.95;
-}
-
 /* Filters */
-.filters {
-  position: sticky;
-  top: 5.5rem;
-}
-
 .filter-group {
   border: 0;
   padding: 0;
@@ -553,7 +560,7 @@ h6 {
 }
 
 .greenColor {
-  color: var(--pa-brand);
+  color: #1f6b45;
 }
 
 .carousel {
@@ -565,7 +572,6 @@ h6 {
 .carousel img {
   object-fit: contain;
   max-height: 460px;
-  mix-blend-mode: multiply;
 }
 
 .review-card .review_user {
@@ -622,12 +628,11 @@ h6 {
 }
 
 .cart-item-image {
-  width: 88px;
-  height: 88px;
-  object-fit: contain;
-  background: #f1f5f9;
+  width: 72px;
+  height: 90px;
+  object-fit: cover;
+  background: var(--pa-panel);
   border-radius: var(--pa-radius-sm);
-  mix-blend-mode: multiply;
 }
 
 .cart-item-name {
@@ -787,8 +792,8 @@ h6 {
 }
 
 .wrapper form .btn:disabled {
-  background-color: #86a893;
-  border-color: #86a893;
+  background-color: #8f89a3;
+  border-color: #8f89a3;
 }
 
 .wrapper form a {
@@ -969,7 +974,7 @@ input[type="number"] {
 }
 
 .site-footer a {
-  color: #86efac;
+  color: var(--pa-accent);
 }
 
 /* Admin */
@@ -982,7 +987,7 @@ input[type="number"] {
 
 #sidebar {
   width: 100%;
-  background: #1e293b;
+  background: var(--pa-ink);
   color: #fff;
   padding: 1rem 0.5rem;
 }
@@ -1035,4 +1040,408 @@ input[type="number"] {
 
 .table {
   --bs-table-bg: var(--pa-surface);
+}
+
+/* ------------------------------------------------------------------
+   Rooms redesign: "Every phone gets its own room."
+   The catalog is a building cut open: an ink frame (the slabs) holding
+   a lobby, a front desk with the filters, and one coloured room per phone.
+   Room colours come from each product (lib/room.js).
+   ------------------------------------------------------------------ */
+.building {
+  --slab: 12px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--slab);
+  padding: var(--slab);
+  background: var(--pa-ink);
+  border-radius: 20px;
+}
+
+.lobby,
+.desk,
+.floors-head,
+.floors-empty,
+.floors-loading,
+.floors-pages {
+  background: var(--pa-panel);
+  border-radius: 10px;
+}
+
+.lobby {
+  grid-column: span 7;
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.lobby h1 {
+  font-size: clamp(2.6rem, 5.6vw, 5.2rem);
+  font-weight: 800;
+  line-height: 0.93;
+  letter-spacing: -0.035em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.lobby p {
+  font-size: 1.125rem;
+  color: var(--pa-muted);
+  max-width: 42ch;
+  margin-bottom: 1.25rem;
+}
+
+.desk {
+  grid-column: span 5;
+  padding: 1.5rem;
+}
+
+.desk-wide {
+  grid-column: 1 / -1;
+}
+
+.desk .filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1rem;
+}
+
+.desk .filters > :first-child,
+.desk .filters > fieldset {
+  grid-column: 1 / -1;
+}
+
+.desk .filter-group {
+  margin: 0;
+}
+
+.desk-wide .filters {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.floors {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--slab);
+}
+
+.floors-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.9rem 1.25rem;
+}
+
+.floors-head h2 {
+  font-size: 1.4rem;
+}
+
+.floors-head h2:focus {
+  outline: none;
+}
+
+.floors-loading {
+  padding: 2rem;
+}
+
+.floors-pages {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 1rem 0;
+}
+
+.rooms {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--slab);
+  margin: 0;
+}
+
+.room {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--wall);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.room-view {
+  overflow: hidden;
+}
+
+.room-view img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.room:hover .room-view img,
+.room:focus-within .room-view img {
+  transform: scale(1.03);
+}
+
+.room-tag {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
+  padding: 0.9rem 1rem 1rem;
+  background: var(--floor);
+  color: var(--on-floor);
+}
+
+.room-brand {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.room-tag .room-brand {
+  color: inherit;
+}
+
+.room-name {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.room-name a {
+  color: var(--on-floor);
+  text-decoration: none;
+}
+
+.room-name a:focus-visible {
+  outline: none;
+}
+
+.room-name a:focus-visible::after {
+  outline: 4px solid var(--pa-accent);
+  outline-offset: -4px;
+  border-radius: 10px;
+}
+
+.room-price {
+  margin: 0;
+  font: 700 1.15rem/1.2 var(--pa-display);
+}
+
+.room-tag .ratings {
+  grid-column: 1 / -1;
+  margin-top: 0.25rem;
+  color: inherit;
+}
+
+/* Stars and review count take the room's text colour, so they read on light and dark floors. */
+.room-tag .rating-outer {
+  color: color-mix(in srgb, var(--on-floor) 35%, transparent);
+}
+
+.room-tag .rating-inner::before,
+.room-tag .no_of_reviews {
+  color: var(--on-floor);
+}
+
+/* Product page: the phone's room on the left, the details on the right. */
+.showroom {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.showroom-room {
+  background: var(--wall);
+  border: 12px solid var(--pa-ink);
+  border-radius: 20px;
+  overflow: hidden;
+  position: sticky;
+  top: 6rem;
+}
+
+.showroom-room .carousel {
+  background: transparent;
+  border-radius: 0;
+}
+
+.showroom-room .carousel img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  height: auto;
+  max-height: none;
+}
+
+.showroom-info .room-brand {
+  color: var(--pa-muted);
+}
+
+.product-title {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+#product_price {
+  font: 800 2rem/1 var(--pa-display);
+  margin: 1.25rem 0;
+}
+
+.buy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  background: var(--pa-border);
+  border: 1px solid var(--pa-border);
+  border-radius: var(--pa-radius);
+  overflow: hidden;
+}
+
+.spec-grid > div {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+  gap: 0 0.5rem;
+  padding: 0.85rem 1rem;
+  background: var(--pa-surface);
+}
+
+.spec-grid svg {
+  grid-row: span 2;
+  margin-top: 0.2rem;
+  color: var(--pa-muted);
+}
+
+.spec-grid dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--pa-muted);
+}
+
+.spec-grid dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.description {
+  max-width: 62ch;
+}
+
+/* Empty cart: an empty room, plinth and all. */
+.empty-cart img {
+  display: block;
+  width: min(260px, 70%);
+  height: auto;
+  margin: 0 auto 1.5rem;
+  border: 10px solid var(--pa-ink);
+  border-radius: 18px;
+}
+
+/* Admin dashboard stat cards, in room colours */
+.stat-card {
+  border: 0;
+  border-radius: var(--pa-radius);
+  color: #fff;
+}
+.stat-card .card-footer {
+  background: rgb(0 0 0 / 14%);
+  border-top: 0;
+}
+.stat-ink { background: var(--pa-ink); }
+.stat-teal { background: #125658; }
+.stat-wine { background: #5e1a26; }
+.stat-olive { background: #5f6d2e; }
+.stat-butter { background: var(--pa-accent); color: var(--pa-ink); }
+
+@media (max-width: 1199.98px) {
+  .rooms {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991.98px) {
+  .lobby,
+  .desk {
+    grid-column: 1 / -1;
+  }
+  .desk-wide .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .showroom {
+    grid-template-columns: 1fr;
+  }
+  .showroom-room {
+    position: static;
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .building {
+    --slab: 8px;
+    border-radius: 16px;
+  }
+  .rooms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .room-tag {
+    grid-template-columns: 1fr;
+    padding: 0.7rem 0.75rem 0.8rem;
+  }
+  .room-name,
+  .room-price {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .lobby {
+    padding: 1.4rem 1.25rem;
+    gap: 1rem;
+  }
+  .lobby h1 {
+    font-size: 2.4rem;
+  }
+  .lobby p {
+    font-size: 1rem;
+    margin-bottom: 0.9rem;
+  }
+  .desk {
+    padding: 1rem;
+  }
+  .desk .filters {
+    gap: 0.6rem 0.75rem;
+  }
+  .desk .filter-label {
+    font-size: 0.78rem;
+    margin-bottom: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-view img {
+    transition: none;
+  }
 }

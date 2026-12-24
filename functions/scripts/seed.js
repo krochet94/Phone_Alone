@@ -77,6 +77,7 @@ async function main() {
       specs: product.specs,
       description: product.description,
       images: product.images,
+      room: product.room || null,
       seller: product.seller,
       stock: product.stock,
       reviews,

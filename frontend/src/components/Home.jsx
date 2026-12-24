@@ -86,18 +86,24 @@ const Home = () => {
   return (
     <>
       <MetaData title={keyword ? `Results for "${keyword}"` : "Buy Smartphone Online"} />
-      {!keyword && (
-        <section className="hero">
-          <div className="container">
-            <h1>Find your next phone</h1>
-            <p>Compare specs, read reviews and check out securely with Stripe.</p>
-          </div>
-        </section>
-      )}
       <div className="container page">
-        <div className="row g-4">
-          <aside className="col-12 col-md-4 col-lg-3" aria-labelledby="filters_heading">
-            <div className="filters surface">
+        <div className="building">
+          {!keyword && (
+            <section className="lobby" aria-labelledby="lobby_heading">
+              <h1 id="lobby_heading">Every phone gets its own room.</h1>
+              <div>
+                <p>
+                  One phone at a time, so you can see each one properly. Compare specs, read reviews
+                  and check out with Stripe.
+                </p>
+                <a className="btn btn-primary btn-lg" href="#products_heading">
+                  Browse phones
+                </a>
+              </div>
+            </section>
+          )}
+          <aside className={keyword ? "desk desk-wide" : "desk"} aria-labelledby="filters_heading">
+            <div className="filters">
               <div className="d-flex justify-content-between align-items-center mb-3">
                 <h2 id="filters_heading" className="h6 mb-0">Filters</h2>
                 {filtersActive && (
@@ -194,24 +200,26 @@ const Home = () => {
             </div>
           </aside>
 
-          <section className="col-12 col-md-8 col-lg-9" aria-labelledby="products_heading">
-            <div className="d-flex justify-content-between align-items-baseline mb-3">
-              <h2 id="products_heading" className="h4 mb-0">
-                {keyword ? <>Results for &ldquo;{keyword}&rdquo;</> : "Latest phones"}
+          <section className="floors" aria-labelledby="products_heading">
+            <div className="floors-head">
+              <h2 id="products_heading" className="h4 mb-0" tabIndex={-1}>
+                {keyword ? <>Results for &ldquo;{keyword}&rdquo;</> : "All phones"}
               </h2>
               {!loading && <p className="text-muted small mb-0">{count ?? 0} found</p>}
             </div>
 
             {loading ? (
-              <Loader />
+              <div className="floors-loading">
+                <Loader />
+              </div>
             ) : products && products.length > 0 ? (
-              <ul id="products" className="list-unstyled row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3">
+              <ul id="products" className="rooms list-unstyled">
                 {products.map((product) => (
                   <Product key={product._id} product={product} />
                 ))}
               </ul>
             ) : (
-              <div className="empty-state surface">
+              <div className="empty-state floors-empty">
                 <p className="mb-2">No phones match these filters.</p>
                 {filtersActive && (
                   <button type="button" className="btn btn-outline-primary btn-sm" onClick={reset}>
@@ -222,7 +230,7 @@ const Home = () => {
             )}
 
           {!loading && resPerPage < count && (
-            <nav className="d-flex justify-content-center mt-5" aria-label="Product pages">
+            <nav className="floors-pages" aria-label="Product pages">
               <Pagination>
                 <Pagination.First
                   onClick={() => {

@@ -156,18 +156,28 @@ Expect: the file picker only offers images. The product appears in the list and 
 
 ### 6.1 Mobile layout · agent
 Where: `/`, `/product/<id>`, `/cart` at 375 × 812
-Expect: no sideways scrolling. Header: logo and cart/login on the first row, search on its own row. Filters stack above the products. Cards are one per row. Cart rows wrap without overlapping.
+Expect: no sideways scrolling. Header: logo and cart/login on the first row, search on its own row. Filters stack above the products. Phone rooms are two per row, and the start of "All phones" shows on the first screen. Cart rows wrap without overlapping.
 
 ### 6.2 Keyboard only · agent
 Where: `/`
 1. Press Tab once on page load.
 2. Press Enter.
 3. Keep tabbing through the header, filters and the first product cards.
-Expect: step 1 shows a "Skip to content" link. Step 2 moves focus to the main content. Every focused element has a visible green focus ring. Each product card is a single tab stop (its title link) and Enter opens the product.
+Expect: step 1 shows a "Skip to content" link. Step 2 moves focus to the main content. Every focused element has a visible focus ring (purple, or yellow on a room card). Each product card is a single tab stop (its title link) and Enter opens the product.
 
 ### 6.3 Screen-reader names · agent
 Where: any page (use the accessibility snapshot)
 Expect: cart link reads "Cart, N items"; search box "Search phones"; search button "Search"; star ratings "Rated X out of 5"; quantity buttons "Increase/Decrease quantity …"; the checkout bar is a "Checkout progress" navigation with the current step marked.
 
 ### 6.4 Overall look · human
-The owner's judgement: does the refreshed design (dark header, green brand colour, card grid) look like a portfolio-quality store on desktop and phone?
+The owner's judgement: does the rooms design (ink "building" frame, one coloured room per phone, Blender renders) look like a portfolio-quality store on desktop and phone?
+
+### 6.5 Rooms design · agent
+Where: `/`, then a product page, then `/cart` with an empty cart
+Expect: each phone card shows its own coloured room render and a floor-coloured label with brand, name, price and stars, all readable (dark text on the yellow and pink floors, white elsewhere). The product page shows the phone's room on the left with back and front views. The empty cart shows an empty room. The footer says the pictures are illustrations and the store isn't affiliated with any brand. Repeat at 375 × 812.
+
+### 6.6 Admin-added phone · agent
+Needs: admin login
+1. Add a product in the admin with any image.
+2. Open `/`.
+Expect: the new phone's card uses the neutral dark room colours and its label is readable.

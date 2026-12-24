@@ -41,7 +41,7 @@ const Dashboard = () => {
             <>
               <div className="row pe-4">
                 <div className="col-xl-12 col-sm-12 mb-3">
-                  <div className="card text-white bg-primary o-hidden h-100">
+                  <div className="card stat-card stat-ink o-hidden h-100">
                     <div className="card-body">
                       <div className="text-center card-font-size">
                         Total Amount
@@ -54,7 +54,7 @@ const Dashboard = () => {
 
               <div className="row pe-4">
                 <div className="col-xl-3 col-sm-6 mb-3">
-                  <div className="card text-white bg-success o-hidden h-100">
+                  <div className="card stat-card stat-teal o-hidden h-100">
                     <div className="card-body">
                       <div className="text-center card-font-size">
                         Products
@@ -74,7 +74,7 @@ const Dashboard = () => {
                 </div>
 
                 <div className="col-xl-3 col-sm-6 mb-3">
-                  <div className="card text-white bg-danger o-hidden h-100">
+                  <div className="card stat-card stat-wine o-hidden h-100">
                     <div className="card-body">
                       <div className="text-center card-font-size">
                         Orders
@@ -94,7 +94,7 @@ const Dashboard = () => {
                 </div>
 
                 <div className="col-xl-3 col-sm-6 mb-3">
-                  <div className="card text-dark bg-info o-hidden h-100">
+                  <div className="card stat-card stat-butter o-hidden h-100">
                     <div className="card-body">
                       <div className="text-center card-font-size">
                         Users
@@ -114,7 +114,7 @@ const Dashboard = () => {
                 </div>
 
                 <div className="col-xl-3 col-sm-6 mb-3">
-                  <div className="card text-dark bg-warning o-hidden h-100">
+                  <div className="card stat-card stat-olive o-hidden h-100">
                     <div className="card-body">
                       <div className="text-center card-font-size">
                         Out of Stock

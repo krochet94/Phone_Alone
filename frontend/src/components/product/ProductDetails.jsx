@@ -26,6 +26,19 @@ import StarPicker from "../review/StarPicker";
 import QuantityStepper from "../layouts/QuantityStepper";
 import Rating from "../layouts/Rating";
 import { formatPrice } from "../../lib/format";
+import { roomStyle } from "../../lib/room";
+
+// Seeded phones have a back view then a front view.
+const VIEW_NAMES = ["back view", "front view"];
+
+const SPECS = [
+  ["Processor", faMicrochip, (s) => s.processor],
+  ["Memory", faMemory, (s) => `${s.memory} GB`],
+  ["Storage", faHdd, (s) => `${s.storage} GB`],
+  ["Display", faMobileAlt, (s) => `${s.display}"`],
+  ["Camera", faCamera, (s) => `${s.camera?.rear} MP rear, ${s.camera?.front} MP front`],
+  ["OS", faCog, (s) => s.os],
+];
 
 const ProductDetails = () => {
   const dispatch = useDispatch();
@@ -85,121 +98,53 @@ const ProductDetails = () => {
       ) : (
         <>
           <MetaData title={product.name} />
-          <div className="container container-fluid">
-            <div className="row d-flex justify-content-around mt-5">
-              <div className="col-12 col-lg-5">
-                <h1 className="product-title">{product.name}</h1>
-                <p id="product_id">
-                  Brand: {product.brand}
-                  <br />
-                  Product # {product._id}
-                </p>
-                <hr />
-                <Rating value={product.rating} reviews={product.numOfReviews} />
-                <div className="img-fluid mt-3">
-                  <Carousel pause="hover">
-                    {product.images &&
-                      product.images.map((image) => (
-                        <Carousel.Item key={image.public_id}>
-                          <img
-                            className="d-block w-100"
-                            src={image.url}
-                            alt={product.name}
-                          />
-                        </Carousel.Item>
-                      ))}
-                  </Carousel>
-                </div>
+          <div className="container page">
+            <div className="showroom">
+              <div className="showroom-room" style={roomStyle(product)}>
+                <Carousel pause="hover" interval={null} indicators={(product.images?.length || 0) > 1}
+                  controls={(product.images?.length || 0) > 1}>
+                  {product.images &&
+                    product.images.map((image, i) => (
+                      <Carousel.Item key={image.public_id}>
+                        <img
+                          className="d-block w-100"
+                          src={image.url}
+                          alt={`${product.name}, ${VIEW_NAMES[i] || `image ${i + 1}`}`}
+                          width="800"
+                          height="1000"
+                        />
+                      </Carousel.Item>
+                    ))}
+                </Carousel>
               </div>
-              <div className="col-12 col-lg-5 mt-5">
+
+              <div className="showroom-info">
+                <p className="room-brand mb-1" id="product_id">
+                  {product.brand}
+                  <span className="visually-hidden">, product {product._id}</span>
+                </p>
+                <h1 className="product-title">{product.name}</h1>
+                <Rating value={product.rating} reviews={product.numOfReviews} />
                 <p id="product_price">{formatPrice(product.price)}</p>
-                <div className="mt-2 container bg-light border border-dark rounded">
-                  <ul className="list-unstyled row ">
-                    <li className="col-12 col-lg-6 d-flex justify-content-start align-items-center p-3">
-                      <FontAwesomeIcon
-                        icon={faMicrochip}
-                        className="col-6 h1" aria-hidden="true"
-                      />
-                      <div className="col-6">
-                        <span>Processor</span>
-                        <br />
-                        <strong>
-                          {product.specs && product.specs.processor}
-                        </strong>
-                      </div>
-                    </li>
-                    <li className="col-12 col-lg-6 d-flex justify-content-start align-items-center p-2">
-                      <FontAwesomeIcon icon={faMemory} className="col-6 h1" aria-hidden="true" />
-                      <div className="col-6">
-                        <span>Memory</span>
-                        <br />
-                        <strong>{product.specs && `${product.specs.memory} GB`}</strong>
-                      </div>
-                    </li>
-                    <li className="col-12 col-lg-6 d-flex justify-content-start align-items-center p-2">
-                      <FontAwesomeIcon icon={faHdd} className="col-6 h1" aria-hidden="true" />
-                      <div className="col-6">
-                        <span>Storage</span>
-                        <br />
-                        <strong>
-                          {product.specs && `${product.specs.storage} GB`}
-                        </strong>
-                      </div>
-                    </li>
-                    <li className="col-12 col-lg-6 d-flex justify-content-start align-items-center p-2">
-                      <FontAwesomeIcon
-                        icon={faMobileAlt}
-                        className="col-6 h1" aria-hidden="true"
-                      />
-                      <div className="col-6">
-                        <span>Display</span>
-                        <br />
-                        <strong>
-                          {product.specs && `${product.specs.display}"`}
-                        </strong>
-                      </div>
-                    </li>
-                    <li className="col-12 col-lg-6 d-flex justify-content-start align-items-center p-2">
-                      <FontAwesomeIcon icon={faCamera} className="col-6 h1" aria-hidden="true" />
-                      <div className="col-6">
-                        <span>Camera</span>
-                        <br />
-                        <strong>
-                          {product.specs && product.specs.camera.rear}MP Rear +{" "}
-                          {product.specs && product.specs.camera.front}MP front
-                        </strong>
-                      </div>
-                    </li>
-                    <li className="col-12 col-lg-6 d-flex justify-content-start align-items-center p-2">
-                      <FontAwesomeIcon icon={faCog} className="col-6 h1" aria-hidden="true" />
-                      <div className="col-6">
-                        <span>OS</span>
-                        <br />
-                        <strong>{product.specs && product.specs.os}</strong>
-                      </div>
-                    </li>
-                  </ul>
-                </div>
-                <hr />
-                <div className="d-flex align-items-center flex-wrap gap-3">
+
+                <div className="buy-row">
                   <QuantityStepper
                     value={quantity}
                     max={product.stock}
                     onDecrease={decQuantity}
                     onIncrease={incQuantity}
                   />
-                <button
-                  type="button"
-                  id="cart_btn"
-                  className="btn btn-primary"
-                  onClick={addToCart}
-                  disabled={product.stock === 0}
-                >
-                  Add to Cart
-                </button>
+                  <button
+                    type="button"
+                    id="cart_btn"
+                    className="btn btn-primary btn-lg"
+                    onClick={addToCart}
+                    disabled={product.stock === 0}
+                  >
+                    Add to Cart
+                  </button>
                 </div>
-                <p className="mt-2">
-                  Status:{" "}
+                <p className="mt-3 mb-0">
                   <span
                     id="stock_status"
                     className={product.stock > 0 ? "greenColor" : "redColor"}
@@ -208,11 +153,20 @@ const ProductDetails = () => {
                   </span>
                 </p>
 
-                <hr />
+                <h2 className="h5 mt-4">Specs</h2>
+                <dl className="spec-grid">
+                  {SPECS.map(([label, icon, value]) => (
+                    <div key={label}>
+                      <FontAwesomeIcon icon={icon} aria-hidden="true" />
+                      <dt>{label}</dt>
+                      <dd>{product.specs ? value(product.specs) : ""}</dd>
+                    </div>
+                  ))}
+                </dl>
 
-                <h2 className="h5 mt-2">Description</h2>
-                <div style={{ textAlign: "justify" }}>
-                  <ShowMoreText lines={2} more="More" less="Less">
+                <h2 className="h5 mt-4">Description</h2>
+                <div className="description">
+                  <ShowMoreText lines={3} more="More" less="Less">
                     {product.description}
                   </ShowMoreText>
                 </div>

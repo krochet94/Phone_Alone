@@ -18,18 +18,22 @@
     "rating": 4.6,
     "images": [
       {
-        "public_id": "Phone_Alone/Products/huawei-p30-pro-1_gwtsx0",
-        "url": "https://res.cloudinary.com/krochet94/image/upload/v1654252277/Phone_Alone/Products/huawei-p30-pro-1_gwtsx0.jpg"
+        "public_id": "rooms/huawei-p30-pro-back",
+        "url": "/images/rooms/huawei-p30-pro-back.webp"
       },
       {
-        "public_id": "Phone_Alone/Products/huawei-p30-pro-2_opcihx",
-        "url": "https://res.cloudinary.com/krochet94/image/upload/v1654252278/Phone_Alone/Products/huawei-p30-pro-2_opcihx.jpg"
+        "public_id": "rooms/huawei-p30-pro-front",
+        "url": "/images/rooms/huawei-p30-pro-front.webp"
       }
     ],
     "seller": "PhoneAlone Store",
     "stock": 0,
     "numOfReviews": 29,
-    "reviews": []
+    "reviews": [],
+    "room": {
+      "wall": "#6C5BB5",
+      "floor": "#45378A"
+    }
   },
   {
     "name": "Infinix Hot 11s",
@@ -50,14 +54,22 @@
     "rating": 3.4,
     "images": [
       {
-        "public_id": "Phone_Alone/Products/infinix-hot-11s_tdkrfi",
-        "url": "https://res.cloudinary.com/krochet94/image/upload/v1654252278/Phone_Alone/Products/infinix-hot-11s_tdkrfi.jpg"
+        "public_id": "rooms/infinix-hot-11s-back",
+        "url": "/images/rooms/infinix-hot-11s-back.webp"
+      },
+      {
+        "public_id": "rooms/infinix-hot-11s-front",
+        "url": "/images/rooms/infinix-hot-11s-front.webp"
       }
     ],
     "seller": "Metro Mobile",
     "stock": 21,
     "numOfReviews": 15,
-    "reviews": []
+    "reviews": [],
+    "room": {
+      "wall": "#2E8F6E",
+      "floor": "#1C5E48"
+    }
   },
   {
     "name": "Apple iPhone 13 Pro",
@@ -78,18 +90,22 @@
     "rating": 4.4,
     "images": [
       {
-        "public_id": "Phone_Alone/Products/apple-iphone-13-pro-1_npqjoe",
-        "url": "https://res.cloudinary.com/krochet94/image/upload/v1654252277/Phone_Alone/Products/apple-iphone-13-pro-1_npqjoe.jpg"
+        "public_id": "rooms/apple-iphone-13-pro-back",
+        "url": "/images/rooms/apple-iphone-13-pro-back.webp"
       },
       {
-        "public_id": "Phone_Alone/Products/apple-iphone-13-pro-2_qal6ab",
-        "url": "https://res.cloudinary.com/krochet94/image/upload/v1654252277/Phone_Alone/Products/apple-iphone-13-pro-2_qal6ab.jpg"
+        "public_id": "rooms/apple-iphone-13-pro-front",
+        "url": "/images/rooms/apple-iphone-13-pro-front.webp"
       }
     ],
     "seller": "Gadget Hub",
     "stock": 5,
     "numOfReviews": 45,
-    "reviews": []
+    "reviews": [],
+    "room": {
+      "wall": "#D98A5F",
+      "floor": "#A55A35"
+    }
   },
   {
     "name": "Samsung Galaxy S21 Ultra 5G",
@@ -110,14 +126,22 @@
     "rating": 4.5,
     "images": [
       {
-        "public_id": "Phone_Alone/Products/samsung-galaxy-s21-ultra-5g_vb9wkz",
-        "url": "https://res.cloudinary.com/krochet94/image/upload/v1654252278/Phone_Alone/Products/samsung-galaxy-s21-ultra-5g_vb9wkz.jpg"
+        "public_id": "rooms/samsung-galaxy-s21-ultra-back",
+        "url": "/images/rooms/samsung-galaxy-s21-ultra-back.webp"
+      },
+      {
+        "public_id": "rooms/samsung-galaxy-s21-ultra-front",
+        "url": "/images/rooms/samsung-galaxy-s21-ultra-front.webp"
       }
     ],
     "seller": "Pocket Tech",
     "stock": 12,
     "numOfReviews": 17,
-    "reviews": []
+    "reviews": [],
+    "room": {
+      "wall": "#8F2D3C",
+      "floor": "#5E1A26"
+    }
   },
   {
     "name": "Xiaomi 11T Pro",
@@ -138,14 +162,22 @@
     "rating": 3.7,
     "images": [
       {
-        "public_id": "Phone_Alone/Products/xiaomi-11t-pro_y7a3re",
-        "url": "https://res.cloudinary.com/krochet94/image/upload/v1654252278/Phone_Alone/Products/xiaomi-11t-pro_y7a3re.jpg"
+        "public_id": "rooms/xiaomi-11t-pro-back",
+        "url": "/images/rooms/xiaomi-11t-pro-back.webp"
+      },
+      {
+        "public_id": "rooms/xiaomi-11t-pro-front",
+        "url": "/images/rooms/xiaomi-11t-pro-front.webp"
       }
     ],
     "seller": "Signal Shop",
     "stock": 9,
     "numOfReviews": 105,
-    "reviews": []
+    "reviews": [],
+    "room": {
+      "wall": "#3D5FC4",
+      "floor": "#263F8C"
+    }
   },
   {
     "name": "Vivo X70",
@@ -166,14 +198,22 @@
     "rating": 4,
     "images": [
       {
-        "public_id": "Phone_Alone/Products/vivo-x70_dqzr6z",
-        "url": "https://res.cloudinary.com/krochet94/image/upload/v1654252278/Phone_Alone/Products/vivo-x70_dqzr6z.jpg"
+        "public_id": "rooms/vivo-x70-back",
+        "url": "/images/rooms/vivo-x70-back.webp"
+      },
+      {
+        "public_id": "rooms/vivo-x70-front",
+        "url": "/images/rooms/vivo-x70-front.webp"
       }
     ],
     "seller": "PhoneAlone Store",
     "stock": 22,
     "numOfReviews": 67,
-    "reviews": []
+    "reviews": [],
+    "room": {
+      "wall": "#F0C24B",
+      "floor": "#C8932A"
+    }
   },
   {
     "name": "OPPO Reno 10x",
@@ -194,18 +234,22 @@
     "rating": 4.2,
     "images": [
       {
-        "public_id": "Phone_Alone/Products/oppo-reno-10x-1_htyaww",
-        "url": "https://res.cloudinary.com/krochet94/image/upload/v1654252277/Phone_Alone/Products/oppo-reno-10x-1_htyaww.jpg"
+        "public_id": "rooms/oppo-reno-10x-back",
+        "url": "/images/rooms/oppo-reno-10x-back.webp"
       },
       {
-        "public_id": "Phone_Alone/Products/oppo-reno-10x-2_vzjjec",
-        "url": "https://res.cloudinary.com/krochet94/image/upload/v1654252278/Phone_Alone/Products/oppo-reno-10x-2_vzjjec.jpg"
+        "public_id": "rooms/oppo-reno-10x-front",
+        "url": "/images/rooms/oppo-reno-10x-front.webp"
       }
     ],
     "seller": "Metro Mobile",
     "stock": 19,
     "numOfReviews": 121,
-    "reviews": []
+    "reviews": [],
+    "room": {
+      "wall": "#E59BAC",
+      "floor": "#BE6A80"
+    }
   },
   {
     "name": "Realme GT Master Edition",
@@ -226,14 +270,22 @@
     "rating": 3.6,
     "images": [
       {
-        "public_id": "Phone_Alone/Products/realme-gt-master-edition_zanjgv",
-        "url": "https://res.cloudinary.com/krochet94/image/upload/v1654252278/Phone_Alone/Products/realme-gt-master-edition_zanjgv.jpg"
+        "public_id": "rooms/realme-gt-master-back",
+        "url": "/images/rooms/realme-gt-master-back.webp"
+      },
+      {
+        "public_id": "rooms/realme-gt-master-front",
+        "url": "/images/rooms/realme-gt-master-front.webp"
       }
     ],
     "seller": "Gadget Hub",
     "stock": 4,
     "numOfReviews": 91,
-    "reviews": []
+    "reviews": [],
+    "room": {
+      "wall": "#E8703A",
+      "floor": "#B9471F"
+    }
   },
   {
     "name": "Realme 9 5G Speed",
@@ -254,14 +306,22 @@
     "rating": 3.7,
     "images": [
       {
-        "public_id": "Phone_Alone/Products/realme-9-5g-speed-1_enpbtr",
-        "url": "https://res.cloudinary.com/krochet94/image/upload/v1655212595/Phone_Alone/Products/realme-9-5g-speed-1_enpbtr.jpg"
+        "public_id": "rooms/realme-9-5g-speed-back",
+        "url": "/images/rooms/realme-9-5g-speed-back.webp"
+      },
+      {
+        "public_id": "rooms/realme-9-5g-speed-front",
+        "url": "/images/rooms/realme-9-5g-speed-front.webp"
       }
     ],
     "seller": "Pocket Tech",
     "stock": 2,
     "numOfReviews": 15,
-    "reviews": []
+    "reviews": [],
+    "room": {
+      "wall": "#1F7F80",
+      "floor": "#125658"
+    }
   },
   {
     "name": "Apple iPhone SE",
@@ -282,18 +342,22 @@
     "rating": 3.9,
     "images": [
       {
-        "public_id": "Phone_Alone/Products/apple-iphone-se-1_hlxj8b",
-        "url": "https://res.cloudinary.com/krochet94/image/upload/v1655212595/Phone_Alone/Products/apple-iphone-se-1_hlxj8b.jpg"
+        "public_id": "rooms/apple-iphone-se-back",
+        "url": "/images/rooms/apple-iphone-se-back.webp"
       },
       {
-        "public_id": "Phone_Alone/Products/apple-iphone-se-2_d2115n",
-        "url": "https://res.cloudinary.com/krochet94/image/upload/v1655212595/Phone_Alone/Products/apple-iphone-se-2_d2115n.jpg"
+        "public_id": "rooms/apple-iphone-se-front",
+        "url": "/images/rooms/apple-iphone-se-front.webp"
       }
     ],
     "seller": "Signal Shop",
     "stock": 1,
     "numOfReviews": 35,
-    "reviews": []
+    "reviews": [],
+    "room": {
+      "wall": "#8A9A4B",
+      "floor": "#5F6D2E"
+    }
   },
   {
     "name": "Poco X4 GT",
@@ -314,13 +378,21 @@
     "rating": 5,
     "images": [
       {
-        "public_id": "Phone_Alone/Products/f9m4hjgv9axu6ec8fuxi",
-        "url": "https://res.cloudinary.com/krochet94/image/upload/v1656779748/Phone_Alone/Products/f9m4hjgv9axu6ec8fuxi.jpg"
+        "public_id": "rooms/poco-x4-gt-back",
+        "url": "/images/rooms/poco-x4-gt-back.webp"
+      },
+      {
+        "public_id": "rooms/poco-x4-gt-front",
+        "url": "/images/rooms/poco-x4-gt-front.webp"
       }
     ],
     "seller": "PhoneAlone Store",
     "stock": 3,
     "numOfReviews": 0,
-    "reviews": []
+    "reviews": [],
+    "room": {
+      "wall": "#4A4F5C",
+      "floor": "#2E323C"
+    }
   }
 ]
