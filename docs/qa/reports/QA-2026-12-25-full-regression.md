@@ -1,8 +1,8 @@
 # QA report: Q4 full regression, 2026-12-25
 
-**Queue line:** - [done → reports/QA-2026-12-25-full-regression.md] Q4 · full regression: 1.1–1.6, 2.1–2.3, 3.1–3.6, 4.1–4.3, 5.1–5.4, 6.1–6.3, 6.5, 6.6 on the emulators, then 7.1–7.2 on the live site (read-only: browse, add to cart, `curl -sI`; never log in, register, review, check out or burst requests there) · built in 4027737 · final pass before the portfolio. 4.1: try logout 3 times. Room images are local renders in `frontend/public/images/rooms/`: a broken one is a finding.
+**Queue line:** - [done → reports/QA-2026-12-25-full-regression.md] Q4 · full regression: 1.1–1.6, 2.1–2.3, 3.1–3.6, 4.1–4.3, 5.1–5.4, 6.1–6.3, 6.5, 6.6 on the emulators, then 7.1–7.2 on the live site (read-only: browse, add to cart, `curl -sI`; never log in, register, review, check out or burst requests there) · built in 4f2a0e0 · final pass before the portfolio. 4.1: try logout 3 times. Room images are local renders in `frontend/public/images/rooms/`: a broken one is a finding.
 
-**Build:** `revamp` at `070b157`. **Tester:** Codex.
+**Build:** `revamp` at `272bd33`. **Tester:** Codex.
 
 **Where:** Local Vite at `http://localhost:5173` and Firebase Emulator Suite under `demo-phone-alone`. Chromium at 1320 × 900 and 375 × 812. Authenticated follow-up ran in the built-in Codex browser at 1320 × 900. Live site at `https://phonealone.web.app` in an isolated signed-out browser context. Header checks used five HEAD requests spaced at least four seconds apart.
 

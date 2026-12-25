@@ -1,8 +1,8 @@
 # QA report: Q5 local re-check, 2026-12-25
 
-**Queue line:** - [done → reports/QA-2026-12-25-q5-recheck.md] Q5 · re-test F-001–F-006, then 1.1, 2.1, 3.3, 3.5, 3.6, 5.1, 5.4 (now including the QA-TEST delete, allowed by rule 6), 6.1 at 375 × 812 on the emulators · built in c4ca221 · Q4 fixes: mobile cart "+" (F-003), step bar on the payments-off page (F-005), checklist updated to the rooms design (F-001, F-002, F-004, F-006).
+**Queue line:** - [done → reports/QA-2026-12-25-q5-recheck.md] Q5 · re-test F-001–F-006, then 1.1, 2.1, 3.3, 3.5, 3.6, 5.1, 5.4 (now including the QA-TEST delete, allowed by rule 6), 6.1 at 375 × 812 on the emulators · built in ae695fa · Q4 fixes: mobile cart "+" (F-003), step bar on the payments-off page (F-005), checklist updated to the rooms design (F-001, F-002, F-004, F-006).
 
-**Build:** `revamp` at `e570af7` with fixes in `c4ca221`. **Tester:** Codex.
+**Build:** `revamp` at `a50ef82` with fixes in `ae695fa`. **Tester:** Codex.
 
 **Where:** Vite at `http://localhost:5173`, Firebase Emulator Suite project `demo-phone-alone`, and the built-in Codex browser at 1320 × 900 and 375 × 812.
 

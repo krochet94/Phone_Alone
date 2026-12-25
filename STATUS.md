@@ -1,9 +1,9 @@
 # Status: Phone_Alone revamp (updated 2026-12-25)
 
-`origin/main` = `d6261ed` (fast-forward from `revamp`, pushed 2026-12-25 on Carl's OK; CI green). Work continues on `revamp`. Push only when Carl says so.
+`origin/main` = `revamp` tip. History from `ad8416d` on was rewritten 2026-12-25 on Carl's OK (author krochet94 with the GitHub noreply email, no Claude co-author lines) and force-pushed; old hashes in docs were mapped to the new ones. Local backup branch `backup/pre-rewrite-2026-12-25` (delete once happy). Work continues on `revamp`. Push only when Carl says so.
 
 ## Done recently
-- **Cleanup (2026-12-25, pushed to main `d6261ed`, CI green, Hosting deployed):** `4bee49b` in-range dep updates + root audit fix; `f977484` removed CRA manifest/icons, old Huawei photos, unused logo, stale ignore lines; local `backend/` folder deleted (Carl OK). Repo has no Vercel config left. depcheck/knip: no unused packages or files. All checks green.
+- **Cleanup (2026-12-25, pushed to main `1f687e4`, CI green, Hosting deployed):** `554d7f5` in-range dep updates + root audit fix; `5bbd568` removed CRA manifest/icons, old Huawei photos, unused logo, stale ignore lines; local `backend/` folder deleted (Carl OK). Repo has no Vercel config left. depcheck/knip: no unused packages or files. All checks green.
 - **Deployed:** live at https://phonealone.web.app (Firebase project `phonealone`, alias `prod`).
   - Firestore is in asia-southeast1, the same region as the API. The Storage bucket is in US-CENTRAL1, where the free tier applies; only admin uploads use it.
   - Web app "PhoneAlone Web" config is in `frontend/.env.production.local` (git-ignored). The Stripe publishable key is empty, so checkout is off.
@@ -17,8 +17,8 @@
   - Billing kill switch `billingKillSwitch` unlinks billing at $10 a month. It runs as SA `billing-kill-switch@` (Project Billing Manager + run.invoker). A $1.23 test message was ignored correctly; the disable path is unit-tested only. Carl connected the budget to the `billing-alerts` topic.
 - Seed: `SEED_PRODUCTS_ONLY=1` mode. `functions/scripts/make-admin.js <email>` promotes a self-registered account.
 - Tests: API 26/26 (5 new in `test/guard.test.js`), frontend 47/47, lint clean, build OK.
-- Q4 fixes (`c4ca221`, deployed): mobile cart "+" no longer covered (F-003); the payments-off page keeps the step bar (F-005); checklist matches the rooms design (F-001/2/4/6).
-- Rooms redesign (`93fd7ee`): Blender room per phone, real brands as stylised illustrations. `design/blender/render.py` renders them (about 4 min on GPU).
+- Q4 fixes (`ae695fa`, deployed): mobile cart "+" no longer covered (F-003); the payments-off page keeps the step bar (F-005); checklist matches the rooms design (F-001/2/4/6).
+- Rooms redesign (`80cab90`): Blender room per phone, real brands as stylised illustrations. `design/blender/render.py` renders them (about 4 min on GPU).
 
 ## In progress
 - Nothing uncommitted.
@@ -33,8 +33,8 @@
    - Then the Portfolio site (`C:\Users\carlj\Desktop\WebDev\Personal\Portfolio`): review it, propose a plan featuring CoreLIS, TeachSmartSolution and PhoneAlone, and get Carl's OK before building.
 
 ## QA
-- Q4 full regression (`1e34396`) found F-001–F-006; fixed in `c4ca221`. Q5 re-check (`31e51a4`): all 8 checks passed, all six findings `verified`. No open findings, queue empty.
-- Q4 fixes deployed 2026-12-25 (Hosting only, `--only hosting`; backend unchanged since `85f25a6`). Live CSS has the new cart grid and the PaymentsDisabled chunk returns 200.
+- Q4 full regression (`da15cd0`) found F-001–F-006; fixed in `ae695fa`. Q5 re-check (`d2446be`): all 8 checks passed, all six findings `verified`. No open findings, queue empty.
+- Q4 fixes deployed 2026-12-25 (Hosting only, `--only hosting`; backend unchanged since `4d4abd9`). Live CSS has the new cart grid and the PaymentsDisabled chunk returns 200.
 
 ## Blockers / waiting on owner
 - Stripe test keys (Carl sets the secret himself, then redeploy with the pk in `.env.production.local`).

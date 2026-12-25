@@ -8,12 +8,12 @@ Status: `todo` · `running` · `done → reports/…` · `blocked: <why>`
 
 ## Next
 
-- [blocked: merged into Q4] Q1 · 1.1–1.6, 2.1–2.3, 3.1–3.6, 4.1–4.3, 5.1–5.4, 6.1–6.3 · built in 8961acb · portfolio pass: UI refresh, a11y, brands API, rating/country/session fixes.
-- [blocked: merged into Q4] Q2 · 1.1–1.6, 2.1, 3.1, 6.1–6.3, 6.5, 6.6 · built in 93fd7ee · rooms redesign: Blender renders, new layout, fonts, room colours, empty-cart room.
-- [blocked: merged into Q4] Q3 · 7.1, 7.2 · built in 85f25a6 · live deploy: CDN cache, per-IP rate limits, billing kill switch.
-- [done → reports/QA-2026-12-25-full-regression.md] Q4 · full regression: 1.1–1.6, 2.1–2.3, 3.1–3.6, 4.1–4.3, 5.1–5.4, 6.1–6.3, 6.5, 6.6 on the emulators, then 7.1–7.2 on the live site (read-only: browse, add to cart, `curl -sI`; never log in, register, review, check out or burst requests there) · built in 4027737 · final pass before the portfolio. 4.1: try logout 3 times. Room images are local renders in `frontend/public/images/rooms/`: a broken one is a finding.
-- [done → reports/QA-2026-12-25-q5-recheck.md] Q5 · re-test F-001–F-006, then 1.1, 2.1, 3.3, 3.5, 3.6, 5.1, 5.4 (now including the QA-TEST delete, allowed by rule 6), 6.1 at 375 × 812 on the emulators · built in c4ca221 · Q4 fixes: mobile cart "+" (F-003), step bar on the payments-off page (F-005), checklist updated to the rooms design (F-001, F-002, F-004, F-006).
-- [todo] Q6 · 1.1, 2.1, 3.1, 4.1, 5.1 on the emulators, then 7.1 on the live site after the next Hosting deploy (read-only) · built in f977484 · dependency patch/minor updates (axios, react-router, vite, firebase, Stripe SDKs) and removed the unused CRA manifest, its icons and old images: check no 404s in the console or network tab.
+- [blocked: merged into Q4] Q1 · 1.1–1.6, 2.1–2.3, 3.1–3.6, 4.1–4.3, 5.1–5.4, 6.1–6.3 · built in 16d3b1f · portfolio pass: UI refresh, a11y, brands API, rating/country/session fixes.
+- [blocked: merged into Q4] Q2 · 1.1–1.6, 2.1, 3.1, 6.1–6.3, 6.5, 6.6 · built in 80cab90 · rooms redesign: Blender renders, new layout, fonts, room colours, empty-cart room.
+- [blocked: merged into Q4] Q3 · 7.1, 7.2 · built in 4d4abd9 · live deploy: CDN cache, per-IP rate limits, billing kill switch.
+- [done → reports/QA-2026-12-25-full-regression.md] Q4 · full regression: 1.1–1.6, 2.1–2.3, 3.1–3.6, 4.1–4.3, 5.1–5.4, 6.1–6.3, 6.5, 6.6 on the emulators, then 7.1–7.2 on the live site (read-only: browse, add to cart, `curl -sI`; never log in, register, review, check out or burst requests there) · built in 4f2a0e0 · final pass before the portfolio. 4.1: try logout 3 times. Room images are local renders in `frontend/public/images/rooms/`: a broken one is a finding.
+- [done → reports/QA-2026-12-25-q5-recheck.md] Q5 · re-test F-001–F-006, then 1.1, 2.1, 3.3, 3.5, 3.6, 5.1, 5.4 (now including the QA-TEST delete, allowed by rule 6), 6.1 at 375 × 812 on the emulators · built in ae695fa · Q4 fixes: mobile cart "+" (F-003), step bar on the payments-off page (F-005), checklist updated to the rooms design (F-001, F-002, F-004, F-006).
+- [todo] Q6 · 1.1, 2.1, 3.1, 4.1, 5.1 on the emulators, then 7.1 on the live site after the next Hosting deploy (read-only) · built in 5bbd568 · dependency patch/minor updates (axios, react-router, vite, firebase, Stripe SDKs) and removed the unused CRA manifest, its icons and old images: check no 404s in the console or network tab.
 
 ## Blocked (needs the owner first)
 
