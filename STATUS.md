@@ -16,7 +16,7 @@
   - Billing kill switch `billingKillSwitch` unlinks billing at $10 a month. It runs as SA `billing-kill-switch@` (Project Billing Manager + run.invoker). A $1.23 test message was ignored correctly; the disable path is unit-tested only. Carl connected the budget to the `billing-alerts` topic.
 - Seed: `SEED_PRODUCTS_ONLY=1` mode. `functions/scripts/make-admin.js <email>` promotes a self-registered account.
 - Tests: API 26/26 (5 new in `test/guard.test.js`), frontend 47/47, lint clean, build OK.
-- Q4 fixes (`c4ca221`, not deployed yet): mobile cart "+" no longer covered (F-003); the payments-off page keeps the step bar (F-005); checklist matches the rooms design (F-001/2/4/6).
+- Q4 fixes (`c4ca221`, deployed): mobile cart "+" no longer covered (F-003); the payments-off page keeps the step bar (F-005); checklist matches the rooms design (F-001/2/4/6).
 - Rooms redesign (`93fd7ee`): Blender room per phone, real brands as stylised illustrations. `design/blender/render.py` renders them (about 4 min on GPU).
 
 ## In progress
@@ -32,7 +32,7 @@
 
 ## QA
 - Q4 full regression (`1e34396`) found F-001–F-006; fixed in `c4ca221`. Q5 re-check (`31e51a4`): all 8 checks passed, all six findings `verified`. No open findings, queue empty.
-- Live site still runs the pre-fix build: redeploy (`firebase deploy --project prod`) only on Carl's OK.
+- Q4 fixes deployed 2026-12-25 (Hosting only, `--only hosting`; backend unchanged since `85f25a6`). Live CSS has the new cart grid and the PaymentsDisabled chunk returns 200.
 
 ## Blockers / waiting on owner
 - Stripe test keys (Carl sets the secret himself, then redeploy with the pk in `.env.production.local`).
