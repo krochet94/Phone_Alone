@@ -1,4 +1,4 @@
-# Status: Phone_Alone revamp (updated 2026-12-24)
+# Status: Phone_Alone revamp (updated 2026-12-25)
 
 `origin/main` = `d6f6f61` (CI green). Work continues on `revamp` (not pushed). Push only when Carl says so.
 
@@ -15,7 +15,8 @@
   - Per-IP rate limits: 300 per 5 min, and 20 per 15 min on sign-up, checkout and reviews. Keyed on `fastly-client-ip`; verified to count per visitor, not per edge node.
   - Billing kill switch `billingKillSwitch` unlinks billing at $10 a month. It runs as SA `billing-kill-switch@` (Project Billing Manager + run.invoker). A $1.23 test message was ignored correctly; the disable path is unit-tested only. Carl connected the budget to the `billing-alerts` topic.
 - Seed: `SEED_PRODUCTS_ONLY=1` mode. `functions/scripts/make-admin.js <email>` promotes a self-registered account.
-- Tests: API 26/26 (5 new in `test/guard.test.js`), frontend 45/45, lint clean.
+- Tests: API 26/26 (5 new in `test/guard.test.js`), frontend 47/47, lint clean, build OK.
+- Q4 fixes (`c4ca221`, not deployed yet): mobile cart "+" no longer covered (F-003); the payments-off page keeps the step bar (F-005); checklist matches the rooms design (F-001/2/4/6).
 - Rooms redesign (`93fd7ee`): Blender room per phone, real brands as stylised illustrations. `design/blender/render.py` renders them (about 4 min on GPU).
 
 ## In progress
@@ -30,8 +31,9 @@
    - Then the Portfolio site (`C:\Users\carlj\Desktop\WebDev\Personal\Portfolio`): review it, propose a plan featuring CoreLIS, TeachSmartSolution and PhoneAlone, and get Carl's OK before building.
 
 ## QA
-- No findings yet (`docs/qa/findings/` is empty).
-- Queue: Q1 todo (`8961acb`), Q2 todo (`93fd7ee`, rooms design) and Q3 todo (live deploy, section 7). Codex hasn't run any.
+- Q4 full regression done by Codex (`1e34396`): 22 passed, F-001–F-006 found. All six now `fixed (c4ca221)`: two code fixes, four stale checklist lines.
+- Queue: Q5 todo = Codex re-check of F-001–F-006 plus 1.1, 2.1, 3.3, 3.5, 3.6, 5.1, 5.4 (QA-TEST delete now explicitly allowed), 6.1.
+- Live site still runs the pre-fix build: redeploy (`firebase deploy --project prod`) only on Carl's OK.
 
 ## Blockers / waiting on owner
 - Stripe test keys (Carl sets the secret himself, then redeploy with the pk in `.env.production.local`).
