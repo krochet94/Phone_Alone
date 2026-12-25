@@ -57,5 +57,5 @@ Repo: `C:\Users\carlj\Desktop\WebDev\Personal\Phone_Alone` (Windows, PowerShell)
 ## Practical notes
 
 - After an emulator restart, a browser that was signed in may log `400` errors from `127.0.0.1:9099/securetoken…` once. That is the dead session being dropped, not a finding, as long as the page still loads.
-- Product images come from Cloudinary URLs in the seed data; a missing image there is not an app bug.
+- Product images are the room renders in `frontend/public/images/rooms/`; admin uploads go to Firebase Storage.
 - The owner reads results on his phone: keep messages short, lead with the result.
