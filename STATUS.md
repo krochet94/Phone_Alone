@@ -3,7 +3,7 @@
 `origin/main` = `ab17fb0`; `revamp` is 4 doc/QA commits ahead (STATUS, AGENTS.md live-check rules `9fbaaad`, Q6 `66af90f`), not pushed. History from `ad8416d` on was rewritten 2026-12-25 on Carl's OK (author krochet94 with the GitHub noreply email, no Claude co-author lines) and force-pushed; old hashes in docs were mapped to the new ones. Local backup branch `backup/pre-rewrite-2026-12-25` (delete once happy). Work continues on `revamp`. Push only when Carl says so.
 
 ## Done recently
-- **Portfolio demo account guards (2026-12-25, not deployed):** `DEMO_UID` config (`functions/.env.<id>`, git-ignored) locks one customer: 403 on profile update, admin edit/delete; never admin; UI hides profile/password/reset email. Its reviews are hidden from the public and not counted. Hourly `demoReset` restores credentials (recreates if deleted), deletes its reviews and its orders older than 24 h (stock returned). `scripts/make-demo.js` creates the account. README → "Portfolio demo account".
+- **Portfolio demo account guards (2026-12-25, deployed functions + hosting):** `DEMO_UID` config (`functions/.env.<id>`, git-ignored) locks one customer: 403 on profile update, admin edit/delete; never admin; UI hides profile/password/reset email. Its reviews are hidden from the public and not counted. Hourly `demoReset` restores credentials (recreates if deleted), deletes its reviews and its orders older than 24 h (stock returned). `scripts/make-demo.js` creates the account. README → "Portfolio demo account".
 - **GitHub cleanup (2026-12-25):** Vercel disconnected by Carl; old environments and all 36 Vercel/Cyclic deployment records deleted; repo description, website (phonealone.web.app) and topics updated. `gh` active account is now `krochet94` (`carl-aragoncillo_VIT` still logged in for Vitura). Global: no Claude attribution in commits/PRs (`~/.claude/settings.json` + CLAUDE.md), `~/.gitconfig.personal` = krochet94 + noreply email.
 - **Cleanup (2026-12-25, pushed to main `1f687e4`, CI green, Hosting deployed):** `554d7f5` in-range dep updates + root audit fix; `5bbd568` removed CRA manifest/icons, old Huawei photos, unused logo, stale ignore lines; local `backend/` folder deleted (Carl OK). Repo has no Vercel config left. depcheck/knip: no unused packages or files. All checks green.
 - **Deployed:** live at https://phonealone.web.app (Firebase project `phonealone`, alias `prod`).
@@ -26,7 +26,7 @@
 - Nothing uncommitted.
 
 ## Next up
-0. **Demo account (Carl):** run `make-demo.js` with a new password → put `DEMO_UID` in `functions/.env.phonealone` → `firebase functions:secrets:set DEMO_PASSWORD --project prod` → deploy → send email + password to the Portfolio session. Then QA 8.3.
+0. **Demo account live:** `demo@phonealone.test` (password chosen by Carl, public on purpose; in secret `DEMO_PASSWORD` v1). `DEMO_UID` in git-ignored `functions/.env.phonealone`. Two manual `demoReset` runs: first restored credentials (no prior state), second a no-op; logs hold counts only. Login sent to the Portfolio session. Left: Carl's live check QA 8.3, Codex Q7, push `revamp`.
 1. Carl looks at the redesign (QA check 6.4, `human`).
 2. **Live admin UI:** Carl logs in as `admin1@phonealone.test` and checks the admin pages (QA 7.3). Admin role confirmed in Firestore, and the admin API returns 401 when logged out. Not checked live with a token: that needs the Token Creator IAM role.
 3. Stripe end-to-end checkout once Carl has test keys.
