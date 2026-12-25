@@ -26,6 +26,7 @@ const Cart = lazy(() => import("./components/cart/Cart"));
 const Shipping = lazy(() => import("./components/cart/Shipping"));
 const ConfirmOrder = lazy(() => import("./components/cart/ConfirmOrder"));
 const OrderSuccess = lazy(() => import("./components/cart/OrderSuccess"));
+const PaymentsDisabled = lazy(() => import("./components/cart/PaymentsDisabled"));
 const Payment = lazy(() => import("./components/cart/Payment"));
 const ListOrders = lazy(() => import("./components/order/ListOrders"));
 const OrderDetails = lazy(() => import("./components/order/OrderDetails"));
@@ -41,15 +42,6 @@ const ProductReviews = lazy(() => import("./components/admin/ProductReviews"));
 
 const stripeKey = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY;
 const stripePromise = stripeKey ? loadStripe(stripeKey) : null;
-
-const PaymentsDisabled = () => (
-  <div className="container page">
-    <div className="empty-state">
-      <h1 className="page-title">Payments are not configured</h1>
-      <p>Set VITE_STRIPE_PUBLISHABLE_KEY (and the API's STRIPE_SECRET_KEY) to enable checkout.</p>
-    </div>
-  </div>
-);
 
 function App() {
   useEffect(() => {

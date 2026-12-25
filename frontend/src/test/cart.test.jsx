@@ -4,6 +4,10 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import axios from "axios";
 import Cart from "../components/cart/Cart";
+import PaymentsDisabled from "../components/cart/PaymentsDisabled";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import process from "node:process";
 import { cartReducer } from "../reducers/cartReducers";
 import { ADD_TO_CART, CLEAR_CART, REMOVE_ITEM_CART } from "../constants/cartConstants";
 import { axeViolations, phone, renderWithProviders } from "./utils";
@@ -80,6 +84,43 @@ describe("Cart page", () => {
 
   it("has no detectable accessibility violations", async () => {
     const { container } = renderWithProviders(<Cart />, withItems([item()]));
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});
+
+describe("Cart row on phones (QA F-003)", () => {
+  // jsdom has no layout, so pin the contract between the markup and the phone grid:
+  // every direct child of a cart row has its own named area, and "+" can't land
+  // under the remove button again.
+  it("places each part of a row in its own grid area", () => {
+    renderWithProviders(<Cart />, { state: { cart: { cartItems: [item()], shippingInfo: {} } }, route: "/cart" });
+    const row = screen.getByRole("listitem");
+    const parts = [...row.children].map((el) => el.id ? `#${el.id}` : `.${el.classList[0]}`);
+    expect(parts).toEqual([".cart-item-image", ".cart-item-info", ".stockCounter", "#delete_cart_item"]);
+
+    // Vitest stubs CSS imports, so read the theme file itself.
+    const themeCss = readFileSync(
+      ["src/App.css", "frontend/src/App.css"].map((p) => resolve(process.cwd(), p)).find((p) => existsSync(p)),
+      "utf8"
+    );
+    const phone = themeCss.slice(themeCss.search(/@media \(max-width: 575\.98px\) \{\s*\.cart-item \{/));
+    expect(phone).toMatch(/"image info info"\s*"image qty remove"/);
+    const areas = { ".cart-item-image": "image", ".cart-item-info": "info", ".stockCounter": "qty", "#delete_cart_item": "remove" };
+    for (const [selector, area] of Object.entries(areas)) {
+      const escaped = selector.replace(".", "\\.");
+      expect(phone).toMatch(new RegExp(`\\.cart-item > ${escaped} \\{[^}]*grid-area: ${area};`));
+    }
+  });
+});
+
+describe("Payments not configured (QA F-005)", () => {
+  it("keeps the step bar so the shopper can go back to Confirm order", async () => {
+    const { container } = renderWithProviders(<PaymentsDisabled />, { route: "/payment" });
+    expect(screen.getByRole("heading", { name: "Payments are not configured" })).toBeInTheDocument();
+    const steps = screen.getByRole("navigation", { name: "Checkout progress" });
+    expect(within(steps).getByRole("link", { name: "Confirm order" })).toHaveAttribute("href", "/order/confirm");
+    expect(within(steps).getByRole("link", { name: "Shipping" })).toHaveAttribute("href", "/shipping");
+    expect(within(steps).getByText("Payment")).toHaveAttribute("aria-current", "step");
     expect(await axeViolations(container)).toEqual([]);
   });
 });

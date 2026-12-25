@@ -26,7 +26,7 @@ Expect: exact result
 ### 1.1 Home shows the catalog · quick
 Where: `/` signed out
 1. Open `/`.
-Expect: header (logo, search box, "Cart" with a count, "Log in"), green "Find your next phone" banner, a Filters panel on the left, "Latest phones" with "11 found", and 8 product cards (brand, name, stars, review count, price like `$1,170.00`). Pagination with page 2 below the cards.
+Expect: header (logo, search box, "Cart" with a count, "Log in"), the rooms hero "Every phone gets its own room." with the Filters panel beside it (to its right on desktop), an "All phones" heading with "11 found", and 8 product cards (brand, name, stars, review count, price like `$1,170.00`). Pagination with page 2 below the cards.
 
 ### 1.2 Brand filter comes from the API · agent
 Where: `/`
@@ -61,7 +61,7 @@ Expect: the catalog loads and the Apple filter shows 2 phones. The header shows 
 
 ### 2.1 Product details · agent
 Where: `/` → click "Apple iPhone 13 Pro"
-Expect: title, "Brand: Apple", 5 filled stars with "(1 review)", image carousel, price `$1,170.00`, specs with units (Memory "8 GB", Storage "128 GB", Display `6.1"`), "In Stock", "Sold by: …" shows a shop name, and a "Customer reviews" section with the demo shopper's 5-star review drawn as 5 full stars.
+Expect: the brand caption "APPLE" (small caps) above the title, 5 filled stars with "(1 review)", image carousel, price `$1,170.00`, specs with units (Memory "8 GB", Storage "128 GB", Display `6.1"`), "In Stock", "Sold by: …" shows a shop name, and a "Customer reviews" section with the demo shopper's 5-star review drawn as 5 full stars.
 
 ### 2.2 Quantity stepper · agent
 Where: product page of a phone with stock ≥ 2
@@ -92,7 +92,7 @@ Expect: "Your cart is empty" and a "Shop phones" button that goes to `/`. Header
 ### 3.3 Checkout sign-in redirect and steps · agent
 Where: `/cart` with an item, signed out · Needs: demo shopper sign-in (see AGENTS.md rule 3)
 1. Click "Check out", sign in.
-Expect: you land on `/shipping` (not `/`). The step bar shows 1 Shipping (current, green), 2 Confirm order, 3 Payment (grey).
+Expect: you land on `/shipping` (not `/`). The step bar shows 1 Shipping (current: filled dark brand-purple badge, `aria-current="step"`), 2 Confirm order, 3 Payment (grey badges).
 
 ### 3.4 Shipping requires a country · agent
 Where: `/shipping`
@@ -103,7 +103,7 @@ Expect: step 1 is blocked by the browser's required-field message on Country. St
 ### 3.5 Step bar links · agent
 Where: `/order/confirm`
 1. Click "Shipping" in the step bar.
-Expect: goes to `/shipping` with the saved values filled in. On `/payment`, "Confirm order" in the step bar goes to `/order/confirm` (it used to point at a misspelled URL).
+Expect: goes to `/shipping` with the saved values filled in. On `/payment` (also the "Payments are not configured" page), the step bar shows, and "Confirm order" in it goes to `/order/confirm` (it used to point at a misspelled URL; F-005).
 
 ### 3.6 Payments not configured · quick
 Where: `/order/confirm` → "Proceed to Payment"
@@ -135,7 +135,7 @@ Expect: step 1 goes to `/login`. Step 2 goes to `/` (not the dashboard).
 
 ### 5.1 Dashboard · agent
 Where: `/dashboard` · Needs: demo admin sign-in
-Expect: dark sidebar (Dashboard, Products ▾, Orders, Users, Reviews), cards: Total Amount, Products 11, Orders, Users 2, Out of Stock 1. Text on the yellow and light-blue cards is dark and readable. No site footer on admin pages.
+Expect: dark sidebar (Dashboard, Products ▾, Orders, Users, Reviews), cards: Total Amount, Products 11, Orders, Users 2, Out of Stock 1. Card colours: dark purple (Total Amount), teal (Products), burgundy (Orders), yellow (Users), olive (Out of Stock). Text is white on the dark cards and dark on the yellow card, readable on all. No site footer on admin pages.
 
 ### 5.2 Sidebar products menu with the keyboard · agent
 Where: `/dashboard`
@@ -149,14 +149,14 @@ Expect: the Brand dropdown lists all 17 brands the API accepts, ending in "Other
 ### 5.4 Create a product · agent
 Where: `/admin/product`
 1. Fill name `QA-TEST Phone`, price 99, brand "Others", specs, stock 3, seller `QA-TEST`, choose one image file from `frontend/public/images/`, submit.
-2. Delete `QA-TEST Phone` from `/admin/products` afterwards (rule 6).
+2. Delete `QA-TEST Phone` from `/admin/products` afterwards. This delete is permanent and is allowed: it is a `QA-TEST` record you created yourself on the emulators (AGENTS.md rule 6). Confirm it disappears from the list and from `/`.
 Expect: the file picker only offers images. The product appears in the list and on `/`. The icon-only edit and delete buttons in the table read as "Edit QA-TEST Phone" and "Delete QA-TEST Phone" in an accessibility snapshot.
 
 ## 6. Look, layout and accessibility
 
 ### 6.1 Mobile layout · agent
 Where: `/`, `/product/<id>`, `/cart` at 375 × 812
-Expect: no sideways scrolling. Header: logo and cart/login on the first row, search on its own row. Filters stack above the products. Phone rooms are two per row, and the start of "All phones" shows on the first screen. Cart rows wrap without overlapping.
+Expect: no sideways scrolling. Header: logo and cart/login on the first row, search on its own row. Filters stack above the products. Phone rooms are two per row, and the start of "All phones" shows on the first screen. Cart rows wrap without overlapping: on `/cart` the "−", count, "+" and the trash button sit on one row under the name, and each one is clickable (F-003).
 
 ### 6.2 Keyboard only · agent
 Where: `/`

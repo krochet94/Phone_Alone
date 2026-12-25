@@ -655,9 +655,31 @@ h6 {
   color: var(--pa-danger);
 }
 
+/* Phones: image on the left, name above, quantity and remove on a row of their
+   own. Named areas keep the stepper out of the narrow image column, where it
+   used to spill under the remove button and hide "+" (QA F-003). */
 @media (max-width: 575.98px) {
   .cart-item {
-    grid-template-columns: 72px 1fr;
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "image info info"
+      "image qty remove";
+    column-gap: 0.75rem;
+    row-gap: 0.5rem;
+  }
+  .cart-item > .cart-item-image {
+    grid-area: image;
+    align-self: start;
+  }
+  .cart-item > .cart-item-info {
+    grid-area: info;
+  }
+  .cart-item > .stockCounter {
+    grid-area: qty;
+    justify-self: start;
+  }
+  .cart-item > #delete_cart_item {
+    grid-area: remove;
   }
   .cart-item-image {
     width: 72px;
