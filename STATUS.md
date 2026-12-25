@@ -1,6 +1,6 @@
 # Status: Phone_Alone revamp (updated 2026-12-25)
 
-`origin/main` = `ab17fb0`; `revamp` is 4 doc/QA commits ahead (STATUS, AGENTS.md live-check rules `9fbaaad`, Q6 `66af90f`), not pushed. History from `ad8416d` on was rewritten 2026-12-25 on Carl's OK (author krochet94 with the GitHub noreply email, no Claude co-author lines) and force-pushed; old hashes in docs were mapped to the new ones. Local backup branch `backup/pre-rewrite-2026-12-25` (delete once happy). Work continues on `revamp`. Push only when Carl says so.
+`origin/main` = `revamp` (pushed 2026-12-25 after the demo account deploy, CI green). History from `ad8416d` on was rewritten 2026-12-25 on Carl's OK (author krochet94 with the GitHub noreply email, no Claude co-author lines). Local backup branch `backup/pre-rewrite-2026-12-25` (delete once happy). Work continues on `revamp`; push (`revamp:main`) only when Carl says so.
 
 ## Done recently
 - **Portfolio demo account guards (2026-12-25, deployed functions + hosting):** `DEMO_UID` config (`functions/.env.<id>`, git-ignored) locks one customer: 403 on profile update, admin edit/delete; never admin; UI hides profile/password/reset email. Its reviews are hidden from the public and not counted. Hourly `demoReset` restores credentials (recreates if deleted), deletes its reviews and its orders older than 24 h (stock returned). `scripts/make-demo.js` creates the account. README → "Portfolio demo account".
