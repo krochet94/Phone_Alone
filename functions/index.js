@@ -37,3 +37,36 @@ exports.billingKillSwitch = onMessagePublished(
     await handleBudgetMessage(event.data.message.json, { projectId, capUsd });
   },
 );
+
+// Portfolio demo account reset (src/demoReset.js). Hourly, so a visitor who
+// changes the public demo password locks others out for under an hour.
+// Skips itself until DEMO_UID (functions/.env.<project>) is set.
+const { onSchedule } = require("firebase-functions/v2/scheduler");
+const { defineString } = require("firebase-functions/params");
+const logger = require("firebase-functions/logger");
+
+const DEMO_PASSWORD = defineSecret("DEMO_PASSWORD");
+defineString("DEMO_UID", { default: "", description: "uid of the public portfolio demo account" });
+
+exports.demoReset = onSchedule(
+  {
+    schedule: "every 60 minutes",
+    timeZone: "Asia/Manila",
+    secrets: [DEMO_PASSWORD],
+    maxInstances: 1,
+    retryCount: 0,
+  },
+  async () => {
+    const { runDemoReset } = require("./src/demoReset");
+    const { auth, db } = require("./src/firebase");
+    // 03:00 Manila: rewrite the password even if nothing looks changed.
+    const manilaHour = new Date().toLocaleString("en-US", { timeZone: "Asia/Manila", hour: "numeric", hourCycle: "h23" });
+    await runDemoReset({
+      auth,
+      db,
+      password: DEMO_PASSWORD.value(),
+      forcePassword: Number(manilaHour) === 3,
+      log: (counts) => logger.info("demoReset", counts),
+    });
+  },
+);

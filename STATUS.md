@@ -3,6 +3,7 @@
 `origin/main` = `ab17fb0`; `revamp` is 4 doc/QA commits ahead (STATUS, AGENTS.md live-check rules `9fbaaad`, Q6 `66af90f`), not pushed. History from `ad8416d` on was rewritten 2026-12-25 on Carl's OK (author krochet94 with the GitHub noreply email, no Claude co-author lines) and force-pushed; old hashes in docs were mapped to the new ones. Local backup branch `backup/pre-rewrite-2026-12-25` (delete once happy). Work continues on `revamp`. Push only when Carl says so.
 
 ## Done recently
+- **Portfolio demo account guards (2026-12-25, not deployed):** `DEMO_UID` config (`functions/.env.<id>`, git-ignored) locks one customer: 403 on profile update, admin edit/delete; never admin; UI hides profile/password/reset email. Its reviews are hidden from the public and not counted. Hourly `demoReset` restores credentials (recreates if deleted), deletes its reviews and its orders older than 24 h (stock returned). `scripts/make-demo.js` creates the account. README → "Portfolio demo account".
 - **GitHub cleanup (2026-12-25):** Vercel disconnected by Carl; old environments and all 36 Vercel/Cyclic deployment records deleted; repo description, website (phonealone.web.app) and topics updated. `gh` active account is now `krochet94` (`carl-aragoncillo_VIT` still logged in for Vitura). Global: no Claude attribution in commits/PRs (`~/.claude/settings.json` + CLAUDE.md), `~/.gitconfig.personal` = krochet94 + noreply email.
 - **Cleanup (2026-12-25, pushed to main `1f687e4`, CI green, Hosting deployed):** `554d7f5` in-range dep updates + root audit fix; `5bbd568` removed CRA manifest/icons, old Huawei photos, unused logo, stale ignore lines; local `backend/` folder deleted (Carl OK). Repo has no Vercel config left. depcheck/knip: no unused packages or files. All checks green.
 - **Deployed:** live at https://phonealone.web.app (Firebase project `phonealone`, alias `prod`).
@@ -17,7 +18,7 @@
   - Per-IP rate limits: 300 per 5 min, and 20 per 15 min on sign-up, checkout and reviews. Keyed on `fastly-client-ip`; verified to count per visitor, not per edge node.
   - Billing kill switch `billingKillSwitch` unlinks billing at $10 a month. It runs as SA `billing-kill-switch@` (Project Billing Manager + run.invoker). A $1.23 test message was ignored correctly; the disable path is unit-tested only. Carl connected the budget to the `billing-alerts` topic.
 - Seed: `SEED_PRODUCTS_ONLY=1` mode. `functions/scripts/make-admin.js <email>` promotes a self-registered account.
-- Tests: API 26/26 (5 new in `test/guard.test.js`), frontend 47/47, lint clean, build OK.
+- Tests: API 39/39 (13 in `test/demo.test.js`), frontend 51/51, lint clean, build OK.
 - Q4 fixes (`ae695fa`, deployed): mobile cart "+" no longer covered (F-003); the payments-off page keeps the step bar (F-005); checklist matches the rooms design (F-001/2/4/6).
 - Rooms redesign (`80cab90`): Blender room per phone, real brands as stylised illustrations. `design/blender/render.py` renders them (about 4 min on GPU).
 
@@ -25,6 +26,7 @@
 - Nothing uncommitted.
 
 ## Next up
+0. **Demo account (Carl):** run `make-demo.js` with a new password → put `DEMO_UID` in `functions/.env.phonealone` → `firebase functions:secrets:set DEMO_PASSWORD --project prod` → deploy → send email + password to the Portfolio session. Then QA 8.3.
 1. Carl looks at the redesign (QA check 6.4, `human`).
 2. **Live admin UI:** Carl logs in as `admin1@phonealone.test` and checks the admin pages (QA 7.3). Admin role confirmed in Firestore, and the admin API returns 401 when logged out. Not checked live with a token: that needs the Token Creator IAM role.
 3. Stripe end-to-end checkout once Carl has test keys.
@@ -43,6 +45,7 @@
 - `firebase-tools` 16 (fixes 14 moderate audit warnings in the CLI's tree) needs Java 25: bump CI `java-version` and local Java first.
 
 ## Decisions to remember
+- **The portfolio demo-login entry for PhoneAlone must be removed before Stripe goes live.** The demo password is public; checkout must stay test-mode while it is listed.
 - All-Firebase on Blaze (Hosting, Cloud Function `api` in asia-southeast1, Firestore, Auth, Storage, Stripe PaymentIntents). Deploy with `--project prod`; emulators and tests pin `demo-phone-alone`.
 - Spending ceiling: $5 budget email, $10 kill switch. Never seed or create prod accounts with passwords Claude picks.
 - The API owns the brand list.

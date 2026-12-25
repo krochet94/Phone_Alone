@@ -23,6 +23,7 @@ import { Carousel, Modal } from "react-bootstrap";
 import ShowMoreText from "react-show-more-text";
 import ListReviews from "../review/ListReviews";
 import StarPicker from "../review/StarPicker";
+import { DEMO_REVIEWS } from "../../lib/demo";
 import QuantityStepper from "../layouts/QuantityStepper";
 import Rating from "../layouts/Rating";
 import { formatPrice } from "../../lib/format";
@@ -82,11 +83,15 @@ const ProductDetails = () => {
       toast.error(reviewError);
       dispatch(clearErrors());
     }
+  }, [dispatch, error, id, reviewError, success]);
+
+  const isDemo = Boolean(user && user.demo);
+  useEffect(() => {
     if (success) {
-      toast.success("Review posted successfully");
+      toast.success(isDemo ? DEMO_REVIEWS : "Review posted successfully");
       dispatch({ type: NEW_REVIEW_RESET });
     }
-  }, [dispatch, error, id, reviewError, success]);
+  }, [dispatch, success, isDemo]);
 
   return (
     <>
@@ -198,6 +203,11 @@ const ProductDetails = () => {
                     <Modal.Title>Submit Review</Modal.Title>
                   </Modal.Header>
                   <Modal.Body>
+                    {isDemo && (
+                      <p className="small text-muted" role="note">
+                        {DEMO_REVIEWS}
+                      </p>
+                    )}
                     <StarPicker value={rating} onChange={setRating} />
 
                     <label htmlFor="review" className="form-label mt-3">

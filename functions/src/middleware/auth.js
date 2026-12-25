@@ -1,5 +1,6 @@
 const { auth, db } = require("../firebase");
 const { HttpError } = require("../lib/http");
+const { isDemoUid } = require("../lib/demo");
 
 // Verifies the Firebase ID token sent by the client and loads the user profile.
 async function authenticate(req, res, next) {
@@ -20,16 +21,17 @@ async function authenticate(req, res, next) {
     throw new HttpError("User profile not found", 401);
   }
 
-  req.user = { _id: snap.id, ...snap.data() };
+  req.user = { _id: snap.id, ...snap.data(), demo: isDemoUid(snap.id) };
   next();
 }
 
 const authorizeRoles =
   (...roles) =>
   (req, res, next) => {
-    if (!roles.includes(req.user.role)) {
+    // The public demo login never gets admin rights, whatever its profile says.
+    if (req.user.demo || !roles.includes(req.user.role)) {
       throw new HttpError(
-        `Role (${req.user.role}) is not allowed to access this resource`,
+        `Role (${req.user.demo ? "demo" : req.user.role}) is not allowed to access this resource`,
         403
       );
     }

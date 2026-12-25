@@ -7,15 +7,24 @@ const { serializeDoc } = require("../lib/serialize");
 const { filterProducts, paginate, RES_PER_PAGE } = require("../lib/productQuery");
 const { BRANDS, parseProduct, parseImages, requireNumber, requireString } = require("../lib/validate");
 const { uploadDataUrl, deleteImage } = require("../lib/storage");
+const { isDemoReview } = require("../lib/demo");
+const { reviewTotals } = require("../lib/reviews");
 
 const router = Router();
 const products = db.collection("products");
 const adminOnly = [authenticate, authorizeRoles("admin")];
 
-async function listAll() {
+async function listAll(present = serializeDoc) {
   const snap = await products.orderBy("createdAt", "desc").get();
-  return snap.docs.map(serializeDoc);
+  return snap.docs.map(present);
 }
+
+// Public views leave out the demo account's reviews: its login is public, so
+// anything it writes stays private to the store (admins still see it).
+const publicProduct = (snap) => {
+  const product = serializeDoc(snap);
+  return { ...product, reviews: (product.reviews || []).filter((r) => !isDemoReview(r)) };
+};
 
 async function getProductOr404(id) {
   const snap = await products.doc(String(id)).get();
@@ -26,11 +35,6 @@ async function getProductOr404(id) {
 const uploadAll = (images) =>
   Promise.all(images.map((image) => uploadDataUrl(image, "products")));
 
-const averageRating = (reviews) =>
-  reviews.length === 0
-    ? 0
-    : reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
-
 // Brands that have at least one product, in the order of the BRANDS list
 // ("Others" last), so the catalog filter never offers an empty brand.
 const brandsInCatalog = (all) => {
@@ -40,7 +44,7 @@ const brandsInCatalog = (all) => {
 
 // GET /products?keyword=&brand=&page=&price[gte]=&rating[gte]=&specs.memory[gte]=
 router.get("/products", async (req, res) => {
-  const all = await listAll();
+  const all = await listAll(publicProduct);
   const filtered = filterProducts(all, req.query);
   res.json({
     success: true,
@@ -59,7 +63,7 @@ router.get("/brands", (req, res) => {
 
 router.get("/product/:id", async (req, res) => {
   const snap = await getProductOr404(req.params.id);
-  res.json({ success: true, product: serializeDoc(snap) });
+  res.json({ success: true, product: publicProduct(snap) });
 });
 
 router.get("/admin/products", adminOnly, async (req, res) => {
@@ -119,14 +123,11 @@ router.put("/review", authenticate, async (req, res) => {
       name: req.user.name,
       rating,
       comment,
+      ...(req.user.demo ? { demo: true } : {}),
     });
-    tx.update(ref, {
-      reviews,
-      numOfReviews: reviews.length,
-      rating: averageRating(reviews),
-    });
+    tx.update(ref, { reviews, ...reviewTotals(reviews) });
   });
-  res.json({ success: true });
+  res.json({ success: true, ...(req.user.demo ? { hidden: true } : {}) });
 });
 
 router.get("/reviews", adminOnly, async (req, res) => {
@@ -142,11 +143,7 @@ router.delete("/reviews", adminOnly, async (req, res) => {
     const reviews = (snap.data().reviews || []).filter(
       (r) => r._id !== String(req.query.id)
     );
-    tx.update(ref, {
-      reviews,
-      numOfReviews: reviews.length,
-      rating: averageRating(reviews),
-    });
+    tx.update(ref, { reviews, ...reviewTotals(reviews) });
   });
   res.json({ success: true });
 });

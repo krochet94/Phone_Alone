@@ -10,6 +10,8 @@ frontend/dist
 *-debug.log
 functions/.secret.local
 functions/.env.local
+functions/.env.*
+!functions/.env.example
 
 # local tooling
 .claude/

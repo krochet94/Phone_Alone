@@ -123,6 +123,23 @@ A public API on a pay-as-you-go plan needs a ceiling. Three layers, cheapest fir
   ```
   After the first deploy, connect the budget to the topic: Billing → Budgets & alerts → edit the budget → "Connect a Pub/Sub topic". To restore service after it trips: Billing → Account management → link the project again.
 
+### Portfolio demo account
+
+The portfolio lists a shared customer login (`demo@phonealone.test`), so its password is public. Guards (`functions/src/lib/demo.js`):
+
+- **Locked profile:** the API refuses `PUT /me/update`, admin edits and deletes of that account with 403, and never gives it admin rights, whatever its profile says. The UI hides Edit Profile, Change Password and the reset email for it, with the note "Demo account: profile changes are off".
+- **Private reviews:** its reviews are stored but left out of public product pages, ratings and review counts. Admins still see them.
+- **Hourly reset** (`functions/src/demoReset.js`, function `demoReset`): password changes and account deletion happen in the browser through Firebase Auth, out of the API's reach. So every hour the job restores the password (only when it may have changed, plus once a day at 03:00 Manila), email and name, and recreates the account if it was deleted. It also deletes the account's reviews, and its orders older than 24 hours with their stock given back. It is safe to run twice and logs counts only.
+
+Set it up (owner):
+```bash
+DEMO_PASSWORD='<new password used nowhere else>' GCLOUD_PROJECT=<id> node functions/scripts/make-demo.js   # prints DEMO_UID=...
+# put that line in functions/.env.<id> (git-ignored; see functions/.env.example)
+firebase functions:secrets:set DEMO_PASSWORD --project prod   # the same password
+firebase deploy --project prod
+```
+Remove the portfolio's demo-login entry before Stripe ever leaves test mode.
+
 ## Project layout
 
 ```

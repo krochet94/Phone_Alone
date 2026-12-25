@@ -19,8 +19,8 @@ async function resetEmulators() {
 }
 
 // Creates an Auth user + profile and returns a real ID token from the Auth emulator.
-async function createUser({ email, password = "secret123", name = "Test User", role = "user" }) {
-  const record = await auth.createUser({ email, password, displayName: name });
+async function createUser({ uid, email, password = "secret123", name = "Test User", role = "user" }) {
+  const record = await auth.createUser({ ...(uid ? { uid } : {}), email, password, displayName: name });
   await db.collection("users").doc(record.uid).set({
     name,
     email,
@@ -91,4 +91,19 @@ function fakeStripe() {
   };
 }
 
-module.exports = { resetEmulators, createUser, signIn, addProduct, fakeStripe, db };
+// What a visitor can do from the browser with the Firebase SDK, bypassing the API.
+async function clientUpdateAccount(idToken, changes) {
+  const res = await fetch(
+    `http://${AUTH}/identitytoolkit.googleapis.com/v1/accounts:update?key=fake-api-key`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ idToken, ...changes, returnSecureToken: true }),
+    }
+  );
+  const body = await res.json();
+  if (body.error) throw new Error(`Account update failed: ${JSON.stringify(body.error)}`);
+  return body;
+}
+
+module.exports = { resetEmulators, createUser, signIn, addProduct, fakeStripe, clientUpdateAccount, auth, db };

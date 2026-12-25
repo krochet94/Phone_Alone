@@ -6,6 +6,7 @@ const { HttpError, notFound } = require("../lib/http");
 const { serializeDoc } = require("../lib/serialize");
 const { requireEmail, requireString, ROLES } = require("../lib/validate");
 const { uploadDataUrl, deleteImage } = require("../lib/storage");
+const { isDemoUid, isDemoEmail, DEMO_LOCKED } = require("../lib/demo");
 
 const router = Router();
 const users = db.collection("users");
@@ -23,13 +24,22 @@ function mapAuthError(error) {
   return message ? new HttpError(message, 400) : error;
 }
 
-const publicUser = (snap) => serializeDoc(snap);
+const publicUser = (snap) => {
+  const user = serializeDoc(snap);
+  return isDemoUid(snap.id) ? { ...user, demo: true } : user;
+};
+
+// The demo account is shared by every portfolio visitor: nobody may change or delete it.
+function refuseDemo(uid) {
+  if (isDemoUid(uid)) throw new HttpError(DEMO_LOCKED, 403);
+}
 
 // Sign-up creates the Firebase Auth account and the profile document together.
 // Sign-in, sign-out and password reset happen in the client with the Firebase SDK.
 router.post("/register", async (req, res) => {
   const name = requireString(req.body.name, "your name", 30);
   const email = requireEmail(req.body.email);
+  if (isDemoEmail(email)) throw new HttpError("This email is already registered", 400);
   const password = requireString(req.body.password, "your password", 128);
   if (password.length < 6) {
     throw new HttpError("Your password must be at least 6 characters", 400);
@@ -66,6 +76,7 @@ router.get("/me", authenticate, async (req, res) => {
 });
 
 router.put("/me/update", authenticate, async (req, res) => {
+  refuseDemo(req.user._id);
   const name = requireString(req.body.name, "your name", 30);
   const email = requireEmail(req.body.email);
   const update = { name, email };
@@ -98,6 +109,7 @@ router.get("/admin/user/:id", adminOnly, async (req, res) => {
 });
 
 router.put("/admin/user/:id", adminOnly, async (req, res) => {
+  refuseDemo(req.params.id);
   const ref = users.doc(req.params.id);
   const snap = await ref.get();
   if (!snap.exists) throw notFound("User");
@@ -120,6 +132,7 @@ router.put("/admin/user/:id", adminOnly, async (req, res) => {
 });
 
 router.delete("/admin/user/:id", adminOnly, async (req, res) => {
+  refuseDemo(req.params.id);
   if (req.params.id === req.user._id) {
     throw new HttpError("You cannot delete your own account here", 400);
   }

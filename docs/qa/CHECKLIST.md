@@ -206,3 +206,25 @@ Expect: after logging in, the admin dashboard, product list, orders and users pa
 ### 7.4 Billing kill switch wiring · human
 Where: Google Cloud console → Billing → Budgets & alerts
 Expect: the PhoneAlone budget is connected to `projects/phonealone/topics/billing-alerts`, and the `billingKillSwitch` logs show a "Budget check" line at least once a day.
+
+## 8. Portfolio demo account
+
+Setup (emulators):
+1. Put `DEMO_UID=qa-demo` in `functions/.env.local`, then `npm run emulators`, `npm run seed` and `npm run dev`.
+2. From `functions/`: `FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 GCLOUD_PROJECT=demo-phone-alone DEMO_UID=qa-demo DEMO_PASSWORD=QA-demo-pass-1 node scripts/make-demo.js`
+
+### 8.1 Demo profile lock · agent
+1. Log in as `demo@phonealone.test` / `QA-demo-pass-1` and open `/me`.
+2. Open `/me/update` and `/password/update` directly in the address bar.
+3. Log out, open `/password/forgot`, enter the demo email and send.
+Expect: step 1 shows "Demo account: profile changes are off" and no Edit Profile or Change Password buttons; step 2 shows the same note and a "Back to profile" link instead of the forms; step 3 shows the note as an error toast and no "Email sent" message. `customer1@phonealone.test` still sees both buttons.
+
+### 8.2 Demo reviews stay private · agent
+1. As the demo account, post a review with 1 star on any phone.
+2. Log out and reload that phone (wait 60 s for the cache if needed).
+3. Log in as `admin1@phonealone.test` and open Admin → Reviews for that phone.
+Expect: step 1 shows "Demo account: your review is saved privately and cleared within the hour."; step 2 does not show the review and the star rating and review count are unchanged; step 3 lists it.
+
+### 8.3 Demo account on the live site · human
+Needs: the demo password from Carl (it is public on the portfolio).
+Expect: login works; the profile note shows; no Edit Profile or Change Password buttons; checkout stays off (Stripe test mode only). The `demoReset` logs in Cloud Logging show one line of counts per hour and no emails or names.

@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { useDispatch, useSelector } from "react-redux";
 import MetaData from "../layouts/MetaData";
 import { forgotPassword, clearErrors } from "../../actions/userActions";
+import { DEMO_LOCKED, isDemoEmail } from "../../lib/demo";
 
 const ForgotPassword = () => {
   const dispatch = useDispatch();
@@ -23,6 +24,10 @@ const ForgotPassword = () => {
 
   const submitHandler = (e) => {
     e.preventDefault();
+    if (isDemoEmail(email)) {
+      toast.error(DEMO_LOCKED);
+      return;
+    }
     const formData = new FormData();
     formData.set("email", email);
     dispatch(forgotPassword(formData));

@@ -24,3 +24,4 @@ Status: `todo` · `running` · `done → reports/…` · `blocked: <why>`
 - 3.7 Stripe test payment once keys are in `functions/.secret.local` and `frontend/.env.development.local`
 - 6.4 overall look on desktop and phone (now the rooms design)
 - 7.3 admin on the live site · 7.4 kill switch wired to the budget
+- 8.3 demo account on the live site (after Carl deploys it)

@@ -10,7 +10,7 @@ Portfolio rebuild (2026) of a 2022 MERN store on React 19 + Firebase. Architectu
   - `public/images/rooms/` catalog renders (`<slug>-back/-front.webp`, `empty.webp`).
 - `design/blender/` `rooms.py` + `render.py`: builds every phone room in a new .blend and renders the catalog art (`blender -b --factory-startup --python design/blender/render.py`, about 4 min on the GPU; `-- <slug>` for one phone). The .blend is git-ignored.
   - `src/test/` Vitest + Testing Library + axe-core (`utils.jsx` has `renderWithProviders`, `axeViolations`).
-- `functions/` Express 5 API as Cloud Function `api`. Routes in `src/routes/`, brand list in `src/lib/validate.js` (`BRANDS`), seed data in `src/data/products.json`, tests in `test/`.
+- `functions/` Express 5 API as Cloud Function `api`, plus `billingKillSwitch` and hourly `demoReset` (`src/demoReset.js`; demo-account lock in `src/lib/demo.js`). Routes in `src/routes/`, brand list in `src/lib/validate.js` (`BRANDS`), seed data in `src/data/products.json`, tests in `test/`.
 
 ## Commands (repo root)
 - `npm run setup` · `npm run emulators` · `npm run seed` · `npm run dev` (http://localhost:5173)

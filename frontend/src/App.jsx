@@ -11,6 +11,7 @@ import Footer from "./components/layouts/Footer";
 import Loader from "./components/layouts/Loader";
 import Home from "./components/Home";
 import ProtectedRoute from "./components/route/ProtectedRoute";
+import NotForDemo from "./components/user/DemoNotice";
 import AdminRoute from "./components/route/AdminRoute";
 
 // Every page except the catalog loads on demand, so the first visit
@@ -71,8 +72,8 @@ function App() {
             {/* Authenticated Routes */}
             <Route element={<ProtectedRoute />}>
               <Route path="/me" element={<Profile />} />
-              <Route path="/me/update" element={<UpdateProfile />} />
-              <Route path="/password/update" element={<UpdatePassword />} />
+              <Route path="/me/update" element={<NotForDemo><UpdateProfile /></NotForDemo>} />
+              <Route path="/password/update" element={<NotForDemo><UpdatePassword /></NotForDemo>} />
               <Route path="/shipping" element={<Shipping />} />
               <Route path="/order/confirm" element={<ConfirmOrder />} />
               <Route path="/orders/me" element={<ListOrders />} />
