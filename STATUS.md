@@ -1,6 +1,6 @@
 # Status: Phone_Alone revamp (updated 2026-12-25)
 
-`origin/main` = `1509c44` (fast-forward from `revamp`, pushed 2026-12-25 on Carl's OK; CI run 51706082418 was in progress at push). Work continues on `revamp`. Push only when Carl says so.
+`origin/main` = `1509c44` (fast-forward from `revamp`, pushed 2026-12-25 on Carl's OK; CI green). Work continues on `revamp`. Push only when Carl says so.
 
 ## Done recently
 - **Deployed:** live at https://phonealone.web.app (Firebase project `phonealone`, alias `prod`).
@@ -27,7 +27,7 @@
 2. **Live admin UI:** Carl logs in as `admin1@phonealone.test` and checks the admin pages (QA 7.3). Admin role confirmed in Firestore, and the admin API returns 401 when logged out. Not checked live with a token: that needs the Token Creator IAM role.
 3. Stripe end-to-end checkout once Carl has test keys.
 4. After Carl says the build is finished:
-   - Job-hunt (`C:\Users\carlj\Documents\Work\job-hunt`): read its CLAUDE.md, ask before adding PhoneAlone to `profile/base-resume.json` and `profile/linkedin.md`, refresh the `master-profile.md` entry (26 API + 45 frontend tests, rooms redesign, live on Firebase with cost guards), and update its STATUS.md.
+   - Job-hunt (`C:\Users\carlj\Documents\Work\job-hunt`): read its CLAUDE.md, ask before adding PhoneAlone to `profile/base-resume.json` and `profile/linkedin.md`, refresh the `master-profile.md` entry (26 API + 47 frontend tests, Codex QA regression all verified, rooms redesign, live on Firebase with cost guards), and update its STATUS.md.
    - Then the Portfolio site (`C:\Users\carlj\Desktop\WebDev\Personal\Portfolio`): review it, propose a plan featuring CoreLIS, TeachSmartSolution and PhoneAlone, and get Carl's OK before building.
 
 ## QA
