@@ -3,6 +3,7 @@
 `origin/main` = `1509c44` (fast-forward from `revamp`, pushed 2026-12-25 on Carl's OK; CI green). Work continues on `revamp`. Push only when Carl says so.
 
 ## Done recently
+- **Cleanup (2026-12-25, not pushed, not deployed):** `4bee49b` in-range dep updates + root audit fix; `f977484` removed CRA manifest/icons, old Huawei photos, unused logo, stale ignore lines; local `backend/` folder deleted (Carl OK). Repo has no Vercel config left. depcheck/knip: no unused packages or files. All checks green.
 - **Deployed:** live at https://phonealone.web.app (Firebase project `phonealone`, alias `prod`).
   - Firestore is in asia-southeast1, the same region as the API. The Storage bucket is in US-CENTRAL1, where the free tier applies; only admin uploads use it.
   - Web app "PhoneAlone Web" config is in `frontend/.env.production.local` (git-ignored). The Stripe publishable key is empty, so checkout is off.
@@ -23,6 +24,7 @@
 - Nothing uncommitted.
 
 ## Next up
+0. Carl: OK to push `revamp` to main and redeploy Hosting (`firebase deploy --only hosting --project prod`); then Codex runs Q6.
 1. Carl looks at the redesign (QA check 6.4, `human`).
 2. **Live admin UI:** Carl logs in as `admin1@phonealone.test` and checks the admin pages (QA 7.3). Admin role confirmed in Firestore, and the admin API returns 401 when logged out. Not checked live with a token: that needs the Token Creator IAM role.
 3. Stripe end-to-end checkout once Carl has test keys.
@@ -38,7 +40,8 @@
 - Stripe test keys (Carl sets the secret himself, then redeploy with the pk in `.env.production.local`).
 - Rotate the leaked MongoDB Atlas user and PayPal sandbox secret. They're still in the public git history; this is the most urgent item. Carl has been reminded once this session.
 - Rewrite git history (force push) to drop the old secrets and seller names? Carl's call.
-- `backend/config/config.env` (old local secrets, git-ignored) is still on disk.
+- Vercel: the red "Vercel" status on main comes from the Vercel GitHub app (project `phone-alone-r7q8`). Carl disconnects it in the Vercel dashboard. Old GitHub environments `Production`, `Production – phone-alone`, `Production – phone-alone-vrnm`, `cyclic:prod` can then be deleted (repo Settings → Environments).
+- `firebase-tools` 16 (fixes 14 moderate audit warnings in the CLI's tree) needs Java 25: bump CI `java-version` and local Java first.
 
 ## Decisions to remember
 - All-Firebase on Blaze (Hosting, Cloud Function `api` in asia-southeast1, Firestore, Auth, Storage, Stripe PaymentIntents). Deploy with `--project prod`; emulators and tests pin `demo-phone-alone`.

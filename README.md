@@ -41,7 +41,7 @@ Design decisions worth calling out:
 
 ## Run it locally
 
-Requirements: Node 24 (22.22+ works), Java 21+ (for the Firestore and Storage emulators).
+Requirements: Node 24 (22.22+ works), Java 21+ (for the Firestore and Storage emulators). `firebase-tools` stays on 15.x for now: 16 needs Java 25 for the emulators.
 
 ```bash
 npm run setup        # installs root, functions and frontend packages
@@ -88,7 +88,7 @@ CI runs lint, both test suites and the production build on every push and PR to 
 
 ## Deploy (Firebase Blaze plan)
 
-Live: https://phonealone.web.app (project `phonealone`, alias `prod` in `.firebaserc`).
+Live: https://phonealone.web.app (project `phonealone`, alias `prod` in `.firebaserc`). Firebase Hosting serves both the app and `/api/**`; the old Vercel deployment is retired.
 
 1. Create a Firebase project and upgrade it to Blaze. Set a budget alert in Google Cloud Billing.
 2. Enable these:
