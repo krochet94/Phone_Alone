@@ -1,6 +1,6 @@
 # Status: Phone_Alone revamp (updated 2026-12-25)
 
-`origin/main` = `d6f6f61` (CI green). Work continues on `revamp` (not pushed). Push only when Carl says so.
+`origin/main` = `1509c44` (fast-forward from `revamp`, pushed 2026-12-25 on Carl's OK; CI run 51706082418 was in progress at push). Work continues on `revamp`. Push only when Carl says so.
 
 ## Done recently
 - **Deployed:** live at https://phonealone.web.app (Firebase project `phonealone`, alias `prod`).
@@ -37,7 +37,7 @@
 ## Blockers / waiting on owner
 - Stripe test keys (Carl sets the secret himself, then redeploy with the pk in `.env.production.local`).
 - Rotate the leaked MongoDB Atlas user and PayPal sandbox secret. They're still in the public git history; this is the most urgent item. Carl has been reminded once this session.
-- Push `revamp` to `main`? Rewrite git history (force push) to drop the old secrets and seller names? Both are Carl's call.
+- Rewrite git history (force push) to drop the old secrets and seller names? Carl's call.
 - `backend/config/config.env` (old local secrets, git-ignored) is still on disk.
 
 ## Decisions to remember
