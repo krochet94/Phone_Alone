@@ -31,8 +31,7 @@
    - Then the Portfolio site (`C:\Users\carlj\Desktop\WebDev\Personal\Portfolio`): review it, propose a plan featuring CoreLIS, TeachSmartSolution and PhoneAlone, and get Carl's OK before building.
 
 ## QA
-- Q4 full regression done by Codex (`1e34396`): 22 passed, F-001–F-006 found. All six now `fixed (c4ca221)`: two code fixes, four stale checklist lines.
-- Queue: Q5 todo = Codex re-check of F-001–F-006 plus 1.1, 2.1, 3.3, 3.5, 3.6, 5.1, 5.4 (QA-TEST delete now explicitly allowed), 6.1.
+- Q4 full regression (`1e34396`) found F-001–F-006; fixed in `c4ca221`. Q5 re-check (`31e51a4`): all 8 checks passed, all six findings `verified`. No open findings, queue empty.
 - Live site still runs the pre-fix build: redeploy (`firebase deploy --project prod`) only on Carl's OK.
 
 ## Blockers / waiting on owner
