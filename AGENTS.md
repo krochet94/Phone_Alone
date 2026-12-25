@@ -8,6 +8,7 @@ PhoneAlone is a demo smartphone store: React 19 SPA (Vite) + an Express API runn
 
 1. **Never edit app code.** Write only inside `docs/qa/` (reports, findings, evidence, and the status of `docs/qa/QUEUE.md` lines).
 2. **Test only on:** the local emulators with the data from `npm run seed` (11 phones, demo admin and demo shopper; see README.md → Run it locally). Accounts you register yourself must use emails like `qa-test-1@phonealone.test`.
+   - **Exception, live site read-only:** CHECKLIST section 7 checks tagged `quick`/`agent` (7.1, 7.2) run against https://phonealone.web.app. There you may only browse, add to the cart and read headers with `curl -sI`. Never log in, register, review, check out or open admin pages on the live site, and never send bursts of requests or load tests (it has rate limits and a billing kill switch that would take the site offline).
 3. **Never type passwords, PINs, tokens or keys** unless your global rules allow typing seeded, local-only demo credentials. The README's demo accounts exist only in the emulator. If your rules don't allow it, mark sign-in checks `blocked: needs owner sign-in` and ask the owner.
 4. **Never push.** Commit only `git add docs/qa` + `git commit -m "qa: <what you ran>"` (never `git add -A`). Never switch branches, stash, reset or rebase. No migrations or deploys (`npm run deploy` is forbidden).
 5. **No real money, no messages to real people.** Stripe keys are not set up, so payment checks stop at the "Payments are not configured" page.
@@ -58,4 +59,6 @@ Repo: `C:\Users\carlj\Desktop\WebDev\Personal\Phone_Alone` (Windows, PowerShell)
 
 - After an emulator restart, a browser that was signed in may log `400` errors from `127.0.0.1:9099/securetoken…` once. That is the dead session being dropped, not a finding, as long as the page still loads.
 - Product images are the room renders in `frontend/public/images/rooms/`; admin uploads go to Firebase Storage.
+- The API rate-limits each IP (300 requests per 5 min; 20 per 15 min on sign-up, checkout and reviews). A `429 Too many requests` during normal clicking is a finding; one after you deliberately repeated an action dozens of times is not. Restarting the emulators resets the counters.
+- Catalog API responses carry `Cache-Control: public, max-age=0, s-maxage=…`: that is intended (CDN caching on the live site).
 - The owner reads results on his phone: keep messages short, lead with the result.
