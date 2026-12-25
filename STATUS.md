@@ -1,6 +1,6 @@
 # Status: Phone_Alone revamp (updated 2026-12-25)
 
-`origin/main` = `revamp` tip. History from `ad8416d` on was rewritten 2026-12-25 on Carl's OK (author krochet94 with the GitHub noreply email, no Claude co-author lines) and force-pushed; old hashes in docs were mapped to the new ones. Local backup branch `backup/pre-rewrite-2026-12-25` (delete once happy). Work continues on `revamp`. Push only when Carl says so.
+`origin/main` = `ab17fb0`-era tip; `revamp` is a few local doc/QA commits ahead (`9fbaaad` AGENTS.md live-check rules, `66af90f` Q6), not pushed. History from `ad8416d` on was rewritten 2026-12-25 on Carl's OK (author krochet94 with the GitHub noreply email, no Claude co-author lines) and force-pushed; old hashes in docs were mapped to the new ones. Local backup branch `backup/pre-rewrite-2026-12-25` (delete once happy). Work continues on `revamp`. Push only when Carl says so.
 
 ## Done recently
 - **GitHub cleanup (2026-12-25):** Vercel disconnected by Carl; old environments and all 36 Vercel/Cyclic deployment records deleted; repo description, website (phonealone.web.app) and topics updated. `gh` active account is now `krochet94` (`carl-aragoncillo_VIT` still logged in for Vitura). Global: no Claude attribution in commits/PRs (`~/.claude/settings.json` + CLAUDE.md), `~/.gitconfig.personal` = krochet94 + noreply email.
@@ -25,16 +25,15 @@
 - Nothing uncommitted.
 
 ## Next up
-0. Codex runs Q6 (smoke after the dep updates, live part included).
 1. Carl looks at the redesign (QA check 6.4, `human`).
 2. **Live admin UI:** Carl logs in as `admin1@phonealone.test` and checks the admin pages (QA 7.3). Admin role confirmed in Firestore, and the admin API returns 401 when logged out. Not checked live with a token: that needs the Token Creator IAM role.
 3. Stripe end-to-end checkout once Carl has test keys.
-4. After Carl says the build is finished:
+4. **Carl said the build is finished (2026-12-25)**, so next is:
    - Job-hunt (`C:\Users\carlj\Documents\Work\job-hunt`): read its CLAUDE.md, ask before adding PhoneAlone to `profile/base-resume.json` and `profile/linkedin.md`, refresh the `master-profile.md` entry (26 API + 47 frontend tests, Codex QA regression all verified, rooms redesign, live on Firebase with cost guards), and update its STATUS.md.
    - Then the Portfolio site (`C:\Users\carlj\Desktop\WebDev\Personal\Portfolio`): review it, propose a plan featuring CoreLIS, TeachSmartSolution and PhoneAlone, and get Carl's OK before building.
 
 ## QA
-- Q4 full regression (`da15cd0`) found F-001–F-006; fixed in `ae695fa`. Q5 re-check (`d2446be`): all 8 checks passed, all six findings `verified`. No open findings, queue empty.
+- Q4 full regression (`da15cd0`) found F-001–F-006; fixed in `ae695fa`. Q5 re-check (`d2446be`): all 8 checks passed, all six findings `verified`. Q6 smoke after the dep updates (`66af90f`): all 6 checks passed, live catalog and cart included. No open findings, queue empty. AGENTS.md now allows read-only live checks (section 7).
 - Q4 fixes deployed 2026-12-25 (Hosting only, `--only hosting`; backend unchanged since `4d4abd9`). Live CSS has the new cart grid and the PaymentsDisabled chunk returns 200.
 
 ## Blockers / waiting on owner
