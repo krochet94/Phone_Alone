@@ -3,6 +3,7 @@
 `origin/main` = `revamp` tip. History from `ad8416d` on was rewritten 2026-12-25 on Carl's OK (author krochet94 with the GitHub noreply email, no Claude co-author lines) and force-pushed; old hashes in docs were mapped to the new ones. Local backup branch `backup/pre-rewrite-2026-12-25` (delete once happy). Work continues on `revamp`. Push only when Carl says so.
 
 ## Done recently
+- **GitHub cleanup (2026-12-25):** Vercel disconnected by Carl; old environments and all 36 Vercel/Cyclic deployment records deleted; repo description, website (phonealone.web.app) and topics updated. `gh` active account is now `krochet94` (`carl-aragoncillo_VIT` still logged in for Vitura). Global: no Claude attribution in commits/PRs (`~/.claude/settings.json` + CLAUDE.md), `~/.gitconfig.personal` = krochet94 + noreply email.
 - **Cleanup (2026-12-25, pushed to main `1f687e4`, CI green, Hosting deployed):** `554d7f5` in-range dep updates + root audit fix; `5bbd568` removed CRA manifest/icons, old Huawei photos, unused logo, stale ignore lines; local `backend/` folder deleted (Carl OK). Repo has no Vercel config left. depcheck/knip: no unused packages or files. All checks green.
 - **Deployed:** live at https://phonealone.web.app (Firebase project `phonealone`, alias `prod`).
   - Firestore is in asia-southeast1, the same region as the API. The Storage bucket is in US-CENTRAL1, where the free tier applies; only admin uploads use it.
@@ -40,7 +41,6 @@
 - Stripe test keys (Carl sets the secret himself, then redeploy with the pk in `.env.production.local`).
 - Rotate the leaked MongoDB Atlas user and PayPal sandbox secret. They're still in the public git history; this is the most urgent item. Carl has been reminded once this session.
 - Rewrite git history (force push) to drop the old secrets and seller names? Carl's call.
-- Vercel: the red "Vercel" status on main comes from the Vercel GitHub app (project `phone-alone-r7q8`). Carl disconnects it in the Vercel dashboard. Old GitHub environments `Production`, `Production – phone-alone`, `Production – phone-alone-vrnm`, `cyclic:prod` can then be deleted (repo Settings → Environments).
 - `firebase-tools` 16 (fixes 14 moderate audit warnings in the CLI's tree) needs Java 25: bump CI `java-version` and local Java first.
 
 ## Decisions to remember
