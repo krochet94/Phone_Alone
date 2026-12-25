@@ -1,6 +1,6 @@
 # Status: Phone_Alone revamp (updated 2026-12-25)
 
-`origin/main` = `ab17fb0`-era tip; `revamp` is a few local doc/QA commits ahead (`9fbaaad` AGENTS.md live-check rules, `66af90f` Q6), not pushed. History from `ad8416d` on was rewritten 2026-12-25 on Carl's OK (author krochet94 with the GitHub noreply email, no Claude co-author lines) and force-pushed; old hashes in docs were mapped to the new ones. Local backup branch `backup/pre-rewrite-2026-12-25` (delete once happy). Work continues on `revamp`. Push only when Carl says so.
+`origin/main` = `ab17fb0`; `revamp` is 4 doc/QA commits ahead (STATUS, AGENTS.md live-check rules `9fbaaad`, Q6 `66af90f`), not pushed. History from `ad8416d` on was rewritten 2026-12-25 on Carl's OK (author krochet94 with the GitHub noreply email, no Claude co-author lines) and force-pushed; old hashes in docs were mapped to the new ones. Local backup branch `backup/pre-rewrite-2026-12-25` (delete once happy). Work continues on `revamp`. Push only when Carl says so.
 
 ## Done recently
 - **GitHub cleanup (2026-12-25):** Vercel disconnected by Carl; old environments and all 36 Vercel/Cyclic deployment records deleted; repo description, website (phonealone.web.app) and topics updated. `gh` active account is now `krochet94` (`carl-aragoncillo_VIT` still logged in for Vitura). Global: no Claude attribution in commits/PRs (`~/.claude/settings.json` + CLAUDE.md), `~/.gitconfig.personal` = krochet94 + noreply email.
