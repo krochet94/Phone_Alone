@@ -1,4 +1,4 @@
-# Status: Phone_Alone demo revamp (updated 2026-12-28)
+# Status: Phone_Alone demo revamp (updated 2026-12-28, late)
 
 `origin/main` = `8395664` (demo guards, pushed and deployed 2026-12-25). `revamp` is ahead with local commits below: **not pushed, not deployed**. Push (`revamp:main`) and deploy only when Carl says so. Live: https://phonealone.web.app. PhoneAlone is Carl's main employer showcase: lean rich and polished.
 
@@ -8,20 +8,24 @@
 - `9857901` P3 studio scene: `design/blender/rooms.py` (sweep backdrop = `room.wall`, plinth = `room.floor`, per-phone `SHAPES`: camera layouts, flip/fold forms). `PA_OUT=<dir> PA_SAMPLES=64` renders previews elsewhere. Carl approved the preview look.
 - Tests: API 48/48, frontend 52/52, lint clean.
 
-## In progress
-- Nothing uncommitted. Product images for the 24 new ids do not exist yet (site shows broken images until the render).
+## Done 2026-12-28 (side session, revamp, local only)
+- `40ff8fa` full render (24 phones, 48 images ~9 KB + empty; old 11 removed). Contact sheet in the session notes folder.
+- `4a32ecb` avatars (`design/blender/avatars.py`) + `layouts/Avatar.jsx` onError fallback (Header, UpdateProfile, Profile).
+- `6b5d271` P4: order cards + status filter tabs + empty state (`layouts/EmptyState.jsx`), order detail timeline/address/summary/Buy again/Review (`?review=1` opens the dialog), Profile (stats, `AddressEditor` via `PUT /me/shipping`, My reviews, latest 3 orders). `formatDate` in `lib/format.js`.
+- `7cf5a02` read-only demo admin: `DEMO_ADMIN_UID` (emulator `demo-admin-local`, `demo-admin@phonealone.test` / `demo12345`). Lock in `middleware/auth.js` (every non-GET 403 for it); `lib/redact.js` masks real customers' emails/addresses for it; demoReset restores it (same DEMO_PASSWORD, state doc `system/demoAdminReset`). Banner in `AdminRoute`.
+- `91da7d8` 360 strips `public/images/spin/<id>.webp` (12 frames x 360x450, `design/blender/spin.py`). Viewer not built yet.
+- `ee50aa0` compare (`src/features/compare/`, localStorage, max 3, tray, `/compare`), `lib/specs.js` (grouped specs + `winners`), `lib/useCatalog.js` (`GET /products/summary`, new, CDN-cached), wishlist API (`routes/wishlist.js`: GET/PUT/DELETE `/me/wishlist/:id`, demo sample `DEMO_WISHLIST` restored hourly).
+- Tests: API 58/58 (one pre-existing demo test flaked once with a 401, passed on rerun), frontend 68/68, lint + build clean.
 
 ## Next up (in order; estimates for Claude)
-1. **Full render** (~5 min): `"/c/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup --python design/blender/render.py`. Delete the 11 old `frontend/public/images/rooms/*.webp` of removed phones; keep `empty.webp` (re-rendered). Check a contact sheet of all 48 before committing. Images ~50 KB each.
-2. **Avatars** `frontend/public/images/avatars/{demo,customer,admin}.webp` (Blender, stylised, no real faces); add an `onError` fallback to `/images/default-user_1.jpg` wherever avatars show.
-3. **P4 Orders + Profile** (~3 h): orders as cards (thumbnail, date, total via `formatPrice`, status pill), status filter tabs, empty state; order detail timeline (paidAt/shippedAt/deliveredAt), address card, "Buy again", "Review this phone". Profile: header card, stats (orders, spent, reviews), default address card (edit via `PUT /me/shipping`; demo read-only), "My reviews" (`GET /me/reviews`, "only you see this" for hidden), latest 3 orders. Fix `createdAt.substring` date.
-4. **Extra features (all approved)**: compare up to 3 phones (2 h); wishlist with hourly-restored demo sample (2 h); "Find my phone" quiz (1.5 h); 360° spin, 12 Blender frames per phone, lazy-loaded (3 h); read-only demo admin login, every write 403 (2.5 h, security: tests for every admin write route).
-5. **P5 other sections** (4–5 h): catalog sort + price presets + Low stock/New/Sold out badges + skeletons; product page grouped specs incl. new fields, rating bars, related phones; cart thumbnails; header avatar; admin dashboard KPIs, revenue chart, low-stock list, admin forms for the new spec fields. Footer: "specs approximate".
-6. **P6 engaging** (2–3 h): one-click "Try the demo" login behind a flag (password goes into the bundle; remove before Stripe live), 4-step welcome tour for demo users, "Things to try" checklist, "resets in N min" chip, empty-room art for empty states + 404, add-to-cart toast with thumbnail.
-7. **P7**: axe checks for new pages, QA checklist + queue lines, README. Then Carl deploys and runs the prod seed refresh (README step 7, with `SEED_ADMIN_EMAIL=admin1@… SEED_USER_EMAIL=customer1@…`, no passwords needed).
+1. **Wishlist UI** (1 h): RTK slice in `src/features/wishlist/` (load on login, toggle), heart button on cards (`.card-actions` in `Product.jsx`) and product page, `/wishlist` page (protected) with move-to-cart, header heart with count. Guests: toast with login link. QA 9.7.
+2. **Quiz** "Find my phone" (1.5 h): `/find`, `features/quiz/score.js` (pure, tested) over `useCatalog`; budget, priority (camera/battery/speed/compact/foldable via `isFoldable`), size, brand. Top 3 results. QA 9.8.
+3. **360 viewer** (1.5 h): `features/spin/SpinViewer.jsx` on the product page; button only for seeded images (`/images/rooms/`); loads the strip on open; drag + arrow keys; background-position steps of 1/12. QA 9.9.
+4. **P5**, **P6**, **P7** as planned (see plan in session notes): catalog sort/presets/badges/skeletons, product page grouped specs from `lib/specs.js` + rating bars + related phones (split `ProductDetails.jsx`, 260 lines), cart thumbnails, admin KPIs/chart/low stock/new spec fields, footer "specs approximate"; one-click demo login (customer + demo admin, behind a flag), welcome tour, checklist, reset chip, 404 art, add-to-cart toast; axe checks, README (document `DEMO_ADMIN_UID`).
+5. Then Carl: push `revamp:main`, deploy, prod seed refresh (README step 7), set `DEMO_ADMIN_UID` in `functions/.env.phonealone` if he wants the demo admin live.
 
 ## QA
-- No open findings. Queue: Q7 (demo guards, 8.1/8.2) and Q8 (8.4 sample data, 8.5 seed re-run). Section 8 setup now uses the seeded demo (`demo12345`). Owner-only: 3.7, 6.4, 7.3, 7.4, 8.3.
+- No open findings. Queue: Q7, Q8, Q9 (9.1-9.4 P4), Q10 (9.5 demo admin, 9.6 compare). Section 8 setup now uses the seeded demo (`demo12345`). Owner-only: 3.7, 6.4, 7.3, 7.4, 8.3.
 
 ## Blockers / waiting on owner
 - Stripe test keys. Rotate the leaked MongoDB Atlas user and PayPal sandbox secret (still in public git history; most urgent). History rewrite to drop them: Carl's call.
