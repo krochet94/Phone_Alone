@@ -236,3 +236,28 @@ Expect: the URL still works (ids are catalog slugs like `google-pixel-9a`), 24 p
 ### 8.3 Demo account on the live site · human
 Needs: the demo password from Carl (it is public on the portfolio).
 Expect: login works; the profile note shows; no Edit Profile or Change Password buttons; checkout stays off (Stripe test mode only). The `demoReset` logs in Cloud Logging show one line of counts per hour and no emails or names.
+
+## 9. Demo revamp (orders, profile, extras)
+
+Setup: emulators + seed as in section 8; demo customer `demo@phonealone.test` / `demo12345`.
+
+### 9.1 Catalog art and avatars · agent
+1. Open `/` and scroll the whole catalog; open 3 product pages (one foldable, one flip).
+2. Log in as the demo and look at the header and `/me`.
+Expect: every card and product page shows a studio render (no broken images, no 404 in the network tab); the demo shows an illustrated avatar (no real face). In DevTools, block `/images/avatars/*` and reload: the default grey picture shows instead of a broken image.
+
+### 9.2 My Orders cards and filters · agent
+1. As the demo, open `/orders/me`.
+2. Click the "Shipped (1)" and "Delivered (3)" tabs, then "All".
+3. Register a new account and open `/orders/me`.
+Expect: step 1 shows 5 cards with a thumbnail, date like "Dec 26, 2026", item count, a coloured status pill and a `$` total; step 2 shows only matching cards and the pressed tab is dark; step 3 shows the empty studio art, "No orders yet" and a "Browse phones" button.
+
+### 9.3 Order detail · agent
+1. Open a Delivered demo order, then the Processing one.
+2. On the Delivered one click "Buy again", then "Review this phone".
+Expect: step 1 shows a 4-step timeline (Placed, Paid, Shipped, Delivered) with dates, the address card and a payment summary; Processing shows Shipped and Delivered as "Pending" and no "Review this phone". Step 2 adds the phone to the cart (toast, cart count +1) and opens the product page with the review dialog already open.
+
+### 9.4 Profile · agent
+1. As the demo, open `/me`.
+2. Log in as `customer1@phonealone.test`, open `/me`, click "Add address" (or "Edit address"), fill it in and Save; then start a checkout.
+Expect: step 1 shows the avatar header, 3 stats (orders, spent in `$`, reviews), the demo address with "The demo address is read-only.", "My reviews" with an "Only you see this" tag, and the latest 3 orders; no Edit buttons. Step 2 saves (toast "Default address saved") and the Shipping form is prefilled with the new address.

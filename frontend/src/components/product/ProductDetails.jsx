@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Loader from "../layouts/Loader";
 import MetaData from "../layouts/MetaData";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
 import { toast } from "sonner";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -56,6 +56,13 @@ const ProductDetails = () => {
     (state) => state.newReview
   );
   const { user } = useSelector((state) => state.auth);
+  const [searchParams] = useSearchParams();
+  const askReview = searchParams.get("review") === "1";
+
+  // "Review this phone" on a delivered order links here with ?review=1.
+  useEffect(() => {
+    if (askReview && user) setReviewShow(true);
+  }, [askReview, user]);
 
   const incQuantity = () => setQuantity((q) => Math.min(q + 1, product.stock));
   const decQuantity = () => setQuantity((q) => Math.max(q - 1, 1));

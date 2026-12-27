@@ -17,6 +17,7 @@ Status: `todo` · `running` · `done → reports/…` · `blocked: <why>`
 - [todo] Q7 · 8.1, 8.2 on the emulators (setup at the top of section 8), then 4.1, 5.1 · built in 459bcea · portfolio demo account: locked profile, private reviews, hourly reset. 8.3 is Carl's after deploy.
 
 - [todo] Q8 · 8.4, 8.5 (8.1 setup changed: seeded demo, password demo12345) · built in c3ae967, 9df1126 · demo sample data, 24-phone catalog. Product images for the new phones arrive with the full render; ignore missing images until then.
+- [todo] Q9 · 9.1–9.4, then 1.1, 2.1 · built in 40ff8fa, 4a32ecb, da77aa7 · full catalog render, avatars with fallback, orders as cards with filters, order timeline, new profile page.
 
 ## Blocked (needs the owner first)
 

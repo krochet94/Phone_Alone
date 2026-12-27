@@ -1,0 +1,10 @@
+/* Shared empty state: the empty studio render with a message. */
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  background: var(--pa-surface);
+  border-radius: var(--pa-radius);
+  box-shadow: var(--pa-shadow);
+}
+.empty-state img { width: 180px; height: auto; border-radius: var(--pa-radius); margin-bottom: 1rem; }
+

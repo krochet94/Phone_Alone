@@ -1,95 +1,67 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEye } from "@fortawesome/free-solid-svg-icons";
 import { myOrders, clearErrors } from "../../actions/orderActions";
 import MetaData from "../layouts/MetaData";
 import Loader from "../layouts/Loader";
-import SimpleTable from "../layouts/SimpleTable";
-import "../../App.css";
+import EmptyState from "../layouts/EmptyState";
+import { OrderCard, STATUSES } from "./orderUi";
 
 const ListOrders = () => {
   const dispatch = useDispatch();
-  const { loading, error, orders } = useSelector((state) => state.myOrders);
-
-  const setOrders = () => {
-    const data = {
-      columns: [
-        {
-          label: "Order ID",
-          field: "id",
-          sort: "asc",
-        },
-        {
-          label: "Number of Items",
-          field: "numItems",
-          sort: "asc",
-        },
-        {
-          label: "Amount",
-          field: "amount",
-          sort: "asc",
-        },
-        {
-          label: "Status",
-          field: "status",
-          sort: "asc",
-        },
-        {
-          label: "Actions",
-          field: "actions",
-          sort: "asc",
-        },
-      ],
-      rows: [],
-    };
-
-    orders.forEach((order) => {
-      data.rows.push({
-        id: order._id,
-        numItems: order.orderItems.length,
-        amount: `$${order.totalPrice}`,
-        status:
-          order.orderStatus &&
-          String(order.orderStatus).includes("Delivered") ? (
-            <p style={{ color: "green" }}>{order.orderStatus}</p>
-          ) : (
-            <p style={{ color: "red" }}>{order.orderStatus}</p>
-          ),
-        actions: (
-          <Link
-            to={`/order/${order._id}`}
-            className="btn btn-primary"
-            aria-label={`View order ${order._id}`}
-          >
-            <FontAwesomeIcon icon={faEye} />
-          </Link>
-        ),
-      });
-    });
-
-    return data;
-  };
+  const { loading, error, orders = [] } = useSelector((state) => state.myOrders);
+  const [filter, setFilter] = useState("All");
 
   useEffect(() => {
     dispatch(myOrders());
+  }, [dispatch]);
+
+  useEffect(() => {
     if (error) {
       toast.error(error);
       dispatch(clearErrors());
     }
   }, [dispatch, error]);
 
+  const shown = filter === "All" ? orders : orders.filter((o) => o.orderStatus === filter);
+  const count = (status) => orders.filter((o) => o.orderStatus === status).length;
+
   return (
     <>
       <MetaData title="My Orders" />
-      <div className="container container-fluid">
-        <h1 className="my-5">My Orders</h1>
+      <div className="page-narrow">
+        <h1>My Orders</h1>
         {loading ? (
           <Loader />
+        ) : orders.length === 0 ? (
+          <EmptyState title="No orders yet">
+            <p className="text-muted">Every phone is waiting in its own room.</p>
+            <Link to="/" className="btn btn-primary">
+              Browse phones
+            </Link>
+          </EmptyState>
         ) : (
-          <SimpleTable data={setOrders()} className="px-3" />
+          <>
+            <ul className="filter-tabs" aria-label="Filter orders by status">
+              {["All", ...STATUSES].map((s) => (
+                <li key={s}>
+                  <button type="button" aria-pressed={filter === s} onClick={() => setFilter(s)}>
+                    {s} ({s === "All" ? orders.length : count(s)})
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {shown.length === 0 ? (
+              <p className="text-muted">No {filter.toLowerCase()} orders.</p>
+            ) : (
+              <ul className="order-list">
+                {shown.map((order) => (
+                  <OrderCard key={order._id} order={order} />
+                ))}
+              </ul>
+            )}
+          </>
         )}
       </div>
     </>
