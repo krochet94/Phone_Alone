@@ -209,12 +209,10 @@ Expect: the PhoneAlone budget is connected to `projects/phonealone/topics/billin
 
 ## 8. Portfolio demo account
 
-Setup (emulators):
-1. Put `DEMO_UID=qa-demo` in `functions/.env.local`, then `npm run emulators`, `npm run seed` and `npm run dev`.
-2. From `functions/`: `FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 GCLOUD_PROJECT=demo-phone-alone DEMO_UID=qa-demo DEMO_PASSWORD=QA-demo-pass-1 node scripts/make-demo.js`
+Setup (emulators): `npm run emulators`, `npm run seed` and `npm run dev`. The seed creates the demo account `demo@phonealone.test` / `demo12345` (uid `demo-local`, which the Functions emulator uses when `DEMO_UID` is unset) and fills it like the hourly reset does. No `functions/.env.local` needed (remove an old `DEMO_UID=qa-demo` line if present).
 
 ### 8.1 Demo profile lock · agent
-1. Log in as `demo@phonealone.test` / `QA-demo-pass-1` and open `/me`.
+1. Log in as `demo@phonealone.test` / `demo12345` and open `/me`.
 2. Open `/me/update` and `/password/update` directly in the address bar.
 3. Log out, open `/password/forgot`, enter the demo email and send.
 Expect: step 1 shows "Demo account: profile changes are off" and no Edit Profile or Change Password buttons; step 2 shows the same note and a "Back to profile" link instead of the forms; step 3 shows the note as an error toast and no "Email sent" message. `customer1@phonealone.test` still sees both buttons.
@@ -224,6 +222,16 @@ Expect: step 1 shows "Demo account: profile changes are off" and no Edit Profile
 2. Log out and reload that phone (wait 60 s for the cache if needed).
 3. Log in as `admin1@phonealone.test` and open Admin → Reviews for that phone.
 Expect: step 1 shows "Demo account: your review is saved privately and cleared within the hour."; step 2 does not show the review and the star rating and review count are unchanged; step 3 lists it.
+
+### 8.4 Demo sample data · agent
+1. Log in as the demo account and open `/orders/me`, then a Delivered order.
+2. Start a checkout (`/cart` → Checkout) and look at the Shipping form.
+3. As the demo, review any phone that has no demo review yet. From `functions/`, run the reset by hand: `FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 GCLOUD_PROJECT=demo-phone-alone DEMO_UID=demo-local node -e "require('./src/demoReset').runDemoReset({auth:require('./src/firebase').auth,db:require('./src/firebase').db,password:'demo12345'}).then(r=>{console.log(r);process.exit(0)})"`
+Expect: step 1 lists 5 orders (Processing, Shipped, 3 Delivered) with totals in `$` format; step 2 is prefilled with 27 Mabini Street, Makati, Philippines; step 3 prints `reviewsDeleted: 1, sampleOrders: 5`, the new review is gone, stock of every phone is unchanged.
+
+### 8.5 Seed re-run keeps ids · agent
+1. Note a product URL (`/product/<id>`) and the stock of 2 phones, then run `npm run seed` again.
+Expect: the URL still works (ids are catalog slugs like `google-pixel-9a`), 24 phones, no duplicates, sample reviews not doubled.
 
 ### 8.3 Demo account on the live site · human
 Needs: the demo password from Carl (it is public on the portfolio).

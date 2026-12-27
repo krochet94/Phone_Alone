@@ -16,6 +16,8 @@ Status: `todo` · `running` · `done → reports/…` · `blocked: <why>`
 - [done → reports/QA-2026-12-25-q6-smoke.md] Q6 · 1.1, 2.1, 3.1, 4.1, 5.1 on the emulators, then 7.1 on the live site after the next Hosting deploy (read-only) · built in 5bbd568 · dependency patch/minor updates (axios, react-router, vite, firebase, Stripe SDKs) and removed the unused CRA manifest, its icons and old images: check no 404s in the console or network tab.
 - [todo] Q7 · 8.1, 8.2 on the emulators (setup at the top of section 8), then 4.1, 5.1 · built in 459bcea · portfolio demo account: locked profile, private reviews, hourly reset. 8.3 is Carl's after deploy.
 
+- [todo] Q8 · 8.4, 8.5 (8.1 setup changed: seeded demo, password demo12345) · built in c3ae967, 9df1126 · demo sample data, 24-phone catalog. Product images for the new phones arrive with the full render; ignore missing images until then.
+
 ## Blocked (needs the owner first)
 
 - [blocked: needs Stripe test keys] 3.7 real Stripe test payment
