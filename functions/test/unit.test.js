@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { calculateTotals, toCents } from "../src/lib/pricing.js";
 import sample from "../src/lib/sampleData.js";
+import { parseProduct } from "../src/lib/validate.js";
 import catalog from "../src/data/products.json";
 import { filterProducts, paginate, parseRanges } from "../src/lib/productQuery.js";
 
@@ -76,5 +77,27 @@ describe("sample data", () => {
         expect(r.user).toMatch(/^sample-reviewer-/);
       });
     }
+  });
+});
+
+describe("parseProduct optional specs", () => {
+  const base = {
+    name: "P", brand: "Google", price: 1, description: "d", seller: "s", stock: 1,
+    specs: { processor: "X", memory: 8, storage: 128, display: 6.3, camera: { front: 10, rear: 50 }, os: "Android" },
+  };
+
+  it("keeps battery, charging, refresh, weight and network when given", () => {
+    const product = parseProduct({ ...base, specs: { ...base.specs, battery: "5000", charging: 45, refresh: 120, weight: 190, network: "5G" } });
+    expect(product.specs).toMatchObject({ battery: 5000, charging: 45, refresh: 120, weight: 190, network: "5G" });
+  });
+
+  it("leaves them out when missing and rejects bad values", () => {
+    expect(parseProduct(base).specs.battery).toBeUndefined();
+    expect(() => parseProduct({ ...base, specs: { ...base.specs, network: "6G" } })).toThrow(/4G or 5G/);
+    expect(() => parseProduct({ ...base, specs: { ...base.specs, refresh: 999 } })).toThrow();
+  });
+
+  it("checks every seeded product against the admin rules", () => {
+    for (const p of catalog) expect(() => parseProduct(p)).not.toThrow();
   });
 });

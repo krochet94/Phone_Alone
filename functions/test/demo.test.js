@@ -243,19 +243,19 @@ describe("demo sample data", () => {
   });
 
   it("keeps sample orders across runs and never moves stock for them", async () => {
-    await catalogProduct("apple-iphone-se");
+    await catalogProduct("apple-iphone-16e");
     await createDemo();
     const now = Date.now();
     await reset({ now });
     const summary = await reset({ now: now + 3 * DAY_MS });
     expect(summary).toMatchObject({ ordersDeleted: 0, stockReleased: 0, sampleOrders: 5 });
-    expect((await db.collection("products").doc("apple-iphone-se").get()).data().stock).toBe(4);
+    expect((await db.collection("products").doc("apple-iphone-16e").get()).data().stock).toBe(4);
     const ids = (await db.collection("orders").get()).docs.map((d) => d.id).sort();
     expect(ids).toEqual(["sample-demo-1", "sample-demo-2", "sample-demo-3", "sample-demo-4", "sample-demo-5"]);
   });
 
   it("puts the sample reviews back and removes what visitors wrote, hidden from the public", async () => {
-    await catalogProduct("apple-iphone-se", {
+    await catalogProduct("apple-iphone-16e", {
       reviews: [{ _id: "bea", user: "bea", name: "Bea", rating: 4, comment: "Nice", sample: true }],
       numOfReviews: 1, rating: 4,
     });
@@ -264,7 +264,7 @@ describe("demo sample data", () => {
     await reset();
 
     // A visitor overwrites the sample review and writes another one.
-    await request(app).put("/api/v1/review").set(bearer(token)).send({ productId: "apple-iphone-se", rating: 1, comment: "Bad" }).expect(200);
+    await request(app).put("/api/v1/review").set(bearer(token)).send({ productId: "apple-iphone-16e", rating: 1, comment: "Bad" }).expect(200);
     await request(app).put("/api/v1/review").set(bearer(token)).send({ productId: other, rating: 2, comment: "Meh" }).expect(200);
 
     const mine = await request(app).get("/api/v1/me/reviews").set(bearer(token)).expect(200);
@@ -272,12 +272,12 @@ describe("demo sample data", () => {
     expect(mine.body.reviews.every((r) => r.hidden)).toBe(true);
 
     expect((await reset()).reviewsDeleted).toBe(2);
-    const se = (await db.collection("products").doc("apple-iphone-se").get()).data();
-    expect(se.reviews.map((r) => [r.user, r.rating])).toEqual([["bea", 4], [DEMO.uid, 5]]);
+    const se = (await db.collection("products").doc("apple-iphone-16e").get()).data();
+    expect(se.reviews.map((r) => [r.user, r.rating])).toEqual([["bea", 4], [DEMO.uid, 3]]);
     expect(se).toMatchObject({ numOfReviews: 1, rating: 4 });
     expect((await db.collection("products").doc(other).get()).data().reviews).toEqual([]);
 
-    const pub = await request(app).get("/api/v1/product/apple-iphone-se").expect(200);
+    const pub = await request(app).get("/api/v1/product/apple-iphone-16e").expect(200);
     expect(pub.body.product.reviews.map((r) => r.user)).toEqual(["bea"]);
     expect((await reset()).reviewsDeleted).toBe(0);
   });

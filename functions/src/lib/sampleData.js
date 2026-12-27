@@ -55,22 +55,48 @@ const REVIEWERS = [
 
 // Public reviews per catalog id: [reviewer index, rating 1-5, comment].
 const PUBLIC_REVIEWS = {
-  "apple-iphone-13-pro": [
-    [0, 5, "Great cameras and the display is smooth."],
-    [3, 4, "Battery easily lasts a day. Wish it charged faster."],
+  "samsung-galaxy-s25-ultra": [
+    [0, 5, "The anti-glare screen is a game changer at the beach."],
+    [3, 4, "Superb zoom and battery. It is big, so get a grippy case."],
+    [7, 5, "S Pen for quick notes in meetings, can't go back now."],
   ],
-  "xiaomi-11t-pro": [
-    [1, 4, "Charges very fast. Software has some ads."],
-    [6, 5, "Full charge while I shower. Screen is gorgeous."],
+  "google-pixel-9a": [
+    [1, 5, "Best camera I've had for under $500. Night Sight is magic."],
+    [5, 4, "Seven years of updates sold me. Bezels are a bit thick."],
   ],
-  "realme-9-5g-speed": [[2, 4, "Solid phone for the price."]],
-  "samsung-galaxy-s21-ultra": [
-    [4, 5, "The zoom camera is unreal for concerts."],
-    [7, 4, "Big and heavy, but the screen is the best I've used."],
+  "nothing-phone-3a": [
+    [2, 5, "The lights on the back still make me smile. Clean software."],
+    [8, 4, "Periscope zoom at this price is wild. Speakers are average."],
   ],
-  "infinix-hot-11s": [[5, 4, "Huge battery, does everything I need."]],
-  "poco-x4-gt": [[8, 5, "Games run smooth at 144 Hz. Great value."]],
-  "vivo-x70": [[9, 4, "Night photos are really clean."]],
+  "apple-iphone-17-pro": [
+    [4, 5, "Video is stunning and it never gets hot while gaming."],
+    [9, 4, "Love the orange. Heavier than my old Pro."],
+  ],
+  "samsung-galaxy-a16-5g": [
+    [6, 4, "Bought it for my mum. Big clear screen, easy to use."],
+    [1, 3, "Fine for calls and chats, slows down with heavy games."],
+  ],
+  "xiaomi-15-ultra": [[3, 5, "Feels like carrying a real camera. Leica colours are lovely."]],
+  "tecno-spark-30-pro": [[5, 4, "Great screen for the money. Lots of preinstalled apps though."]],
+  "oneplus-13r": [
+    [7, 5, "Two days of battery and charges in 40 minutes."],
+    [0, 4, "Fast and smooth. Camera is good, not great."],
+  ],
+  "motorola-razr-2025": [[2, 4, "The outside screen is all I use for quick replies."]],
+  "poco-x7-pro": [
+    [8, 5, "Genshin at high settings without stutter. Insane value."],
+    [4, 4, "Battery is a beast. HyperOS has some bloat to remove."],
+  ],
+  "infinix-hot-50-pro-plus": [[9, 4, "So thin and light. Camera is okay in daylight."]],
+  "samsung-galaxy-z-fold7": [[6, 5, "Replaced my tablet. Finally thin enough to pocket."]],
+  "honor-400": [[1, 4, "Portraits look professional. Charging is quick."]],
+  "apple-iphone-16e": [[2, 4, "Simple, fast and the battery outlasts my old 13."]],
+  "realme-c75": [[5, 4, "Survived a drop in a puddle. Battery lasts forever."]],
+  "oppo-find-x8-pro": [[0, 5, "The 6x zoom got me concert shots from the back row."]],
+  "vivo-x200-pro": [[7, 5, "Telephoto portraits are the best I've seen on a phone."]],
+  "google-pixel-10-pro": [[4, 4, "Magnetic charging is handy. Zoom is impressive."]],
+  "samsung-galaxy-a56-5g": [[3, 4, "Feels premium for a mid-ranger. Good battery."]],
+  "samsung-galaxy-z-flip7": [[8, 5, "Selfies with the main camera from the cover screen. Fun!"]],
 };
 
 const publicReviews = (productId) =>
@@ -81,9 +107,9 @@ const publicReviews = (productId) =>
 
 // The demo account's own reviews (hidden from the public like any demo review).
 const DEMO_REVIEWS = {
-  "apple-iphone-se": [5, "Small, light and fast. Touch ID still wins for me."],
-  "oppo-reno-10x": [4, "The periscope zoom is fun. Bought it for travel photos."],
-  "realme-gt-master": [3, "Good phone, but the back scratches easily."],
+  "samsung-galaxy-z-flip7": [5, "Folds into my smallest bag. The cover screen does almost everything."],
+  "poco-x7-pro": [4, "Crazy fast for the price. Took a while to remove the extra apps."],
+  "apple-iphone-16e": [3, "Solid phone, but I miss having a zoom lens."],
 };
 
 const demoReviews = (uid, name) =>
@@ -134,11 +160,11 @@ function sampleOrder({ id, user, lines, ageMs, status, shippingInfo, now }) {
 }
 
 const DEMO_ORDERS = [
-  { lines: [["poco-x4-gt", 1]], ageMs: 2 * HOUR, status: "Processing" },
-  { lines: [["vivo-x70", 1], ["infinix-hot-11s", 1]], ageMs: 2 * DAY, status: "Shipped" },
-  { lines: [["oppo-reno-10x", 1]], ageMs: 12 * DAY, status: "Delivered" },
-  { lines: [["realme-gt-master", 1]], ageMs: 34 * DAY, status: "Delivered" },
-  { lines: [["apple-iphone-se", 2]], ageMs: 80 * DAY, status: "Delivered" },
+  { lines: [["nothing-phone-3a", 1]], ageMs: 2 * HOUR, status: "Processing" },
+  { lines: [["google-pixel-9a", 1], ["samsung-galaxy-a16-5g", 1]], ageMs: 2 * DAY, status: "Shipped" },
+  { lines: [["samsung-galaxy-z-flip7", 1]], ageMs: 12 * DAY, status: "Delivered" },
+  { lines: [["poco-x7-pro", 1]], ageMs: 34 * DAY, status: "Delivered" },
+  { lines: [["apple-iphone-16e", 2]], ageMs: 80 * DAY, status: "Delivered" },
 ];
 
 const demoOrders = (user, now) =>

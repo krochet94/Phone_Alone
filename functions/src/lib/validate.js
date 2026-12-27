@@ -1,10 +1,11 @@
 const { HttpError } = require("./http");
 
 const BRANDS = [
-  "Samsung", "Apple", "Huawei", "Xiaomi", "Oppo", "Vivo", "Motorola",
-  "Lenovo", "LG", "Asus", "Realme", "Sony", "ZTE", "Nokia", "Poco",
-  "Infinix", "Others",
+  "Samsung", "Apple", "Google", "Xiaomi", "OnePlus", "Oppo", "Vivo", "Honor",
+  "Motorola", "Nothing", "Sony", "Huawei", "Realme", "Poco", "Nokia", "Infinix",
+  "Tecno", "Lenovo", "LG", "Asus", "ZTE", "Others",
 ];
+const NETWORKS = ["4G", "5G"];
 const ORDER_STATUSES = ["Processing", "Shipped", "Delivered"];
 const ROLES = ["user", "admin"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -33,6 +34,25 @@ function requireEmail(value) {
   const email = requireString(value, "your email", 254).toLowerCase();
   if (!EMAIL_RE.test(email)) fail("Please enter a valid email");
   return email;
+}
+
+// Extra specs shown on the product page. Optional, so older admin forms and
+// products keep working; present values are checked and kept on edit.
+function optionalSpecs(specs) {
+  const extra = {};
+  const num = (key, label, max) => {
+    if (specs[key] === undefined || specs[key] === null || specs[key] === "") return;
+    extra[key] = requireNumber(specs[key], label, { min: 1, max });
+  };
+  num("battery", "battery capacity in mAh", 20000);
+  num("charging", "charging speed in W", 500);
+  num("refresh", "refresh rate in Hz", 240);
+  num("weight", "weight in grams", 1000);
+  if (specs.network !== undefined && specs.network !== "") {
+    if (!NETWORKS.includes(specs.network)) fail("Network must be 4G or 5G");
+    extra.network = specs.network;
+  }
+  return extra;
 }
 
 // Product payload from the admin forms (specs arrive as a JSON string).
@@ -66,6 +86,7 @@ function parseProduct(body) {
         rear: requireNumber(specs.camera && specs.camera.rear, "rear camera MP", { max: 500 }),
       },
       os: requireString(specs.os, "operating system details", 100),
+      ...optionalSpecs(specs),
     },
   };
 }
@@ -103,6 +124,7 @@ function parseCartLines(items) {
 
 module.exports = {
   BRANDS,
+  NETWORKS,
   ORDER_STATUSES,
   ROLES,
   requireString,

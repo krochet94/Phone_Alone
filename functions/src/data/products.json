@@ -1,409 +1,938 @@
 [
   {
-    "id": "huawei-p30-pro",
-    "name": "Huawei P30 Pro",
-    "brand": "Huawei",
-    "price": 930,
+    "id": "samsung-galaxy-s25-ultra",
+    "name": "Samsung Galaxy S25 Ultra",
+    "brand": "Samsung",
+    "price": 1299,
     "specs": {
-      "processor": "HiSilicon Kirin 980",
-      "memory": 8,
+      "processor": "Snapdragon 8 Elite for Galaxy",
+      "memory": 12,
       "storage": 256,
-      "display": 6.47,
+      "display": 6.9,
+      "camera": {
+        "front": 12,
+        "rear": 200
+      },
+      "os": "Android 15, One UI 7",
+      "battery": 5000,
+      "charging": 45,
+      "refresh": 120,
+      "weight": 218,
+      "network": "5G"
+    },
+    "description": "A titanium flagship with a built-in S Pen and a 200 MP main camera. The 6.9-inch screen has an anti-glare coating that stays readable outdoors, and Galaxy AI tools can tidy photos and summarise notes on the phone.",
+    "images": [
+      {
+        "public_id": "rooms/samsung-galaxy-s25-ultra-back",
+        "url": "/images/rooms/samsung-galaxy-s25-ultra-back.webp"
+      },
+      {
+        "public_id": "rooms/samsung-galaxy-s25-ultra-front",
+        "url": "/images/rooms/samsung-galaxy-s25-ultra-front.webp"
+      }
+    ],
+    "room": {
+      "wall": "#E7C5C5",
+      "floor": "#D09F9F"
+    },
+    "seller": "PhoneAlone Store",
+    "stock": 8
+  },
+  {
+    "id": "google-pixel-9a",
+    "name": "Google Pixel 9a",
+    "brand": "Google",
+    "price": 499,
+    "specs": {
+      "processor": "Google Tensor G4",
+      "memory": 8,
+      "storage": 128,
+      "display": 6.3,
+      "camera": {
+        "front": 13,
+        "rear": 48
+      },
+      "os": "Android 15",
+      "battery": 5100,
+      "charging": 23,
+      "refresh": 120,
+      "weight": 186,
+      "network": "5G"
+    },
+    "description": "Pixel smarts at a friendlier price. The flat camera bar sits flush with the back, the battery comfortably lasts over a day, and Google promises seven years of Android and security updates.",
+    "images": [
+      {
+        "public_id": "rooms/google-pixel-9a-back",
+        "url": "/images/rooms/google-pixel-9a-back.webp"
+      },
+      {
+        "public_id": "rooms/google-pixel-9a-front",
+        "url": "/images/rooms/google-pixel-9a-front.webp"
+      }
+    ],
+    "room": {
+      "wall": "#CEE7C5",
+      "floor": "#ABD09F"
+    },
+    "seller": "Gadget Hub",
+    "stock": 17
+  },
+  {
+    "id": "nothing-phone-3a",
+    "name": "Nothing Phone (3a)",
+    "brand": "Nothing",
+    "price": 379,
+    "specs": {
+      "processor": "Snapdragon 7s Gen 3",
+      "memory": 8,
+      "storage": 128,
+      "display": 6.77,
       "camera": {
         "front": 32,
-        "rear": 40
-      },
-      "os": "Android 9.0 (Pie)"
-    },
-    "description": "The Huawei P30 Pro is a smartphone powered by a HiSilicon Kirin 980 chipset with 8 GB of RAM and 128/256/512 GB of expandable internal storage. It has a 4,200 mAh non-removable battery and comes with Android 9.0 (Pie) with EMUI 9.1 skin. It features a 6.47-inch OLED display and a 32 MP selfie camera on the screen's dewdrop notch. At the back is a quad-camera setup with a 40 MP main camera, 20 MP ultra-wide camera, an 8 MP telephoto camera, and a time-of-flight camera for depth sensing.The Huawei P30 Pro is available in the following colors: Aurora, Amber Sunrise, Breathing Crystal, Black, and Pearl White.",
-    "rating": 4.6,
-    "images": [
-      {
-        "public_id": "rooms/huawei-p30-pro-back",
-        "url": "/images/rooms/huawei-p30-pro-back.webp"
-      },
-      {
-        "public_id": "rooms/huawei-p30-pro-front",
-        "url": "/images/rooms/huawei-p30-pro-front.webp"
-      }
-    ],
-    "seller": "PhoneAlone Store",
-    "stock": 0,
-    "numOfReviews": 29,
-    "reviews": [],
-    "room": {
-      "wall": "#6C5BB5",
-      "floor": "#45378A"
-    }
-  },
-  {
-    "id": "infinix-hot-11s",
-    "name": "Infinix Hot 11s",
-    "brand": "Infinix",
-    "price": 130,
-    "specs": {
-      "processor": "MediaTek Helio G88",
-      "memory": 4,
-      "storage": 64,
-      "display": 6.78,
-      "camera": {
-        "front": 8,
         "rear": 50
       },
-      "os": "Android 11"
+      "os": "Android 15, Nothing OS 3.1",
+      "battery": 5000,
+      "charging": 50,
+      "refresh": 120,
+      "weight": 201,
+      "network": "5G"
     },
-    "description": "Infinix Hot 11s, the budget gaming smartphone under $130 price tier, is one of the most sought-after mobile phones right now. Powered with a MediaTek Helio G88 processor, 4GB of RAM, and coupled with a 6.78″ IPS Screen Display, your mobile gaming experience using this smooth Infinix Hot 11s will be worthwhile. Not only that, this gaming smartphone is equipped with a heavy-duty 5000mAh battery, letting you play your favorite mobile game for long, extended hours. Being a gaming smartphone isn’t only the selling point of the Infinix Hot 11s. It also boasts a quad-cam with a whopping 50MP main camera and an 8MP secondary front cam. The Infinix Hot 11s also supports 64GB internal storage with a dedicated microSDXC slot for storage expansion. Infinix Hot 11s has a rear-mounted fingerprint, accelerometer, proximity, and gyroscope sensors that run smoothly on Android 11 upon purchase and has its custom user interface from Infinix, the XOS 7.6.",
-    "rating": 3.4,
+    "description": "A see-through back with light strips that flash for calls and timers. Includes a 3x periscope zoom camera, which is rare at this price, and a clean, ad-free version of Android.",
     "images": [
       {
-        "public_id": "rooms/infinix-hot-11s-back",
-        "url": "/images/rooms/infinix-hot-11s-back.webp"
+        "public_id": "rooms/nothing-phone-3a-back",
+        "url": "/images/rooms/nothing-phone-3a-back.webp"
       },
       {
-        "public_id": "rooms/infinix-hot-11s-front",
-        "url": "/images/rooms/infinix-hot-11s-front.webp"
+        "public_id": "rooms/nothing-phone-3a-front",
+        "url": "/images/rooms/nothing-phone-3a-front.webp"
       }
     ],
-    "seller": "Metro Mobile",
-    "stock": 21,
-    "numOfReviews": 15,
-    "reviews": [],
     "room": {
-      "wall": "#2E8F6E",
-      "floor": "#1C5E48"
-    }
+      "wall": "#C5D6E7",
+      "floor": "#9FB8D0"
+    },
+    "seller": "Pocket Tech",
+    "stock": 21
   },
   {
-    "id": "apple-iphone-13-pro",
-    "name": "Apple iPhone 13 Pro",
+    "id": "apple-iphone-17-pro",
+    "name": "Apple iPhone 17 Pro",
     "brand": "Apple",
-    "price": 1170,
+    "price": 1099,
     "specs": {
-      "processor": "Apple A15 Bionic",
+      "processor": "Apple A19 Pro",
+      "memory": 12,
+      "storage": 256,
+      "display": 6.3,
+      "camera": {
+        "front": 18,
+        "rear": 48
+      },
+      "os": "iOS 26",
+      "battery": 4252,
+      "charging": 40,
+      "refresh": 120,
+      "weight": 204,
+      "network": "5G"
+    },
+    "description": "An aluminium unibody with a camera plateau that runs the full width of the back. Three 48 MP cameras, an 18 MP Center Stage selfie camera and vapour-chamber cooling for long gaming sessions.",
+    "images": [
+      {
+        "public_id": "rooms/apple-iphone-17-pro-back",
+        "url": "/images/rooms/apple-iphone-17-pro-back.webp"
+      },
+      {
+        "public_id": "rooms/apple-iphone-17-pro-front",
+        "url": "/images/rooms/apple-iphone-17-pro-front.webp"
+      }
+    ],
+    "room": {
+      "wall": "#E7C5DF",
+      "floor": "#D09FC4"
+    },
+    "seller": "PhoneAlone Store",
+    "stock": 6
+  },
+  {
+    "id": "samsung-galaxy-a16-5g",
+    "name": "Samsung Galaxy A16 5G",
+    "brand": "Samsung",
+    "price": 199,
+    "specs": {
+      "processor": "Exynos 1330",
+      "memory": 4,
+      "storage": 128,
+      "display": 6.7,
+      "camera": {
+        "front": 13,
+        "rear": 50
+      },
+      "os": "Android 14, One UI 6",
+      "battery": 5000,
+      "charging": 25,
+      "refresh": 90,
+      "weight": 200,
+      "network": "5G"
+    },
+    "description": "A dependable everyday phone with a big 6.7-inch AMOLED screen and 5G. Samsung backs it with six years of OS updates, so it stays secure long after its price tag suggests.",
+    "images": [
+      {
+        "public_id": "rooms/samsung-galaxy-a16-5g-back",
+        "url": "/images/rooms/samsung-galaxy-a16-5g-back.webp"
+      },
+      {
+        "public_id": "rooms/samsung-galaxy-a16-5g-front",
+        "url": "/images/rooms/samsung-galaxy-a16-5g-front.webp"
+      }
+    ],
+    "room": {
+      "wall": "#E7E7C5",
+      "floor": "#D0D09F"
+    },
+    "seller": "Metro Mobile",
+    "stock": 34
+  },
+  {
+    "id": "xiaomi-15-ultra",
+    "name": "Xiaomi 15 Ultra",
+    "brand": "Xiaomi",
+    "price": 1299,
+    "specs": {
+      "processor": "Snapdragon 8 Elite",
+      "memory": 16,
+      "storage": 512,
+      "display": 6.73,
+      "camera": {
+        "front": 32,
+        "rear": 50
+      },
+      "os": "Android 15, HyperOS 2",
+      "battery": 5410,
+      "charging": 90,
+      "refresh": 120,
+      "weight": 226,
+      "network": "5G"
+    },
+    "description": "A camera-first flagship co-engineered with Leica. A one-inch main sensor and a 200 MP periscope zoom sit in a round camera island styled like a classic compact camera.",
+    "images": [
+      {
+        "public_id": "rooms/xiaomi-15-ultra-back",
+        "url": "/images/rooms/xiaomi-15-ultra-back.webp"
+      },
+      {
+        "public_id": "rooms/xiaomi-15-ultra-front",
+        "url": "/images/rooms/xiaomi-15-ultra-front.webp"
+      }
+    ],
+    "room": {
+      "wall": "#C5E7DF",
+      "floor": "#9FD0C4"
+    },
+    "seller": "Signal Shop",
+    "stock": 3
+  },
+  {
+    "id": "tecno-spark-30-pro",
+    "name": "Tecno Spark 30 Pro",
+    "brand": "Tecno",
+    "price": 169,
+    "specs": {
+      "processor": "MediaTek Helio G100",
+      "memory": 8,
+      "storage": 256,
+      "display": 6.78,
+      "camera": {
+        "front": 13,
+        "rear": 108
+      },
+      "os": "Android 14, HiOS 14",
+      "battery": 5000,
+      "charging": 33,
+      "refresh": 120,
+      "weight": 190,
+      "network": "4G"
+    },
+    "description": "A 108 MP camera and a 120 Hz AMOLED screen for under two hundred dollars. Plenty of storage for photos and games, and a battery that easily lasts a full day.",
+    "images": [
+      {
+        "public_id": "rooms/tecno-spark-30-pro-back",
+        "url": "/images/rooms/tecno-spark-30-pro-back.webp"
+      },
+      {
+        "public_id": "rooms/tecno-spark-30-pro-front",
+        "url": "/images/rooms/tecno-spark-30-pro-front.webp"
+      }
+    ],
+    "room": {
+      "wall": "#D6C5E7",
+      "floor": "#B89FD0"
+    },
+    "seller": "Pocket Tech",
+    "stock": 26
+  },
+  {
+    "id": "oneplus-13r",
+    "name": "OnePlus 13R",
+    "brand": "OnePlus",
+    "price": 599,
+    "specs": {
+      "processor": "Snapdragon 8 Gen 3",
+      "memory": 12,
+      "storage": 256,
+      "display": 6.78,
+      "camera": {
+        "front": 16,
+        "rear": 50
+      },
+      "os": "Android 15, OxygenOS 15",
+      "battery": 6000,
+      "charging": 80,
+      "refresh": 120,
+      "weight": 206,
+      "network": "5G"
+    },
+    "description": "Last year's flagship chip in a slim body with a huge 6000 mAh battery. Charges from empty to full in under an hour and keeps games smooth at 120 Hz.",
+    "images": [
+      {
+        "public_id": "rooms/oneplus-13r-back",
+        "url": "/images/rooms/oneplus-13r-back.webp"
+      },
+      {
+        "public_id": "rooms/oneplus-13r-front",
+        "url": "/images/rooms/oneplus-13r-front.webp"
+      }
+    ],
+    "room": {
+      "wall": "#E7CEC5",
+      "floor": "#D0AB9F"
+    },
+    "seller": "Gadget Hub",
+    "stock": 14
+  },
+  {
+    "id": "motorola-razr-2025",
+    "name": "Motorola Razr 2025",
+    "brand": "Motorola",
+    "price": 699,
+    "specs": {
+      "processor": "MediaTek Dimensity 7400X",
+      "memory": 8,
+      "storage": 256,
+      "display": 6.9,
+      "camera": {
+        "front": 32,
+        "rear": 50
+      },
+      "os": "Android 15",
+      "battery": 4500,
+      "charging": 30,
+      "refresh": 120,
+      "weight": 188,
+      "network": "5G"
+    },
+    "description": "A flip phone with a 3.6-inch outside screen big enough for maps, replies and selfies with the main camera. The vegan-leather back gives it a soft, grippy feel.",
+    "images": [
+      {
+        "public_id": "rooms/motorola-razr-2025-back",
+        "url": "/images/rooms/motorola-razr-2025-back.webp"
+      },
+      {
+        "public_id": "rooms/motorola-razr-2025-front",
+        "url": "/images/rooms/motorola-razr-2025-front.webp"
+      }
+    ],
+    "room": {
+      "wall": "#C5E7C5",
+      "floor": "#9FD09F"
+    },
+    "seller": "Metro Mobile",
+    "stock": 9
+  },
+  {
+    "id": "poco-x7-pro",
+    "name": "Poco X7 Pro",
+    "brand": "Poco",
+    "price": 369,
+    "specs": {
+      "processor": "MediaTek Dimensity 8400-Ultra",
+      "memory": 8,
+      "storage": 256,
+      "display": 6.67,
+      "camera": {
+        "front": 20,
+        "rear": 50
+      },
+      "os": "Android 15, HyperOS 2",
+      "battery": 6000,
+      "charging": 90,
+      "refresh": 120,
+      "weight": 195,
+      "network": "5G"
+    },
+    "description": "Built for gamers on a budget: a fast Dimensity chip, a 6000 mAh battery and 90 W charging. The two-tone back makes it easy to spot on a table.",
+    "images": [
+      {
+        "public_id": "rooms/poco-x7-pro-back",
+        "url": "/images/rooms/poco-x7-pro-back.webp"
+      },
+      {
+        "public_id": "rooms/poco-x7-pro-front",
+        "url": "/images/rooms/poco-x7-pro-front.webp"
+      }
+    ],
+    "room": {
+      "wall": "#C5CEE7",
+      "floor": "#9FABD0"
+    },
+    "seller": "Signal Shop",
+    "stock": 19
+  },
+  {
+    "id": "sony-xperia-1-vii",
+    "name": "Sony Xperia 1 VII",
+    "brand": "Sony",
+    "price": 1399,
+    "specs": {
+      "processor": "Snapdragon 8 Elite",
+      "memory": 12,
+      "storage": 256,
+      "display": 6.5,
+      "camera": {
+        "front": 12,
+        "rear": 48
+      },
+      "os": "Android 15",
+      "battery": 5000,
+      "charging": 30,
+      "refresh": 120,
+      "weight": 197,
+      "network": "5G"
+    },
+    "description": "A phone for creators, with a headphone jack, a microSD slot and a dedicated shutter button. The tall 6.5-inch screen is tuned to show colours the way the filmmaker intended.",
+    "images": [
+      {
+        "public_id": "rooms/sony-xperia-1-vii-back",
+        "url": "/images/rooms/sony-xperia-1-vii-back.webp"
+      },
+      {
+        "public_id": "rooms/sony-xperia-1-vii-front",
+        "url": "/images/rooms/sony-xperia-1-vii-front.webp"
+      }
+    ],
+    "room": {
+      "wall": "#E7C5D6",
+      "floor": "#D09FB8"
+    },
+    "seller": "PhoneAlone Store",
+    "stock": 0
+  },
+  {
+    "id": "infinix-hot-50-pro-plus",
+    "name": "Infinix Hot 50 Pro+",
+    "brand": "Infinix",
+    "price": 179,
+    "specs": {
+      "processor": "MediaTek Helio G100",
+      "memory": 8,
+      "storage": 256,
+      "display": 6.78,
+      "camera": {
+        "front": 13,
+        "rear": 50
+      },
+      "os": "Android 14, XOS 14.5",
+      "battery": 5000,
+      "charging": 33,
+      "refresh": 120,
+      "weight": 179,
+      "network": "4G"
+    },
+    "description": "One of the slimmest phones around at under 7 mm, with a curved 120 Hz AMOLED screen. Light in the hand and big on storage.",
+    "images": [
+      {
+        "public_id": "rooms/infinix-hot-50-pro-plus-back",
+        "url": "/images/rooms/infinix-hot-50-pro-plus-back.webp"
+      },
+      {
+        "public_id": "rooms/infinix-hot-50-pro-plus-front",
+        "url": "/images/rooms/infinix-hot-50-pro-plus-front.webp"
+      }
+    ],
+    "room": {
+      "wall": "#DFE7C5",
+      "floor": "#C4D09F"
+    },
+    "seller": "Pocket Tech",
+    "stock": 30
+  },
+  {
+    "id": "samsung-galaxy-z-fold7",
+    "name": "Samsung Galaxy Z Fold7",
+    "brand": "Samsung",
+    "price": 1999,
+    "specs": {
+      "processor": "Snapdragon 8 Elite for Galaxy",
+      "memory": 12,
+      "storage": 256,
+      "display": 8,
+      "camera": {
+        "front": 10,
+        "rear": 200
+      },
+      "os": "Android 16, One UI 8",
+      "battery": 4400,
+      "charging": 25,
+      "refresh": 120,
+      "weight": 215,
+      "network": "5G"
+    },
+    "description": "Opens into an 8-inch tablet for split-screen work and movies, then folds to a regular phone that fits a pocket. Samsung's thinnest and lightest Fold yet.",
+    "images": [
+      {
+        "public_id": "rooms/samsung-galaxy-z-fold7-back",
+        "url": "/images/rooms/samsung-galaxy-z-fold7-back.webp"
+      },
+      {
+        "public_id": "rooms/samsung-galaxy-z-fold7-front",
+        "url": "/images/rooms/samsung-galaxy-z-fold7-front.webp"
+      }
+    ],
+    "room": {
+      "wall": "#C5E7E7",
+      "floor": "#9FD0D0"
+    },
+    "seller": "PhoneAlone Store",
+    "stock": 4
+  },
+  {
+    "id": "honor-400",
+    "name": "Honor 400",
+    "brand": "Honor",
+    "price": 499,
+    "specs": {
+      "processor": "Snapdragon 7 Gen 4",
+      "memory": 12,
+      "storage": 256,
+      "display": 6.55,
+      "camera": {
+        "front": 50,
+        "rear": 200
+      },
+      "os": "Android 15, MagicOS 9",
+      "battery": 5300,
+      "charging": 66,
+      "refresh": 120,
+      "weight": 184,
+      "network": "5G"
+    },
+    "description": "A 200 MP main camera and a 50 MP selfie camera for sharp portraits. The silicon-carbon battery packs more charge into a slimmer body.",
+    "images": [
+      {
+        "public_id": "rooms/honor-400-back",
+        "url": "/images/rooms/honor-400-back.webp"
+      },
+      {
+        "public_id": "rooms/honor-400-front",
+        "url": "/images/rooms/honor-400-front.webp"
+      }
+    ],
+    "room": {
+      "wall": "#DFC5E7",
+      "floor": "#C49FD0"
+    },
+    "seller": "Signal Shop",
+    "stock": 15
+  },
+  {
+    "id": "apple-iphone-16e",
+    "name": "Apple iPhone 16e",
+    "brand": "Apple",
+    "price": 599,
+    "specs": {
+      "processor": "Apple A18",
       "memory": 8,
       "storage": 128,
       "display": 6.1,
       "camera": {
         "front": 12,
-        "rear": 12
+        "rear": 48
       },
-      "os": "iOS 15"
+      "os": "iOS 18",
+      "battery": 4005,
+      "charging": 20,
+      "refresh": 60,
+      "weight": 167,
+      "network": "5G"
     },
-    "description": "The Apple iPhone 13 Pro is one of the mid-sized smartphones perfect for those who have average grip handles. It has a 6.1-inch screen size, with 1170×2532 resolution and 460-pixel density, just the right specs if you want a handy smartphone. Display quality is superb, thanks to the Super Retina XDR OLED with up to 1200 nits of brightness. It is also capable of displaying a vibrant HDR10 color display. All of these, topped with scratch-resistant ceramic glass and Corning Gorilla Glass for protection. When it comes to internal specifications, the Apple iPhone 13 Pro runs the same Apple A15 Bionic chipset as the other iPhone 13 models. What’s different is that the GPU used on the iPhone 13 Pro is the Apple 5-core graphics GPU, which results in a smoother video playback and gaming experience. It also has 6GB RAM and the option to choose from four internal memory options: 128GB, 256GB, 512GB, and 1TB. As for the cameras, the iPhone 13 pro has three 12MP cameras on the rear and a TOF 3D LiDar Scanner. The secondary camera is composed of a 12MP camera and an SL 3D scanner as a depth and biometrics sensor. Both the front and rear cameras can produce videos with 4K resolution.",
-    "rating": 4.4,
+    "description": "The most affordable way into Apple Intelligence. One 48 MP camera with 2x crop zoom, Face ID, and the best battery life of any 6.1-inch iPhone.",
     "images": [
       {
-        "public_id": "rooms/apple-iphone-13-pro-back",
-        "url": "/images/rooms/apple-iphone-13-pro-back.webp"
+        "public_id": "rooms/apple-iphone-16e-back",
+        "url": "/images/rooms/apple-iphone-16e-back.webp"
       },
       {
-        "public_id": "rooms/apple-iphone-13-pro-front",
-        "url": "/images/rooms/apple-iphone-13-pro-front.webp"
+        "public_id": "rooms/apple-iphone-16e-front",
+        "url": "/images/rooms/apple-iphone-16e-front.webp"
       }
     ],
-    "seller": "Gadget Hub",
-    "stock": 5,
-    "numOfReviews": 45,
-    "reviews": [],
     "room": {
-      "wall": "#D98A5F",
-      "floor": "#A55A35"
-    }
+      "wall": "#E7D6C5",
+      "floor": "#D0B89F"
+    },
+    "seller": "Gadget Hub",
+    "stock": 12
   },
   {
-    "id": "samsung-galaxy-s21-ultra",
-    "name": "Samsung Galaxy S21 Ultra 5G",
-    "brand": "Samsung",
-    "price": 1280,
+    "id": "realme-c75",
+    "name": "Realme C75",
+    "brand": "Realme",
+    "price": 159,
     "specs": {
-      "processor": "Exynos 2100",
-      "memory": 12,
+      "processor": "MediaTek Helio G92 Max",
+      "memory": 8,
       "storage": 256,
+      "display": 6.72,
+      "camera": {
+        "front": 8,
+        "rear": 50
+      },
+      "os": "Android 14, realme UI 5",
+      "battery": 6000,
+      "charging": 45,
+      "refresh": 90,
+      "weight": 196,
+      "network": "4G"
+    },
+    "description": "Tough for the price: water and drop resistant, with a 6000 mAh battery that lasts two days of light use. A sensible first phone or backup.",
+    "images": [
+      {
+        "public_id": "rooms/realme-c75-back",
+        "url": "/images/rooms/realme-c75-back.webp"
+      },
+      {
+        "public_id": "rooms/realme-c75-front",
+        "url": "/images/rooms/realme-c75-front.webp"
+      }
+    ],
+    "room": {
+      "wall": "#C5E7CE",
+      "floor": "#9FD0AB"
+    },
+    "seller": "Metro Mobile",
+    "stock": 40
+  },
+  {
+    "id": "oppo-find-x8-pro",
+    "name": "OPPO Find X8 Pro",
+    "brand": "Oppo",
+    "price": 1199,
+    "specs": {
+      "processor": "MediaTek Dimensity 9400",
+      "memory": 16,
+      "storage": 512,
+      "display": 6.78,
+      "camera": {
+        "front": 32,
+        "rear": 50
+      },
+      "os": "Android 15, ColorOS 15",
+      "battery": 5910,
+      "charging": 80,
+      "refresh": 120,
+      "weight": 215,
+      "network": "5G"
+    },
+    "description": "Two periscope zoom cameras, 3x and 6x, for crisp shots across a stadium. The round camera module is ringed in metal and the frame is slim and comfortable.",
+    "images": [
+      {
+        "public_id": "rooms/oppo-find-x8-pro-back",
+        "url": "/images/rooms/oppo-find-x8-pro-back.webp"
+      },
+      {
+        "public_id": "rooms/oppo-find-x8-pro-front",
+        "url": "/images/rooms/oppo-find-x8-pro-front.webp"
+      }
+    ],
+    "room": {
+      "wall": "#C5C5E7",
+      "floor": "#9F9FD0"
+    },
+    "seller": "Signal Shop",
+    "stock": 5
+  },
+  {
+    "id": "motorola-moto-g-power-5g",
+    "name": "Motorola Moto G Power 5G",
+    "brand": "Motorola",
+    "price": 249,
+    "specs": {
+      "processor": "MediaTek Dimensity 6300",
+      "memory": 8,
+      "storage": 128,
       "display": 6.8,
       "camera": {
-        "front": 40,
-        "rear": 108
+        "front": 16,
+        "rear": 50
       },
-      "os": "Android 11"
+      "os": "Android 15",
+      "battery": 5000,
+      "charging": 30,
+      "refresh": 120,
+      "weight": 208,
+      "network": "5G"
     },
-    "description": "The Samsung Galaxy S21 Ultra 5G has a powerful Exynos 2100 chipset coupled with Mali-G78 MP14 GPU. A maximum of 16GB RAM can be purchased along with up to 512GB of internal storage. The Samsung Galaxy S21 Ultra 5G has a Dynamic AMOLED screen with a 120Hz refresh rate for smooth application navigation and browsing. This smartphone’s brightness can reach up to 1500 nits at its peak, which you can achieve when using the smartphone outdoors. The Samsung Galaxy S21 Ultra has 515 PPI pixel density and can play HDR10+ videos in 1440×3200 pixel resolution. Its main camera includes a 108MP primary lens with autofocus function and image stabilization, a 10MP periscope telephoto lens with 240mm focal length with up to 10x optical zoom and 100x digital zoom, another 10MP telephoto with up to 3x optical zoom, and a 12MP ultra-wide angle lens. A 40MP front camera tops off the list and supports autofocus function. The Samsung Galaxy S21 Ultra 5G is powered by a 5000 mAh battery that is capable of wireless charging. It also has a pre-installed One UI 3.1 running on Android 11 OS. ",
-    "rating": 4.5,
+    "description": "Rugged and long-lasting, with a vegan-leather back, IP68 water resistance and wireless charging, features usually found on pricier phones.",
     "images": [
       {
-        "public_id": "rooms/samsung-galaxy-s21-ultra-back",
-        "url": "/images/rooms/samsung-galaxy-s21-ultra-back.webp"
+        "public_id": "rooms/motorola-moto-g-power-5g-back",
+        "url": "/images/rooms/motorola-moto-g-power-5g-back.webp"
       },
       {
-        "public_id": "rooms/samsung-galaxy-s21-ultra-front",
-        "url": "/images/rooms/samsung-galaxy-s21-ultra-front.webp"
+        "public_id": "rooms/motorola-moto-g-power-5g-front",
+        "url": "/images/rooms/motorola-moto-g-power-5g-front.webp"
       }
     ],
-    "seller": "Pocket Tech",
-    "stock": 12,
-    "numOfReviews": 17,
-    "reviews": [],
     "room": {
-      "wall": "#8F2D3C",
-      "floor": "#5E1A26"
-    }
+      "wall": "#E7C5CE",
+      "floor": "#D09FAB"
+    },
+    "seller": "Metro Mobile",
+    "stock": 23
   },
   {
-    "id": "xiaomi-11t-pro",
-    "name": "Xiaomi 11T Pro",
-    "brand": "Xiaomi",
-    "price": 510,
+    "id": "vivo-x200-pro",
+    "name": "Vivo X200 Pro",
+    "brand": "Vivo",
+    "price": 1099,
     "specs": {
-      "processor": "Qualcomm Snapdragon 888 5G",
+      "processor": "MediaTek Dimensity 9400",
+      "memory": 16,
+      "storage": 512,
+      "display": 6.78,
+      "camera": {
+        "front": 32,
+        "rear": 50
+      },
+      "os": "Android 15, Funtouch OS 15",
+      "battery": 6000,
+      "charging": 90,
+      "refresh": 120,
+      "weight": 223,
+      "network": "5G"
+    },
+    "description": "A 200 MP ZEISS telephoto camera that pulls in faraway detail, plus a 6000 mAh battery. Night shots stay clean thanks to a dedicated imaging chip.",
+    "images": [
+      {
+        "public_id": "rooms/vivo-x200-pro-back",
+        "url": "/images/rooms/vivo-x200-pro-back.webp"
+      },
+      {
+        "public_id": "rooms/vivo-x200-pro-front",
+        "url": "/images/rooms/vivo-x200-pro-front.webp"
+      }
+    ],
+    "room": {
+      "wall": "#D6E7C5",
+      "floor": "#B8D09F"
+    },
+    "seller": "Pocket Tech",
+    "stock": 7
+  },
+  {
+    "id": "xiaomi-redmi-note-14-pro-plus",
+    "name": "Xiaomi Redmi Note 14 Pro+ 5G",
+    "brand": "Xiaomi",
+    "price": 399,
+    "specs": {
+      "processor": "Snapdragon 7s Gen 3",
       "memory": 8,
       "storage": 256,
       "display": 6.67,
       "camera": {
-        "front": 16,
-        "rear": 108
+        "front": 20,
+        "rear": 200
       },
-      "os": "Android 11"
+      "os": "Android 14, HyperOS",
+      "battery": 5110,
+      "charging": 120,
+      "refresh": 120,
+      "weight": 205,
+      "network": "5G"
     },
-    "description": "Xiaomi 11T Pro, the best mid-range smartphone available from Xiaomi, runs with a Qualcomm Snapdragon 888 5G chipset and an octa-core Kryo 680 CPU. It has two available models when it comes to RAM (8GB or 12GB) and internal memory (128GB or 256GB). Display resolution is superb and astounding with 1080x2400 pixels with an OLED HDR+ 6.67-inch screen and is protected by Corning Gorilla Glass Victus. The Xiaomi 11T Pro also has a 108MP main camera and 16MP front cam and up to 8K video resolution. It can last up to 92 hours of standby idle time, thanks to its 5000mAh non-removable lithium polymer battery. One of the notable features of the Xiaomi 11T Pro is its sound hardware specifications. This smartphone's speaker is optimized and tuned by Harman Kardon, one of the top brands when it comes to audio peripherals. The Xiaomi 11T Pro operates with Android 11 and is pre-installed with MIUI 12.5 UI.",
-    "rating": 3.7,
+    "description": "Flagship-style 120 W charging and a 200 MP camera in a mid-range phone. The curved screen is protected by Gorilla Glass Victus 2.",
     "images": [
       {
-        "public_id": "rooms/xiaomi-11t-pro-back",
-        "url": "/images/rooms/xiaomi-11t-pro-back.webp"
+        "public_id": "rooms/xiaomi-redmi-note-14-pro-plus-back",
+        "url": "/images/rooms/xiaomi-redmi-note-14-pro-plus-back.webp"
       },
       {
-        "public_id": "rooms/xiaomi-11t-pro-front",
-        "url": "/images/rooms/xiaomi-11t-pro-front.webp"
+        "public_id": "rooms/xiaomi-redmi-note-14-pro-plus-front",
+        "url": "/images/rooms/xiaomi-redmi-note-14-pro-plus-front.webp"
       }
     ],
-    "seller": "Signal Shop",
-    "stock": 9,
-    "numOfReviews": 105,
-    "reviews": [],
     "room": {
-      "wall": "#3D5FC4",
-      "floor": "#263F8C"
-    }
+      "wall": "#C5DFE7",
+      "floor": "#9FC4D0"
+    },
+    "seller": "Gadget Hub",
+    "stock": 18
   },
   {
-    "id": "vivo-x70",
-    "name": "Vivo X70",
-    "brand": "Vivo",
-    "price": 640,
+    "id": "google-pixel-10-pro",
+    "name": "Google Pixel 10 Pro",
+    "brand": "Google",
+    "price": 999,
     "specs": {
-      "processor": "MediaTek Dimensity 1200 5G",
-      "memory": 12,
+      "processor": "Google Tensor G5",
+      "memory": 16,
+      "storage": 128,
+      "display": 6.3,
+      "camera": {
+        "front": 42,
+        "rear": 50
+      },
+      "os": "Android 16",
+      "battery": 4870,
+      "charging": 30,
+      "refresh": 120,
+      "weight": 207,
+      "network": "5G"
+    },
+    "description": "Google's smartest Pixel: 100x Pro Res Zoom, magnetic Pixelsnap charging and Gemini built in. The polished camera bar is now a signature look.",
+    "images": [
+      {
+        "public_id": "rooms/google-pixel-10-pro-back",
+        "url": "/images/rooms/google-pixel-10-pro-back.webp"
+      },
+      {
+        "public_id": "rooms/google-pixel-10-pro-front",
+        "url": "/images/rooms/google-pixel-10-pro-front.webp"
+      }
+    ],
+    "room": {
+      "wall": "#E7C5E7",
+      "floor": "#D09FD0"
+    },
+    "seller": "PhoneAlone Store",
+    "stock": 10
+  },
+  {
+    "id": "samsung-galaxy-a56-5g",
+    "name": "Samsung Galaxy A56 5G",
+    "brand": "Samsung",
+    "price": 449,
+    "specs": {
+      "processor": "Exynos 1580",
+      "memory": 8,
       "storage": 256,
+      "display": 6.7,
+      "camera": {
+        "front": 12,
+        "rear": 50
+      },
+      "os": "Android 15, One UI 7",
+      "battery": 5000,
+      "charging": 45,
+      "refresh": 120,
+      "weight": 198,
+      "network": "5G"
+    },
+    "description": "A metal frame, glass back and the new pill-shaped camera island. Gets many of Samsung's AI photo tools and six years of updates.",
+    "images": [
+      {
+        "public_id": "rooms/samsung-galaxy-a56-5g-back",
+        "url": "/images/rooms/samsung-galaxy-a56-5g-back.webp"
+      },
+      {
+        "public_id": "rooms/samsung-galaxy-a56-5g-front",
+        "url": "/images/rooms/samsung-galaxy-a56-5g-front.webp"
+      }
+    ],
+    "room": {
+      "wall": "#E7DFC5",
+      "floor": "#D0C49F"
+    },
+    "seller": "Signal Shop",
+    "stock": 20
+  },
+  {
+    "id": "nokia-g42-5g",
+    "name": "Nokia G42 5G",
+    "brand": "Nokia",
+    "price": 189,
+    "specs": {
+      "processor": "Snapdragon 480+",
+      "memory": 6,
+      "storage": 128,
       "display": 6.56,
       "camera": {
-        "front": 32,
-        "rear": 40
+        "front": 8,
+        "rear": 50
       },
-      "os": "Android 11"
+      "os": "Android 13",
+      "battery": 5000,
+      "charging": 20,
+      "refresh": 90,
+      "weight": 193,
+      "network": "5G"
     },
-    "description": "Considered one of the most promising camera phones of 2021, the Vivo X70 produces quality imagery and photographs, thanks to its partnership with German lens maker Zeiss. Vivo X70 exhibits a 40MP main camera and two more others, enhanced with Zeiss optics and Zeiss T* lens coating that can produce DSLR-like images. The secondary camera on the front side is equipped with a whopping 32MP selfie resolution. With these great photos that you can make, it is also significant that the Vivo X70 is partnered with a vibrant AMOLED 1080P, 6.56″ display with a 120Hz refresh rate for a smooth mobile experience. Being a Vivo flagship smartphone, the Vivo X70 houses a MediaTek MT6893 Dimensity 1200 5G processor that can efficiently run heavy-usage applications. The latest smartphone from Vivo boasts an astounding 12GB of RAM and 256GB of internal storage. The Vivo X70 runs stock Android 11 OS and Origin UI 1.0. Battery capacity is at 4400mAh and supported by 44W fast charging. ",
-    "rating": 4,
+    "description": "Designed to be repaired at home: the battery, screen and charging port can be swapped with a screwdriver and a guide. Made with recycled plastic.",
     "images": [
       {
-        "public_id": "rooms/vivo-x70-back",
-        "url": "/images/rooms/vivo-x70-back.webp"
+        "public_id": "rooms/nokia-g42-5g-back",
+        "url": "/images/rooms/nokia-g42-5g-back.webp"
       },
       {
-        "public_id": "rooms/vivo-x70-front",
-        "url": "/images/rooms/vivo-x70-front.webp"
+        "public_id": "rooms/nokia-g42-5g-front",
+        "url": "/images/rooms/nokia-g42-5g-front.webp"
       }
     ],
-    "seller": "PhoneAlone Store",
-    "stock": 22,
-    "numOfReviews": 67,
-    "reviews": [],
     "room": {
-      "wall": "#F0C24B",
-      "floor": "#C8932A"
-    }
-  },
-  {
-    "id": "oppo-reno-10x",
-    "name": "OPPO Reno 10x",
-    "brand": "Oppo",
-    "price": 840,
-    "specs": {
-      "processor": "Qualcomm Snapdragon 855",
-      "memory": 6,
-      "storage": 128,
-      "display": 6.6,
-      "camera": {
-        "front": 16,
-        "rear": 48
-      },
-      "os": "Android 9.0 (Pie)"
+      "wall": "#C5E7D6",
+      "floor": "#9FD0B8"
     },
-    "description": "The OPPO Reno 10x is an Android smartphone running on a Qualcomm Snapdragon 855 octa-core chipset with Adreno 640 GPU. It comes with either 6 or 8 GB of RAM and 128 or 256 GB of expandable internal storage. Powering the device is a 4,065 mAh lithium-polymer non-removable battery with VOOC Flash Charge. It runs on Android 9.0 (Pie) with ColorOS 6 skin. The phone features a triple camera setup featuring a 48MP main sensor, a 13MP telephoto camera with 5x optical zoom, and an 8MP ultrawide camera. The secondary camera is a motorized pop-up 16MP camera. The OPPO Reno 10x is available in the following colors: Fog Sea Green, Extreme Night Black, and Mist Pink.",
-    "rating": 4.2,
-    "images": [
-      {
-        "public_id": "rooms/oppo-reno-10x-back",
-        "url": "/images/rooms/oppo-reno-10x-back.webp"
-      },
-      {
-        "public_id": "rooms/oppo-reno-10x-front",
-        "url": "/images/rooms/oppo-reno-10x-front.webp"
-      }
-    ],
     "seller": "Metro Mobile",
-    "stock": 19,
-    "numOfReviews": 121,
-    "reviews": [],
-    "room": {
-      "wall": "#E59BAC",
-      "floor": "#BE6A80"
-    }
+    "stock": 1
   },
   {
-    "id": "realme-gt-master",
-    "name": "Realme GT Master Edition",
-    "brand": "Realme",
-    "price": 350,
+    "id": "samsung-galaxy-z-flip7",
+    "name": "Samsung Galaxy Z Flip7",
+    "brand": "Samsung",
+    "price": 1099,
     "specs": {
-      "processor": "Qualcomm Snapdragon 778G 5G",
-      "memory": 8,
-      "storage": 128,
-      "display": 6.43,
+      "processor": "Exynos 2500",
+      "memory": 12,
+      "storage": 256,
+      "display": 6.9,
       "camera": {
-        "front": 32,
-        "rear": 64
+        "front": 10,
+        "rear": 50
       },
-      "os": "Android 11"
+      "os": "Android 16, One UI 8",
+      "battery": 4300,
+      "charging": 25,
+      "refresh": 120,
+      "weight": 188,
+      "network": "5G"
     },
-    "description": "The Realme GT Master Edition is the flagship carrier smartphone of Realme for 2021. Starting with what's inside, the Realme GT Master Edition's swift and smooth user experience should be credited to its Qualcomm SM7325 Snapdragon 778G 5G processor. Not only that, it runs on an Adreno 642L GPU, which makes it perfect for gaming or movie watching. You can choose from either 6GB or 8GB RAM and 128GB or 256GB ROM depending on your personal use or preference. Let's talk about the physical features of the Realme GT Master Edition. Starting with the Super AMOLED screen display with a 120Hz refresh rate for a smooth experience. The screen size of 6.43″ and 85% screen-to-body ratio and up to 409-pixel density makes the Realme GT Master Edition a truly irresistible offer. A triple camera setup with 64MP primary lens with HDR and panoramic features is located at the rear. It also boasts a 32MP secondary camera at the front. And by the way, the Realme GT Master Edition is 5G-enabled resulting in faster mobile Internet connections. The battery installed is 4300 mAh in capacity and can last up to 114 hours of standby. ",
-    "rating": 3.6,
+    "description": "The cover screen now runs edge to edge, so you can reply, navigate and take selfies with the main camera without opening it. Folds down to a square that fits any pocket.",
     "images": [
       {
-        "public_id": "rooms/realme-gt-master-back",
-        "url": "/images/rooms/realme-gt-master-back.webp"
+        "public_id": "rooms/samsung-galaxy-z-flip7-back",
+        "url": "/images/rooms/samsung-galaxy-z-flip7-back.webp"
       },
       {
-        "public_id": "rooms/realme-gt-master-front",
-        "url": "/images/rooms/realme-gt-master-front.webp"
+        "public_id": "rooms/samsung-galaxy-z-flip7-front",
+        "url": "/images/rooms/samsung-galaxy-z-flip7-front.webp"
       }
     ],
+    "room": {
+      "wall": "#CEC5E7",
+      "floor": "#AB9FD0"
+    },
     "seller": "Gadget Hub",
-    "stock": 4,
-    "numOfReviews": 91,
-    "reviews": [],
-    "room": {
-      "wall": "#E8703A",
-      "floor": "#B9471F"
-    }
-  },
-  {
-    "id": "realme-9-5g-speed",
-    "name": "Realme 9 5G Speed",
-    "brand": "Realme",
-    "price": 255,
-    "specs": {
-      "processor": "Qualcomm Snapdragon 778G 5G",
-      "memory": 6,
-      "storage": 128,
-      "display": 6.6,
-      "camera": {
-        "front": 16,
-        "rear": 48
-      },
-      "os": "Android 11"
-    },
-    "description": "The Realme 9 5G Speed Edition is an upgraded version of the Realme 9 5G with slightly superior specs, built for those who want blazing fast connectivity and gameplay. At the heart of the Realme 9 5G SE is the powerful Qualcomm Snapdragon 778G 5G processor with Kryo 670 CPU and Adreno 642L GPU. With a choice of 6GB or 8GB of RAM alongside 128GB of expandable storage, the phone is the ideal partner of mobile gamers and power users everywhere. The Realme 9 5G Speed Edition has a slightly bigger screen at 6.6 inches compared to the Realme 9 5G, as well as slightly better resolution of 1080 x 2400 pixels. It has the same 90Hz refresh rate and 480 nits of typical brightness that can reach 600 nits in high brightness mode. The screen is protected by ultra tough Panda Glass. Mobile photography has never been easier with the Realme 9 5G SE, with its triple camera setup featuring a 48 MP wide lens supported by two 2 MP macro and depth sensors. A 16 MP selfie camera completes the camera lineup. A 5G-capable phone, the Realme 9 5G Speed Edition truly lives up to its name. Nevertheless, it can still support 4G, 3G and GSM if 5G is not available. It’s powered by a robust 5000 mAh Li-Po battery capable of 30W fast charging that can achieve 50% charge in half an hour. The Realme 9 5G Speed Edition comes in two color variations: Starry Glow and Azure Glow.",
-    "rating": 3.7,
-    "images": [
-      {
-        "public_id": "rooms/realme-9-5g-speed-back",
-        "url": "/images/rooms/realme-9-5g-speed-back.webp"
-      },
-      {
-        "public_id": "rooms/realme-9-5g-speed-front",
-        "url": "/images/rooms/realme-9-5g-speed-front.webp"
-      }
-    ],
-    "seller": "Pocket Tech",
-    "stock": 2,
-    "numOfReviews": 15,
-    "reviews": [],
-    "room": {
-      "wall": "#1F7F80",
-      "floor": "#125658"
-    }
-  },
-  {
-    "id": "apple-iphone-se",
-    "name": "Apple iPhone SE",
-    "brand": "Apple",
-    "price": 530,
-    "specs": {
-      "processor": "Apple A15 Bionic",
-      "memory": 3,
-      "storage": 64,
-      "display": 4.7,
-      "camera": {
-        "front": 7,
-        "rear": 12
-      },
-      "os": "iOS 15.3"
-    },
-    "description": "The Apple iPhone SE 2022 is a special edition smartphone scheduled for release on March 2022, combining affordability with the high-quality specs that Apple is renowned for. The iPhone SE 2022 features the Apple A15 Bionic hexa-core processor, Apple GPU, and 3GB of RAM. Buyers have a choice of internal storage size, namely, 64GB, 128GB and 256GB. The phone runs on the latest iOS 15.3 and is powered by a 2,200mAh lithium-ion battery with 18-watt fast charging. Apple claims that the phone can achieve 50% battery charge in 30 minutes. When it comes to the display, the Apple iPhone SE 2022 comes with a 4.7-inch Retina IPS LCD screen with 625 nits typical brightness and a 750 x 1334 pixels resolution. Ion-strengthened glass keeps the display safe from accidental damage. The iPhone SE 2022 features a 12MP wide angle lens as its primary camera, with an aperture of f/1.8. At the front is a solitary 7MP selfie camera with an aperture of f/2.2. A 5G-capable smartphone, the Apple iPhone SE 2022 also supports 4G/LTE and 3G. Just like other phones, the iPhone SE 2022 comes with support for Bluetooth 5.0, Wi-Fi 802.11, USB 2.0 and GPS. The phone doesn’t have an audio jack nor an FM radio. ",
-    "rating": 3.9,
-    "images": [
-      {
-        "public_id": "rooms/apple-iphone-se-back",
-        "url": "/images/rooms/apple-iphone-se-back.webp"
-      },
-      {
-        "public_id": "rooms/apple-iphone-se-front",
-        "url": "/images/rooms/apple-iphone-se-front.webp"
-      }
-    ],
-    "seller": "Signal Shop",
-    "stock": 1,
-    "numOfReviews": 35,
-    "reviews": [],
-    "room": {
-      "wall": "#8A9A4B",
-      "floor": "#5F6D2E"
-    }
-  },
-  {
-    "id": "poco-x4-gt",
-    "name": "Poco X4 GT",
-    "brand": "Poco",
-    "price": 350,
-    "specs": {
-      "processor": "MediaTek Dimensity 8100",
-      "memory": 8,
-      "storage": 128,
-      "display": 6.6,
-      "camera": {
-        "front": 16,
-        "rear": 64
-      },
-      "os": "Android 12"
-    },
-    "description": "The POCO X4 GT is a mid-range smartphone that features a 6.6-inch FHD+ display with a 144Hz screen refresh rate, 64MP + 8MP + 2MP triple rear cameras, and a 16MP selfie camera. It runs on a MediaTek Dimensity 8100 chipset with 8GB of RAM, LiquidCool Technology 2.0, Android 12 OS, and MIUI 13 for POCO software. There's also a side-mounted fingerprint scanner, 5G connectivity, WiFi 6, infrared remote control function, stereo speakers, and either 128GB or 256GB of storage. A large 5,080mAh battery powers the device with support for 67W ultra-fast charging technology.",
-    "rating": 5,
-    "images": [
-      {
-        "public_id": "rooms/poco-x4-gt-back",
-        "url": "/images/rooms/poco-x4-gt-back.webp"
-      },
-      {
-        "public_id": "rooms/poco-x4-gt-front",
-        "url": "/images/rooms/poco-x4-gt-front.webp"
-      }
-    ],
-    "seller": "PhoneAlone Store",
-    "stock": 3,
-    "numOfReviews": 0,
-    "reviews": [],
-    "room": {
-      "wall": "#4A4F5C",
-      "floor": "#2E323C"
-    }
+    "stock": 11
   }
 ]
