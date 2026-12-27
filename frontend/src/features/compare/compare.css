@@ -1,0 +1,58 @@
+/* Compare: card button, bottom tray, comparison table. */
+
+.card-action {
+  position: relative;
+  z-index: 2; /* above the card's stretched link */
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 0;
+  background: rgb(255 255 255 / 85%);
+  color: var(--pa-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--pa-shadow);
+}
+.card-action:hover { background: #fff; }
+.card-action:focus-visible { box-shadow: var(--pa-focus); outline: none; }
+.card-action[aria-pressed="true"] { background: var(--pa-ink); color: #fff; }
+
+.card-actions {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  z-index: 2;
+}
+
+.compare-tray {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--pa-surface);
+  border-radius: 999px;
+  box-shadow: var(--pa-shadow-hover);
+  padding: 0.4rem 0.6rem 0.4rem 1rem;
+  max-width: calc(100vw - 2rem);
+}
+.compare-tray ul { display: flex; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+.compare-tray li { display: flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; }
+.compare-tray img { width: 36px; height: 45px; object-fit: cover; border-radius: 6px; }
+
+.page-wide { max-width: 1140px; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+
+.compare-table { background: var(--pa-surface); border-radius: var(--pa-radius); overflow: hidden; }
+.compare-table th[scope="row"] { color: var(--pa-muted); font-weight: 500; width: 22%; }
+.compare-head { background: var(--wall); text-align: center; vertical-align: bottom; }
+.compare-head img { width: 120px; height: 150px; object-fit: cover; border-radius: var(--pa-radius-sm); }
+.compare-head a, .compare-head .btn-link { color: var(--pa-ink); }
+.compare-group th { background: var(--pa-panel); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; }
+.compare-table td.best { font-weight: 700; background: #e6f4ea; }

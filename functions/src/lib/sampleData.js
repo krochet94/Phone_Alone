@@ -204,9 +204,13 @@ function historyOrders(now) {
   });
 }
 
+// Phones the demo account has saved, restored every hour.
+const DEMO_WISHLIST = ["google-pixel-10-pro", "samsung-galaxy-z-flip7", "nothing-phone-3a"];
+
 module.exports = {
   AVATARS,
   DEMO_SHIPPING,
+  DEMO_WISHLIST,
   CUSTOMER_SHIPPING,
   REVIEWERS,
   publicReviews,

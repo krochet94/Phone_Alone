@@ -9,6 +9,7 @@ const { BRANDS, parseProduct, parseImages, requireNumber, requireString } = requ
 const { uploadDataUrl, deleteImage } = require("../lib/storage");
 const { isDemoReview } = require("../lib/demo");
 const { reviewTotals } = require("../lib/reviews");
+const { productSummary } = require("../lib/summary");
 
 const router = Router();
 const products = db.collection("products");
@@ -54,6 +55,11 @@ router.get("/products", async (req, res) => {
     brands: brandsInCatalog(all),
     products: paginate(filtered, req.query.page),
   });
+});
+
+// Every phone in one light list (no reviews or descriptions), newest first.
+router.get("/products/summary", async (req, res) => {
+  res.json({ success: true, products: await listAll(productSummary) });
 });
 
 // Every brand a product may be saved with (the admin forms use this list).

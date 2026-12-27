@@ -267,3 +267,9 @@ Expect: step 1 shows the avatar header, 3 stats (orders, spent in `$`, reviews),
 2. Try: edit a product and save, change an order status, delete a review, edit a user.
 3. Open a customer order that is not a sample (place one as `customer1` first) and the Users list.
 Expect: step 1 every page loads with the note "Demo admin is read-only: changes are off…" on top; step 2 each attempt shows that message as an error toast and nothing changes (reload to check); step 3 real customers' emails show as `c***@…` and the street address and phone as "Hidden in the demo", while sample orders and the demo accounts show in full. As `admin1`, the same order shows the real address.
+
+### 9.6 Compare phones · agent
+1. On `/`, press the compare button (top right of a card) on 3 phones, then on a 4th.
+2. Use the tray at the bottom: remove one, then click "Compare (2)".
+3. On a product page press "Compare"; reload the page.
+Expect: step 1 the 4th shows "You can compare up to 3 phones. Remove one first."; the tray lists the picked phones. Step 2 opens `/compare` with a table: price, rating, then Performance, Display, Camera, Battery, Build groups; the best value in each row is bold on green. Step 3 the button reads "In compare" and the pick survives the reload. With fewer than 2 phones, `/compare` shows "Pick at least two phones".

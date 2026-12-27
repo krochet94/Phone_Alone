@@ -28,6 +28,7 @@ import QuantityStepper from "../layouts/QuantityStepper";
 import Rating from "../layouts/Rating";
 import { formatPrice } from "../../lib/format";
 import { roomStyle } from "../../lib/room";
+import CompareToggle from "../../features/compare/CompareToggle";
 
 // Seeded phones have a back view then a front view.
 const VIEW_NAMES = ["back view", "front view"];
@@ -155,6 +156,7 @@ const ProductDetails = () => {
                   >
                     Add to Cart
                   </button>
+                  <CompareToggle product={product} className="btn btn-outline-primary btn-lg" withText />
                 </div>
                 <p className="mt-3 mb-0">
                   <span

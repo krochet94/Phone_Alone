@@ -11,7 +11,7 @@ const sample = require("./lib/sampleData");
 // lock everyone else out. This job undoes that within the hour:
 //   1. credentials: recreate the account if deleted; restore email, name and
 //      password; free the demo email if another account took it.
-//   2. profile document: name, email, role "user", sample avatar and address.
+//   2. profile document: name, email, role "user", sample avatar, address and wishlist.
 //   3. reviews: delete every review the demo wrote and put back its sample
 //      reviews (all hidden from the public anyway).
 //   4. orders older than 24 hours: delete them and give back their stock.
@@ -100,7 +100,7 @@ async function restoreCredentials({ auth, db }, config, password, forcePassword,
   return result;
 }
 
-async function restoreProfile({ db }, { uid, email, name }, extra = { role: "user", avatar: sample.AVATARS.demo, shippingInfo: sample.DEMO_SHIPPING }) {
+async function restoreProfile({ db }, { uid, email, name }, extra = { role: "user", avatar: sample.AVATARS.demo, shippingInfo: sample.DEMO_SHIPPING, wishlist: sample.DEMO_WISHLIST }) {
   const ref = db.collection("users").doc(uid);
   const snap = await ref.get();
   await ref.set(

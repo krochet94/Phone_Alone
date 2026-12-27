@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import Rating from "../layouts/Rating";
 import { formatPrice } from "../../lib/format";
 import { roomStyle } from "../../lib/room";
+import CompareToggle from "../../features/compare/CompareToggle";
 
 // One phone, one room. The whole card is one link (the title's ::after
 // stretches over it), so keyboard users get a single tab stop per product.
@@ -12,6 +13,9 @@ const Product = ({ product }) => {
   return (
     <li className="room-cell">
       <article className="room" style={roomStyle(product)}>
+        <div className="card-actions">
+          <CompareToggle product={product} />
+        </div>
         <div className="room-view">
           <img src={imageUrl} alt="" loading="lazy" width="800" height="1000" />
         </div>

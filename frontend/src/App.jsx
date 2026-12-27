@@ -13,6 +13,7 @@ import Home from "./components/Home";
 import ProtectedRoute from "./components/route/ProtectedRoute";
 import NotForDemo from "./components/user/DemoNotice";
 import AdminRoute from "./components/route/AdminRoute";
+import CompareTray from "./features/compare/CompareTray";
 
 // Every page except the catalog loads on demand, so the first visit
 // downloads only what the home page needs.
@@ -40,6 +41,7 @@ const ProcessOrder = lazy(() => import("./components/admin/ProcessOrder"));
 const UsersList = lazy(() => import("./components/admin/UsersList"));
 const UpdateUser = lazy(() => import("./components/admin/UpdateUser"));
 const ProductReviews = lazy(() => import("./components/admin/ProductReviews"));
+const ComparePage = lazy(() => import("./features/compare/ComparePage"));
 
 const stripeKey = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY;
 const stripePromise = stripeKey ? loadStripe(stripeKey) : null;
@@ -68,6 +70,7 @@ function App() {
             <Route path="/register" element={<Register />} />
             <Route path="/password/forgot" element={<ForgotPassword />} />
             <Route path="/cart" element={<Cart />} />
+            <Route path="/compare" element={<ComparePage />} />
 
             {/* Authenticated Routes */}
             <Route element={<ProtectedRoute />}>
@@ -108,6 +111,7 @@ function App() {
           </Routes>
         </Suspense>
         </main>
+        <CompareTray />
         {!loading && (!user || user.role !== "admin") && <Footer />}
       </div>
     </Router>

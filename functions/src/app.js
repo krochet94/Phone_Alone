@@ -24,11 +24,12 @@ function createApp({ stripe = null, limits } = {}) {
   app.use("/api", limiters.api);
   app.post(["/api/v1/register", "/api/v1/payment/process", "/api/v1/order/new"], limiters.sensitive);
   app.put("/api/v1/review", limiters.sensitive);
-  app.get(["/api/v1/products", "/api/v1/product/:id"], publicCache(60));
+  app.get(["/api/v1/products", "/api/v1/products/summary", "/api/v1/product/:id"], publicCache(60));
   app.get("/api/v1/brands", publicCache(3600));
 
   app.use("/api/v1", require("./routes/products"));
   app.use("/api/v1", require("./routes/users"));
+  app.use("/api/v1", require("./routes/wishlist"));
   app.use("/api/v1", require("./routes/orders")({ stripe }));
 
   app.use((req, res, next) => next(notFound("Route")));
