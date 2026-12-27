@@ -3,6 +3,7 @@ import "../../App.css";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
 import { useDispatch, useSelector } from "react-redux";
+import Avatar from "../layouts/Avatar";
 import MetaData from "../layouts/MetaData";
 import {
   updateProfile,
@@ -103,11 +104,7 @@ const UpdateProfile = () => {
               <div className="d-flex align-items-center">
                 <div>
                   <figure className="avatar me-3 item-rtl">
-                    <img
-                      src={avatarPreview}
-                      className="rounded-circle"
-                      alt="Avatar Preview"
-                    />
+                    <Avatar src={avatarPreview} alt="Avatar Preview" />
                   </figure>
                 </div>
                 <div className="custom-file">

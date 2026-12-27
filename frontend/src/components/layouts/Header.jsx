@@ -6,6 +6,7 @@ import { Dropdown } from "react-bootstrap";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCartShopping } from "@fortawesome/free-solid-svg-icons";
 import Search from "./Search";
+import Avatar from "./Avatar";
 import { logout } from "../../actions/userActions";
 
 const Header = () => {
@@ -49,11 +50,7 @@ const Header = () => {
           {user ? (
             <Dropdown align="end">
               <Dropdown.Toggle className="dropdown-toggle-prof" id="user_menu">
-                <img
-                  src={user.avatar?.url || "/images/default-user_1.jpg"}
-                  alt=""
-                  className="avatar-nav rounded-circle"
-                />
+                <Avatar src={user.avatar?.url} alt="" className="avatar-nav rounded-circle" />
                 <span className="d-none d-md-inline">{user.name}</span>
                 <span className="visually-hidden d-md-none">Account menu for {user.name}</span>
               </Dropdown.Toggle>
