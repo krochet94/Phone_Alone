@@ -47,6 +47,7 @@ const logger = require("firebase-functions/logger");
 
 const DEMO_PASSWORD = defineSecret("DEMO_PASSWORD");
 defineString("DEMO_UID", { default: "", description: "uid of the public portfolio demo account" });
+defineString("DEMO_ADMIN_UID", { default: "", description: "uid of the read-only demo admin (empty = off)" });
 
 exports.demoReset = onSchedule(
   {

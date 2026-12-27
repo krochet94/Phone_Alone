@@ -1,8 +1,9 @@
 /* Seeds the catalog, sample reviews and orders, and the admin and shopper profiles.
  *
  * Emulators (default):  npm run seed            (from the repo root, emulators running)
- *   Also creates the local demo account (demo@phonealone.test / demo12345) and
- *   fills it the way the hourly demoReset does in production.
+ *   Also creates the local demo accounts (demo@phonealone.test, and the read-only
+ *   admin demo-admin@phonealone.test; password demo12345) and
+ *   fills them the way the hourly demoReset does in production.
  *
  * Real project:  SEED_ALLOW_PROD=1 GCLOUD_PROJECT=<id> GOOGLE_CLOUD_QUOTA_PROJECT=<id>
  *                SEED_ADMIN_EMAIL=... SEED_USER_EMAIL=... npm --prefix functions run seed
@@ -136,6 +137,7 @@ async function seedHistory(now) {
 async function seedLocalDemo() {
   const { runDemoReset } = require("../src/demoReset");
   process.env.DEMO_UID = process.env.DEMO_UID || "demo-local";
+  process.env.DEMO_ADMIN_UID = process.env.DEMO_ADMIN_UID || "demo-admin-local";
   return runDemoReset({ auth, db, password: "demo12345" });
 }
 
@@ -150,7 +152,7 @@ async function main() {
   console.log(`Seeded ${await seedHistory(now)} sample orders.`);
   if (usingEmulators) {
     await seedLocalDemo();
-    console.log("Demo account ready: demo@phonealone.test / demo12345 (emulators only).");
+    console.log("Demo accounts ready (emulators only): demo@phonealone.test and demo-admin@phonealone.test, password demo12345.");
   }
 }
 

@@ -31,4 +31,39 @@ const isDemoReview = (review) => Boolean(review && (review.demo || isDemoUid(rev
 
 const DEMO_LOCKED = "Demo account: profile changes are off";
 
-module.exports = { demoConfig, isDemoUid, isDemoEmail, isDemoReview, DEMO_LOCKED };
+// The read-only demo admin: sees every admin page, changes nothing. Same rules
+// for its uid as the demo customer (DEMO_ADMIN_UID, "demo-admin-local" in the
+// emulator); it shares the demo password, restored by the same hourly job.
+const DEMO_ADMIN_DEFAULTS = { email: "demo-admin@phonealone.test", name: "Demo Admin" };
+
+function demoAdminConfig() {
+  return {
+    uid: process.env.DEMO_ADMIN_UID || (process.env.FUNCTIONS_EMULATOR === "true" ? "demo-admin-local" : ""),
+    email: (process.env.DEMO_ADMIN_EMAIL || DEMO_ADMIN_DEFAULTS.email).toLowerCase(),
+    name: process.env.DEMO_ADMIN_NAME || DEMO_ADMIN_DEFAULTS.name,
+  };
+}
+
+const isDemoAdminUid = (uid) => {
+  const { uid: demoUid } = demoAdminConfig();
+  return Boolean(demoUid) && uid === demoUid;
+};
+
+const isAnyDemoEmail = (email) => {
+  const e = String(email || "").toLowerCase();
+  return isDemoEmail(e) || (Boolean(demoAdminConfig().uid) && e === demoAdminConfig().email);
+};
+
+const DEMO_ADMIN_LOCKED = "Demo admin is read-only: changes are off";
+
+module.exports = {
+  demoConfig,
+  isDemoUid,
+  isDemoEmail,
+  isDemoReview,
+  DEMO_LOCKED,
+  demoAdminConfig,
+  isDemoAdminUid,
+  isAnyDemoEmail,
+  DEMO_ADMIN_LOCKED,
+};

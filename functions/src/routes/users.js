@@ -6,7 +6,8 @@ const { HttpError, notFound } = require("../lib/http");
 const { serializeDoc } = require("../lib/serialize");
 const { requireEmail, requireString, parseShippingInfo, ROLES } = require("../lib/validate");
 const { uploadDataUrl, deleteImage } = require("../lib/storage");
-const { isDemoUid, isDemoEmail, DEMO_LOCKED } = require("../lib/demo");
+const { isDemoUid, isDemoAdminUid, isAnyDemoEmail, DEMO_LOCKED } = require("../lib/demo");
+const { redactUser } = require("../lib/redact");
 
 const router = Router();
 const users = db.collection("users");
@@ -26,12 +27,14 @@ function mapAuthError(error) {
 
 const publicUser = (snap) => {
   const user = serializeDoc(snap);
-  return isDemoUid(snap.id) ? { ...user, demo: true } : user;
+  if (isDemoUid(snap.id)) return { ...user, demo: true };
+  if (isDemoAdminUid(snap.id)) return { ...user, role: "admin", demoAdmin: true };
+  return user;
 };
 
 // The demo account is shared by every portfolio visitor: nobody may change or delete it.
 function refuseDemo(uid) {
-  if (isDemoUid(uid)) throw new HttpError(DEMO_LOCKED, 403);
+  if (isDemoUid(uid) || isDemoAdminUid(uid)) throw new HttpError(DEMO_LOCKED, 403);
 }
 
 // Sign-up creates the Firebase Auth account and the profile document together.
@@ -39,7 +42,7 @@ function refuseDemo(uid) {
 router.post("/register", async (req, res) => {
   const name = requireString(req.body.name, "your name", 30);
   const email = requireEmail(req.body.email);
-  if (isDemoEmail(email)) throw new HttpError("This email is already registered", 400);
+  if (isAnyDemoEmail(email)) throw new HttpError("This email is already registered", 400);
   const password = requireString(req.body.password, "your password", 128);
   if (password.length < 6) {
     throw new HttpError("Your password must be at least 6 characters", 400);
@@ -126,13 +129,13 @@ router.get("/me/reviews", authenticate, async (req, res) => {
 
 router.get("/admin/users", adminOnly, async (req, res) => {
   const snap = await users.orderBy("createdAt", "desc").get();
-  res.json({ success: true, users: snap.docs.map(publicUser) });
+  res.json({ success: true, users: snap.docs.map((d) => redactUser(publicUser(d), req.user)) });
 });
 
 router.get("/admin/user/:id", adminOnly, async (req, res) => {
   const snap = await users.doc(req.params.id).get();
   if (!snap.exists) throw notFound("User");
-  res.json({ success: true, user: publicUser(snap) });
+  res.json({ success: true, user: redactUser(publicUser(snap), req.user) });
 });
 
 router.put("/admin/user/:id", adminOnly, async (req, res) => {

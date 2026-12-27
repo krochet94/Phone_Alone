@@ -261,3 +261,9 @@ Expect: step 1 shows a 4-step timeline (Placed, Paid, Shipped, Delivered) with d
 1. As the demo, open `/me`.
 2. Log in as `customer1@phonealone.test`, open `/me`, click "Add address" (or "Edit address"), fill it in and Save; then start a checkout.
 Expect: step 1 shows the avatar header, 3 stats (orders, spent in `$`, reviews), the demo address with "The demo address is read-only.", "My reviews" with an "Only you see this" tag, and the latest 3 orders; no Edit buttons. Step 2 saves (toast "Default address saved") and the Shipping form is prefilled with the new address.
+
+### 9.5 Read-only demo admin · agent
+1. Log in as `demo-admin@phonealone.test` / `demo12345` and open `/dashboard`, Products, Orders, Users and Reviews.
+2. Try: edit a product and save, change an order status, delete a review, edit a user.
+3. Open a customer order that is not a sample (place one as `customer1` first) and the Users list.
+Expect: step 1 every page loads with the note "Demo admin is read-only: changes are off…" on top; step 2 each attempt shows that message as an error toast and nothing changes (reload to check); step 3 real customers' emails show as `c***@…` and the street address and phone as "Hidden in the demo", while sample orders and the demo accounts show in full. As `admin1`, the same order shows the real address.

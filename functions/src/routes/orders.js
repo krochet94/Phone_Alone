@@ -4,6 +4,7 @@ const { db } = require("../firebase");
 const { authenticate, authorizeRoles } = require("../middleware/auth");
 const { HttpError, notFound } = require("../lib/http");
 const { serializeDoc } = require("../lib/serialize");
+const { redactOrder } = require("../lib/redact");
 const { calculateTotals, toCents } = require("../lib/pricing");
 const {
   parseCartLines,
@@ -129,12 +130,12 @@ module.exports = function ordersRouter({ stripe }) {
     if (snap.data().user !== req.user._id && req.user.role !== "admin") {
       throw notFound("Order"); // do not reveal other users' order ids
     }
-    res.json({ success: true, order: present(snap) });
+    res.json({ success: true, order: redactOrder(present(snap), req.user) });
   });
 
   router.get("/admin/orders", adminOnly, async (req, res) => {
     const snap = await orders.get();
-    const list = snap.docs.map(present).sort(byNewest);
+    const list = snap.docs.map((d) => redactOrder(present(d), req.user)).sort(byNewest);
     const totalAmount = list.reduce((sum, order) => sum + order.totalPrice, 0);
     res.json({ success: true, totalAmount, orders: list });
   });

@@ -1,5 +1,5 @@
 const { FieldValue } = require("firebase-admin/firestore");
-const { demoConfig, isDemoReview } = require("./lib/demo");
+const { demoConfig, demoAdminConfig, isDemoReview } = require("./lib/demo");
 const { reviewTotals } = require("./lib/reviews");
 const sample = require("./lib/sampleData");
 
@@ -26,7 +26,7 @@ const sample = require("./lib/sampleData");
 // as a run. Logs counts only.
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const STATE_DOC = ["system", "demoReset"];
+const STATE_COLLECTION = "system";
 
 const fingerprint = (password) =>
   require("node:crypto").createHash("sha256").update(`demo:${password}`).digest("hex");
@@ -65,9 +65,9 @@ async function freeDemoEmail({ auth, db }, uid, email) {
   return 1;
 }
 
-async function restoreCredentials({ auth, db }, config, password, forcePassword) {
+async function restoreCredentials({ auth, db }, config, password, forcePassword, stateId = "demoReset") {
   const { uid, email, name } = config;
-  const stateRef = db.collection(STATE_DOC[0]).doc(STATE_DOC[1]);
+  const stateRef = db.collection(STATE_COLLECTION).doc(stateId);
   const state = (await stateRef.get()).data() || {};
   const result = { accountRecreated: 0, emailFreed: 0, credentialsRestored: 0 };
 
@@ -100,16 +100,14 @@ async function restoreCredentials({ auth, db }, config, password, forcePassword)
   return result;
 }
 
-async function restoreProfile({ db }, { uid, email, name }) {
+async function restoreProfile({ db }, { uid, email, name }, extra = { role: "user", avatar: sample.AVATARS.demo, shippingInfo: sample.DEMO_SHIPPING }) {
   const ref = db.collection("users").doc(uid);
   const snap = await ref.get();
   await ref.set(
     {
       name,
       email,
-      role: "user",
-      avatar: sample.AVATARS.demo,
-      shippingInfo: sample.DEMO_SHIPPING,
+      ...extra,
       ...(snap.exists && snap.data().createdAt ? {} : { createdAt: FieldValue.serverTimestamp() }),
     },
     { merge: true }
@@ -202,9 +200,20 @@ async function runDemoReset({ auth, db, password, now = Date.now(), forcePasswor
   const orders = await deleteOldOrders({ db }, config.uid, now);
   const sampleOrders = await restoreSampleOrders({ db }, config, now);
 
-  const summary = { ...credentials, reviewsDeleted, ...orders, sampleOrders };
+  const admin = await resetDemoAdmin({ auth, db }, password, forcePassword);
+  const summary = { ...credentials, reviewsDeleted, ...orders, sampleOrders, ...admin };
   log(summary);
   return summary;
+}
+
+// The read-only demo admin: same password, own state doc. It cannot write
+// through the API, so only its credentials and profile need restoring.
+async function resetDemoAdmin({ auth, db }, password, forcePassword) {
+  const config = demoAdminConfig();
+  if (!config.uid) return {};
+  const c = await restoreCredentials({ auth, db }, config, password, forcePassword, "demoAdminReset");
+  await restoreProfile({ db }, config, { role: "admin", avatar: sample.AVATARS.admin });
+  return { adminRecreated: c.accountRecreated, adminRestored: c.credentialsRestored };
 }
 
 module.exports = { runDemoReset, DAY_MS };

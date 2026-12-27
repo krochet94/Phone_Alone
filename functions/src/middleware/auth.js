@@ -1,6 +1,8 @@
 const { auth, db } = require("../firebase");
 const { HttpError } = require("../lib/http");
-const { isDemoUid } = require("../lib/demo");
+const { isDemoUid, isDemoAdminUid, DEMO_ADMIN_LOCKED } = require("../lib/demo");
+
+const READS = new Set(["GET", "HEAD", "OPTIONS"]);
 
 // Verifies the Firebase ID token sent by the client and loads the user profile.
 async function authenticate(req, res, next) {
@@ -22,6 +24,13 @@ async function authenticate(req, res, next) {
   }
 
   req.user = { _id: snap.id, ...snap.data(), demo: isDemoUid(snap.id) };
+  // The public demo admin may look at everything and change nothing. Checked
+  // here, for every signed-in route, so a new write route is locked by default.
+  if (isDemoAdminUid(snap.id)) {
+    req.user.role = "admin";
+    req.user.demoAdmin = true;
+    if (!READS.has(req.method)) throw new HttpError(DEMO_ADMIN_LOCKED, 403);
+  }
   next();
 }
 
