@@ -32,8 +32,8 @@
       }
     ],
     "room": {
-      "wall": "#E7C5C5",
-      "floor": "#D09F9F"
+      "wall": "#EAAEAE",
+      "floor": "#D08080"
     },
     "seller": "PhoneAlone Store",
     "stock": 8
@@ -71,8 +71,8 @@
       }
     ],
     "room": {
-      "wall": "#CEE7C5",
-      "floor": "#ABD09F"
+      "wall": "#BDEAAE",
+      "floor": "#94D080"
     },
     "seller": "Gadget Hub",
     "stock": 17
@@ -110,8 +110,8 @@
       }
     ],
     "room": {
-      "wall": "#C5D6E7",
-      "floor": "#9FB8D0"
+      "wall": "#AECCEA",
+      "floor": "#80A8D0"
     },
     "seller": "Pocket Tech",
     "stock": 21
@@ -149,8 +149,8 @@
       }
     ],
     "room": {
-      "wall": "#E7C5DF",
-      "floor": "#D09FC4"
+      "wall": "#EAAEDB",
+      "floor": "#D080BC"
     },
     "seller": "PhoneAlone Store",
     "stock": 6
@@ -188,8 +188,8 @@
       }
     ],
     "room": {
-      "wall": "#E7E7C5",
-      "floor": "#D0D09F"
+      "wall": "#EAEAAE",
+      "floor": "#D0D080"
     },
     "seller": "Metro Mobile",
     "stock": 34
@@ -227,8 +227,8 @@
       }
     ],
     "room": {
-      "wall": "#C5E7DF",
-      "floor": "#9FD0C4"
+      "wall": "#AEEADB",
+      "floor": "#80D0BC"
     },
     "seller": "Signal Shop",
     "stock": 3
@@ -266,8 +266,8 @@
       }
     ],
     "room": {
-      "wall": "#D6C5E7",
-      "floor": "#B89FD0"
+      "wall": "#CCAEEA",
+      "floor": "#A880D0"
     },
     "seller": "Pocket Tech",
     "stock": 26
@@ -305,8 +305,8 @@
       }
     ],
     "room": {
-      "wall": "#E7CEC5",
-      "floor": "#D0AB9F"
+      "wall": "#EABDAE",
+      "floor": "#D09480"
     },
     "seller": "Gadget Hub",
     "stock": 14
@@ -344,8 +344,8 @@
       }
     ],
     "room": {
-      "wall": "#C5E7C5",
-      "floor": "#9FD09F"
+      "wall": "#AEEAAE",
+      "floor": "#80D080"
     },
     "seller": "Metro Mobile",
     "stock": 9
@@ -383,8 +383,8 @@
       }
     ],
     "room": {
-      "wall": "#C5CEE7",
-      "floor": "#9FABD0"
+      "wall": "#AEBDEA",
+      "floor": "#8094D0"
     },
     "seller": "Signal Shop",
     "stock": 19
@@ -422,8 +422,8 @@
       }
     ],
     "room": {
-      "wall": "#E7C5D6",
-      "floor": "#D09FB8"
+      "wall": "#EAAECC",
+      "floor": "#D080A8"
     },
     "seller": "PhoneAlone Store",
     "stock": 0
@@ -461,8 +461,8 @@
       }
     ],
     "room": {
-      "wall": "#DFE7C5",
-      "floor": "#C4D09F"
+      "wall": "#DBEAAE",
+      "floor": "#BCD080"
     },
     "seller": "Pocket Tech",
     "stock": 30
@@ -500,8 +500,8 @@
       }
     ],
     "room": {
-      "wall": "#C5E7E7",
-      "floor": "#9FD0D0"
+      "wall": "#AEEAEA",
+      "floor": "#80D0D0"
     },
     "seller": "PhoneAlone Store",
     "stock": 4
@@ -539,8 +539,8 @@
       }
     ],
     "room": {
-      "wall": "#DFC5E7",
-      "floor": "#C49FD0"
+      "wall": "#DBAEEA",
+      "floor": "#BC80D0"
     },
     "seller": "Signal Shop",
     "stock": 15
@@ -578,8 +578,8 @@
       }
     ],
     "room": {
-      "wall": "#E7D6C5",
-      "floor": "#D0B89F"
+      "wall": "#EACCAE",
+      "floor": "#D0A880"
     },
     "seller": "Gadget Hub",
     "stock": 12
@@ -617,8 +617,8 @@
       }
     ],
     "room": {
-      "wall": "#C5E7CE",
-      "floor": "#9FD0AB"
+      "wall": "#AEEABD",
+      "floor": "#80D094"
     },
     "seller": "Metro Mobile",
     "stock": 40
@@ -656,8 +656,8 @@
       }
     ],
     "room": {
-      "wall": "#C5C5E7",
-      "floor": "#9F9FD0"
+      "wall": "#AEAEEA",
+      "floor": "#8080D0"
     },
     "seller": "Signal Shop",
     "stock": 5
@@ -695,8 +695,8 @@
       }
     ],
     "room": {
-      "wall": "#E7C5CE",
-      "floor": "#D09FAB"
+      "wall": "#EAAEBD",
+      "floor": "#D08094"
     },
     "seller": "Metro Mobile",
     "stock": 23
@@ -734,8 +734,8 @@
       }
     ],
     "room": {
-      "wall": "#D6E7C5",
-      "floor": "#B8D09F"
+      "wall": "#CCEAAE",
+      "floor": "#A8D080"
     },
     "seller": "Pocket Tech",
     "stock": 7
@@ -773,8 +773,8 @@
       }
     ],
     "room": {
-      "wall": "#C5DFE7",
-      "floor": "#9FC4D0"
+      "wall": "#AEDBEA",
+      "floor": "#80BCD0"
     },
     "seller": "Gadget Hub",
     "stock": 18
@@ -812,8 +812,8 @@
       }
     ],
     "room": {
-      "wall": "#E7C5E7",
-      "floor": "#D09FD0"
+      "wall": "#EAAEEA",
+      "floor": "#D080D0"
     },
     "seller": "PhoneAlone Store",
     "stock": 10
@@ -851,8 +851,8 @@
       }
     ],
     "room": {
-      "wall": "#E7DFC5",
-      "floor": "#D0C49F"
+      "wall": "#EADBAE",
+      "floor": "#D0BC80"
     },
     "seller": "Signal Shop",
     "stock": 20
@@ -890,8 +890,8 @@
       }
     ],
     "room": {
-      "wall": "#C5E7D6",
-      "floor": "#9FD0B8"
+      "wall": "#AEEACC",
+      "floor": "#80D0A8"
     },
     "seller": "Metro Mobile",
     "stock": 1
@@ -929,8 +929,8 @@
       }
     ],
     "room": {
-      "wall": "#CEC5E7",
-      "floor": "#AB9FD0"
+      "wall": "#BDAEEA",
+      "floor": "#9480D0"
     },
     "seller": "Gadget Hub",
     "stock": 11
