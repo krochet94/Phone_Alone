@@ -4,7 +4,7 @@ const { auth, db } = require("../firebase");
 const { authenticate, authorizeRoles } = require("../middleware/auth");
 const { HttpError, notFound } = require("../lib/http");
 const { serializeDoc } = require("../lib/serialize");
-const { requireEmail, requireString, ROLES } = require("../lib/validate");
+const { requireEmail, requireString, parseShippingInfo, ROLES } = require("../lib/validate");
 const { uploadDataUrl, deleteImage } = require("../lib/storage");
 const { isDemoUid, isDemoEmail, DEMO_LOCKED } = require("../lib/demo");
 
@@ -95,6 +95,33 @@ router.put("/me/update", authenticate, async (req, res) => {
 
   await users.doc(req.user._id).update(update);
   res.json({ success: true, user: publicUser(await users.doc(req.user._id).get()) });
+});
+
+// The default shipping address, used to prefill checkout.
+router.put("/me/shipping", authenticate, async (req, res) => {
+  refuseDemo(req.user._id);
+  const shippingInfo = parseShippingInfo(req.body.shippingInfo);
+  await users.doc(req.user._id).update({ shippingInfo });
+  res.json({ success: true, user: publicUser(await users.doc(req.user._id).get()) });
+});
+
+// Every review the signed-in customer wrote, newest product first. Includes the
+// demo account's reviews, which the public catalog leaves out.
+router.get("/me/reviews", authenticate, async (req, res) => {
+  const snap = await db.collection("products").orderBy("createdAt", "desc").get();
+  const reviews = [];
+  for (const doc of snap.docs) {
+    const product = doc.data();
+    const review = (product.reviews || []).find((r) => r.user === req.user._id);
+    if (!review) continue;
+    reviews.push({
+      product: { _id: doc.id, name: product.name, image: (product.images && product.images[0] && product.images[0].url) || "", room: product.room || null },
+      rating: review.rating,
+      comment: review.comment,
+      hidden: Boolean(review.demo),
+    });
+  }
+  res.json({ success: true, reviews });
 });
 
 router.get("/admin/users", adminOnly, async (req, res) => {

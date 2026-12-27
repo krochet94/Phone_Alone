@@ -1,6 +1,7 @@
 const { FieldValue } = require("firebase-admin/firestore");
 const { demoConfig, isDemoReview } = require("./lib/demo");
 const { reviewTotals } = require("./lib/reviews");
+const sample = require("./lib/sampleData");
 
 // Puts the public portfolio demo account back to a known state. Runs every
 // hour (index.js) and is safe to run any number of times.
@@ -10,9 +11,13 @@ const { reviewTotals } = require("./lib/reviews");
 // lock everyone else out. This job undoes that within the hour:
 //   1. credentials: recreate the account if deleted; restore email, name and
 //      password; free the demo email if another account took it.
-//   2. profile document: name, email, role "user", default avatar.
-//   3. reviews: delete every demo review (they are hidden from the public anyway).
+//   2. profile document: name, email, role "user", sample avatar and address.
+//   3. reviews: delete every review the demo wrote and put back its sample
+//      reviews (all hidden from the public anyway).
 //   4. orders older than 24 hours: delete them and give back their stock.
+//      Sample orders (`sample: true`) are skipped there: they never took stock.
+//   5. sample orders: rewrite the fixed set (ids sample-demo-*) with dates
+//      relative to now, so the account always shows a lived-in history.
 //
 // The password is only rewritten when it may have changed (the account's
 // tokensValidAfterTime moved, or the secret changed), because rewriting it signs
@@ -21,7 +26,6 @@ const { reviewTotals } = require("./lib/reviews");
 // as a run. Logs counts only.
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const DEFAULT_AVATAR = { public_id: "default", url: "/images/default-user_1.jpg" };
 const STATE_DOC = ["system", "demoReset"];
 
 const fingerprint = (password) =>
@@ -104,26 +108,35 @@ async function restoreProfile({ db }, { uid, email, name }) {
       name,
       email,
       role: "user",
-      avatar: DEFAULT_AVATAR,
+      avatar: sample.AVATARS.demo,
+      shippingInfo: sample.DEMO_SHIPPING,
       ...(snap.exists && snap.data().createdAt ? {} : { createdAt: FieldValue.serverTimestamp() }),
     },
     { merge: true }
   );
 }
 
-async function deleteDemoReviews({ db }, uid) {
+// Removes what visitors wrote as the demo and puts back the sample reviews.
+// Counts only the visitor-written reviews it removed. Products whose demo
+// reviews already match the sample set are not written.
+async function restoreDemoReviews({ db }, { uid, name }) {
+  const wanted = new Map(sample.demoReviews(uid, name).map(({ productId, review }) => [productId, review]));
   const all = await db.collection("products").get();
+  const mine = (r) => r.user === uid || isDemoReview(r);
   let deleted = 0;
   for (const doc of all.docs) {
-    if (!(doc.data().reviews || []).some((r) => r.user === uid || isDemoReview(r))) continue;
+    const target = wanted.get(doc.id);
+    if (!target && !(doc.data().reviews || []).some(mine)) continue;
     deleted += await db.runTransaction(async (tx) => {
       const snap = await tx.get(doc.ref);
       if (!snap.exists) return 0;
       const reviews = snap.data().reviews || [];
-      const kept = reviews.filter((r) => r.user !== uid && !isDemoReview(r));
-      if (kept.length === reviews.length) return 0;
+      const current = reviews.filter(mine);
+      const next = target ? [target] : [];
+      if (JSON.stringify(current) === JSON.stringify(next)) return 0;
+      const kept = [...reviews.filter((r) => !mine(r)), ...next];
       tx.update(doc.ref, { reviews: kept, ...reviewTotals(kept) });
-      return reviews.length - kept.length;
+      return current.filter((r) => !r.sample).length;
     });
   }
   return deleted;
@@ -138,6 +151,7 @@ async function deleteOldOrders({ db }, uid, now) {
   const snap = await db.collection("orders").where("user", "==", uid).get();
   const old = snap.docs.filter((doc) => {
     const created = doc.data().createdAt;
+    if (doc.data().sample) return false; // rewritten below; never took stock
     return created && typeof created.toMillis === "function" && created.toMillis() < cutoff;
   });
 
@@ -167,6 +181,14 @@ async function deleteOldOrders({ db }, uid, now) {
   return result;
 }
 
+async function restoreSampleOrders({ db }, { uid, email, name }, now) {
+  const orders = sample.demoOrders({ uid, email, name }, now);
+  const batch = db.batch();
+  orders.forEach(({ id, data }) => batch.set(db.collection("orders").doc(id), data));
+  await batch.commit();
+  return orders.length;
+}
+
 async function runDemoReset({ auth, db, password, now = Date.now(), forcePassword = false, log = () => {} }) {
   const config = demoConfig();
   if (!config.uid || !password) {
@@ -176,10 +198,11 @@ async function runDemoReset({ auth, db, password, now = Date.now(), forcePasswor
 
   const credentials = await restoreCredentials({ auth, db }, config, password, forcePassword);
   await restoreProfile({ db }, config);
-  const reviewsDeleted = await deleteDemoReviews({ db }, config.uid);
+  const reviewsDeleted = await restoreDemoReviews({ db }, config);
   const orders = await deleteOldOrders({ db }, config.uid, now);
+  const sampleOrders = await restoreSampleOrders({ db }, config, now);
 
-  const summary = { ...credentials, reviewsDeleted, ...orders };
+  const summary = { ...credentials, reviewsDeleted, ...orders, sampleOrders };
   log(summary);
   return summary;
 }

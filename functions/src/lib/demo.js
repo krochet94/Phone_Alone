@@ -4,13 +4,14 @@
 // `demoReset` (src/demoReset.js) puts it back every hour.
 //
 // DEMO_UID comes from functions/.env.<project> (a param, not a secret: a uid
-// grants nothing on its own). Unset means "no demo account": every check is off.
+// grants nothing on its own). Unset means "no demo account": every check is off,
+// except in the Functions emulator, where the seeded local demo uses "demo-local".
 
 const DEMO_DEFAULTS = { email: "demo@phonealone.test", name: "Demo Customer" };
 
 function demoConfig() {
   return {
-    uid: process.env.DEMO_UID || "",
+    uid: process.env.DEMO_UID || (process.env.FUNCTIONS_EMULATOR === "true" ? "demo-local" : ""),
     email: (process.env.DEMO_EMAIL || DEMO_DEFAULTS.email).toLowerCase(),
     name: process.env.DEMO_NAME || DEMO_DEFAULTS.name,
   };

@@ -152,6 +152,7 @@ module.exports = function ordersRouter({ stripe }) {
     }
     await ref.update({
       orderStatus: status,
+      ...(status === "Shipped" ? { shippedAt: FieldValue.serverTimestamp() } : {}),
       ...(status === "Delivered" ? { deliveredAt: FieldValue.serverTimestamp() } : {}),
     });
     res.json({ success: true });

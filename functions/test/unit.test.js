@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { calculateTotals, toCents } from "../src/lib/pricing.js";
+import sample from "../src/lib/sampleData.js";
+import catalog from "../src/data/products.json";
 import { filterProducts, paginate, parseRanges } from "../src/lib/productQuery.js";
 
 describe("calculateTotals", () => {
@@ -44,5 +46,35 @@ describe("filterProducts", () => {
     const many = Array.from({ length: 10 }, (_, i) => i);
     expect(paginate(many, "2")).toEqual([8, 9]);
     expect(paginate(many, "nope")).toHaveLength(8);
+  });
+});
+
+describe("sample data", () => {
+  const ids = new Set(catalog.map((p) => p.id));
+
+  it("gives every catalog product a unique id", () => {
+    expect(ids.size).toBe(catalog.length);
+    catalog.forEach((p) => expect(p.id).toMatch(/^[a-z0-9-]+$/));
+  });
+
+  it("only points at products that exist, with sample flags and valid ratings", () => {
+    const demo = sample.demoOrders({ uid: "u", name: "Demo", email: "d@x.test" }, Date.now());
+    const history = sample.historyOrders(Date.now());
+    expect(history).toHaveLength(20);
+    for (const { data } of [...demo, ...history]) {
+      expect(data.sample).toBe(true);
+      data.orderItems.forEach((item) => expect(ids.has(item.product)).toBe(true));
+    }
+    for (const { productId, review } of sample.demoReviews("u", "Demo")) {
+      expect(ids.has(productId)).toBe(true);
+      expect(review).toMatchObject({ demo: true, sample: true });
+    }
+    for (const id of ids) {
+      sample.publicReviews(id).forEach((r) => {
+        expect(r.rating).toBeGreaterThanOrEqual(1);
+        expect(r.rating).toBeLessThanOrEqual(5);
+        expect(r.user).toMatch(/^sample-reviewer-/);
+      });
+    }
   });
 });

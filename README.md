@@ -46,13 +46,13 @@ Requirements: Node 24 (22.22+ works), Java 21+ (for the Firestore and Storage em
 ```bash
 npm run setup        # installs root, functions and frontend packages
 npm run emulators    # terminal 1: Auth, Firestore, Storage, Functions emulators (UI at http://127.0.0.1:4000)
-npm run seed         # terminal 2: 11 phones + demo accounts
+npm run seed         # terminal 2: catalog, sample reviews and orders, demo accounts
 npm run dev          # terminal 2: Vite on http://localhost:5173 (proxies /api to the function emulator)
 ```
 
 Everything runs against the `demo-phone-alone` emulator project. No Firebase account or real keys needed.
 
-Demo accounts (emulators only): `admin@phonealone.test` / `admin12345` and `shopper@phonealone.test` / `shopper12345`.
+Demo accounts (emulators only): `admin@phonealone.test` / `admin12345`, `shopper@phonealone.test` / `shopper12345` and the portfolio demo `demo@phonealone.test` / `demo12345` (uid `demo-local`, which the Functions emulator uses when `DEMO_UID` is unset). The seed can run any number of times.
 
 Checkout needs Stripe **test** keys. Without them, the payment page says payments are not configured.
 - `functions/.secret.local`: `STRIPE_SECRET_KEY=sk_test_...`
@@ -107,7 +107,8 @@ Live: https://phonealone.web.app (project `phonealone`, alias `prod` in `.fireba
    ```bash
    GCLOUD_PROJECT=<id> node functions/scripts/make-admin.js <your-email>
    ```
-   (Leave out `SEED_PRODUCTS_ONLY` and set `SEED_ADMIN_PASSWORD` / `SEED_USER_PASSWORD`, plus optional `SEED_ADMIN_EMAIL` / `SEED_USER_EMAIL`, to create the demo accounts and reviews instead.)
+   Products are written under their catalog id (`products.json` `id`), so re-running updates the catalog in place: order links and carts keep working, real reviews are kept, and products added in the admin are never touched.
+   Leave out `SEED_PRODUCTS_ONLY` and set `SEED_ADMIN_EMAIL` / `SEED_USER_EMAIL` to also refresh those two profiles (sample avatar, the shopper's default address) and add 20 sample orders from made-up customers for the admin dashboard. A missing account is only created when `SEED_ADMIN_PASSWORD` / `SEED_USER_PASSWORD` is set.
 
 ### Cost guards
 
@@ -129,7 +130,7 @@ The portfolio lists a shared customer login (`demo@phonealone.test`), so its pas
 
 - **Locked profile:** the API refuses `PUT /me/update`, admin edits and deletes of that account with 403, and never gives it admin rights, whatever its profile says. The UI hides Edit Profile, Change Password and the reset email for it, with the note "Demo account: profile changes are off".
 - **Private reviews:** its reviews are stored but left out of public product pages, ratings and review counts. Admins still see them.
-- **Hourly reset** (`functions/src/demoReset.js`, function `demoReset`): password changes and account deletion happen in the browser through Firebase Auth, out of the API's reach. So every hour the job restores the password (only when it may have changed, plus once a day at 03:00 Manila), email and name, and recreates the account if it was deleted. It also deletes the account's reviews, and its orders older than 24 hours with their stock given back. It is safe to run twice and logs counts only.
+- **Hourly reset** (`functions/src/demoReset.js`, function `demoReset`): password changes and account deletion happen in the browser through Firebase Auth, out of the API's reach. So every hour the job restores the password (only when it may have changed, plus once a day at 03:00 Manila), email and name, and recreates the account if it was deleted. It also deletes the reviews visitors wrote as the demo, and its orders older than 24 hours with their stock given back. Then it puts back the sample set from `functions/src/lib/sampleData.js`: avatar, default address, three reviews and five orders (`sample-demo-1..5`, dates relative to now, statuses Processing to Delivered). Sample orders never touch stock. It is safe to run twice and logs counts only.
 
 Set it up (owner):
 ```bash

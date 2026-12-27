@@ -1,5 +1,6 @@
 [
   {
+    "id": "huawei-p30-pro",
     "name": "Huawei P30 Pro",
     "brand": "Huawei",
     "price": 930,
@@ -36,6 +37,7 @@
     }
   },
   {
+    "id": "infinix-hot-11s",
     "name": "Infinix Hot 11s",
     "brand": "Infinix",
     "price": 130,
@@ -72,6 +74,7 @@
     }
   },
   {
+    "id": "apple-iphone-13-pro",
     "name": "Apple iPhone 13 Pro",
     "brand": "Apple",
     "price": 1170,
@@ -108,6 +111,7 @@
     }
   },
   {
+    "id": "samsung-galaxy-s21-ultra",
     "name": "Samsung Galaxy S21 Ultra 5G",
     "brand": "Samsung",
     "price": 1280,
@@ -144,6 +148,7 @@
     }
   },
   {
+    "id": "xiaomi-11t-pro",
     "name": "Xiaomi 11T Pro",
     "brand": "Xiaomi",
     "price": 510,
@@ -180,6 +185,7 @@
     }
   },
   {
+    "id": "vivo-x70",
     "name": "Vivo X70",
     "brand": "Vivo",
     "price": 640,
@@ -216,6 +222,7 @@
     }
   },
   {
+    "id": "oppo-reno-10x",
     "name": "OPPO Reno 10x",
     "brand": "Oppo",
     "price": 840,
@@ -252,6 +259,7 @@
     }
   },
   {
+    "id": "realme-gt-master",
     "name": "Realme GT Master Edition",
     "brand": "Realme",
     "price": 350,
@@ -288,6 +296,7 @@
     }
   },
   {
+    "id": "realme-9-5g-speed",
     "name": "Realme 9 5G Speed",
     "brand": "Realme",
     "price": 255,
@@ -324,6 +333,7 @@
     }
   },
   {
+    "id": "apple-iphone-se",
     "name": "Apple iPhone SE",
     "brand": "Apple",
     "price": 530,
@@ -360,6 +370,7 @@
     }
   },
   {
+    "id": "poco-x4-gt",
     "name": "Poco X4 GT",
     "brand": "Poco",
     "price": 350,

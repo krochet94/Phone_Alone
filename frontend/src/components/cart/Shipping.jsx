@@ -11,7 +11,10 @@ const Shipping = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const countryList = Object.values(countries);
-  const { shippingInfo } = useSelector((state) => state.cart);
+  const { shippingInfo: saved } = useSelector((state) => state.cart);
+  const { user } = useSelector((state) => state.auth);
+  // The address from this browser wins; otherwise the account's default address.
+  const shippingInfo = saved && saved.address ? saved : (user && user.shippingInfo) || {};
   const [address, setAddress] = useState(shippingInfo.address ?? "");
   const [city, setCity] = useState(shippingInfo.city ?? "");
   const [postalCode, setPostalCode] = useState(shippingInfo.postalCode ?? "");

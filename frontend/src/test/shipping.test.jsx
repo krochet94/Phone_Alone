@@ -28,6 +28,16 @@ describe("Shipping", () => {
     expect(store.getState().cart.shippingInfo).toMatchObject({ city: "Manila", country: "Philippines" });
   });
 
+  it("prefills the account's default address when this browser has none", () => {
+    const shippingInfo = { address: "27 Mabini Street", city: "Makati", postalCode: "1210", phoneNo: "0917", country: "Philippines" };
+    renderWithProviders(<Shipping />, {
+      route: "/shipping",
+      state: { auth: { isAuthenticated: true, user: { name: "Demo", shippingInfo } }, cart: { cartItems: [], shippingInfo: {} } },
+    });
+    expect(screen.getByLabelText("Address")).toHaveValue("27 Mabini Street");
+    expect(screen.getByLabelText("Country")).toHaveValue("Philippines");
+  });
+
   it("has no detectable accessibility violations", async () => {
     const { container } = renderWithProviders(<Shipping />, { route: "/shipping" });
     expect(await axeViolations(container)).toEqual([]);

@@ -1,10 +1,21 @@
-/* Seeds the catalog plus a demo admin and shopper.
+/* Seeds the catalog, sample reviews and orders, and the admin and shopper profiles.
  *
  * Emulators (default):  npm run seed            (from the repo root, emulators running)
- * Real project:         SEED_ALLOW_PROD=1 SEED_ADMIN_PASSWORD=... SEED_USER_PASSWORD=...
- *                       GCLOUD_PROJECT=<id> npm --prefix functions run seed
- * Real project, catalog only (no demo accounts or reviews; make an admin with
- * scripts/make-admin.js):  add SEED_PRODUCTS_ONLY=1 and leave out the passwords.
+ *   Also creates the local demo account (demo@phonealone.test / demo12345) and
+ *   fills it the way the hourly demoReset does in production.
+ *
+ * Real project:  SEED_ALLOW_PROD=1 GCLOUD_PROJECT=<id> GOOGLE_CLOUD_QUOTA_PROJECT=<id>
+ *                SEED_ADMIN_EMAIL=... SEED_USER_EMAIL=... npm --prefix functions run seed
+ *   Updates the catalog in place and refreshes the two profiles (avatar, address).
+ *   Accounts that do not exist are only created when their password is given
+ *   (SEED_ADMIN_PASSWORD / SEED_USER_PASSWORD); this script never makes one up.
+ *   Add SEED_PRODUCTS_ONLY=1 to touch only the catalog.
+ *
+ * Products are written under their catalog id (products.json `id`), so a re-run
+ * updates them instead of replacing them: order links and carts keep working.
+ * Seeded products that left the catalog, and the old random-id copies of the
+ * 2022 catalog, are deleted. Products added in the admin are never touched.
+ * Real customer reviews on a product are kept; sample reviews are rewritten.
  */
 const usingEmulators = Boolean(process.env.FIRESTORE_EMULATOR_HOST);
 if (!usingEmulators && process.env.SEED_ALLOW_PROD !== "1") {
@@ -12,69 +23,86 @@ if (!usingEmulators && process.env.SEED_ALLOW_PROD !== "1") {
   process.exit(1);
 }
 const productsOnly = process.env.SEED_PRODUCTS_ONLY === "1";
-if (!usingEmulators && !productsOnly && (!process.env.SEED_ADMIN_PASSWORD || !process.env.SEED_USER_PASSWORD)) {
-  console.error("Set SEED_ADMIN_PASSWORD and SEED_USER_PASSWORD when seeding a real project.");
-  process.exit(1);
-}
 
 const { FieldValue, Timestamp } = require("firebase-admin/firestore");
 const { auth, db } = require("../src/firebase");
 const catalog = require("../src/data/products.json");
+const { reviewTotals } = require("../src/lib/reviews");
+const sample = require("../src/lib/sampleData");
 
-// Emulator-only demo accounts (documented in README.md).
 const ACCOUNTS = [
   {
     email: process.env.SEED_ADMIN_EMAIL || "admin@phonealone.test",
-    password: process.env.SEED_ADMIN_PASSWORD || "admin12345",
+    password: process.env.SEED_ADMIN_PASSWORD || (usingEmulators ? "admin12345" : ""),
     name: "Store Admin",
     role: "admin",
+    avatar: sample.AVATARS.admin,
   },
   {
     email: process.env.SEED_USER_EMAIL || "shopper@phonealone.test",
-    password: process.env.SEED_USER_PASSWORD || "shopper12345",
+    password: process.env.SEED_USER_PASSWORD || (usingEmulators ? "shopper12345" : ""),
     name: "Demo Shopper",
     role: "user",
+    avatar: sample.AVATARS.customer,
+    shippingInfo: sample.CUSTOMER_SHIPPING,
   },
 ];
 
-const DEMO_REVIEWS = {
-  "Apple iPhone 13 Pro": [5, "Great cameras and the display is smooth."],
-  "Xiaomi 11T Pro": [4, "Charges very fast. Software has some ads."],
-  "Realme 9 5G Speed": [4, "Solid phone for the price."],
-};
+// Names of the 2022 catalog, stored under random ids before products had a
+// catalog id. Matching documents without the `seeded` flag are replaced.
+const LEGACY_NAMES = new Set([
+  "Huawei P30 Pro", "Infinix Hot 11s", "Apple iPhone 13 Pro", "Samsung Galaxy S21 Ultra 5G",
+  "Xiaomi 11T Pro", "Vivo X70", "OPPO Reno 10x", "Realme GT Master Edition",
+  "Realme 9 5G Speed", "Apple iPhone SE", "Poco X4 GT",
+]);
 
-async function upsertAccount({ email, password, name, role }) {
-  let record;
+async function getUserByEmailOrNull(email) {
   try {
-    record = await auth.getUserByEmail(email);
+    return await auth.getUserByEmail(email);
   } catch {
-    record = await auth.createUser({ email, password, displayName: name });
+    return null;
   }
-  await db.collection("users").doc(record.uid).set({
-    name,
-    email,
-    role,
-    avatar: { public_id: "default", url: "/images/default-user_1.jpg" },
-    createdAt: FieldValue.serverTimestamp(),
-  });
-  return { uid: record.uid, name };
 }
 
-async function main() {
-  const accounts = productsOnly ? [] : await Promise.all(ACCOUNTS.map(upsertAccount));
-  const shopper = accounts[1];
+async function upsertAccount({ email, password, name, role, avatar, shippingInfo }) {
+  let record = await getUserByEmailOrNull(email);
+  if (!record) {
+    if (!password) {
+      console.log(`Skipped ${email}: no account and no password given.`);
+      return null;
+    }
+    record = await auth.createUser({ email, password, displayName: name });
+  }
+  const ref = db.collection("users").doc(record.uid);
+  const existing = await ref.get();
+  await ref.set(
+    {
+      ...(existing.exists ? {} : { name, email, createdAt: FieldValue.serverTimestamp() }),
+      role,
+      avatar,
+      ...(shippingInfo ? { shippingInfo } : {}),
+    },
+    { merge: true }
+  );
+  return record.uid;
+}
 
+async function seedProducts(now) {
+  const ids = new Set(catalog.map((product) => product.id));
   const existing = await db.collection("products").get();
-  const batch = db.batch();
-  existing.docs.forEach((doc) => batch.delete(doc.ref));
+  const stale = existing.docs.filter((doc) => {
+    const data = doc.data();
+    if (ids.has(doc.id)) return false;
+    return data.seeded === true || LEGACY_NAMES.has(data.name);
+  });
+  const current = new Map(existing.docs.map((doc) => [doc.id, doc.data()]));
 
-  const now = Date.now();
+  const batch = db.batch();
+  stale.forEach((doc) => batch.delete(doc.ref));
   catalog.forEach((product, index) => {
-    const demo = shopper && DEMO_REVIEWS[product.name];
-    const reviews = demo
-      ? [{ _id: shopper.uid, user: shopper.uid, name: shopper.name, rating: demo[0], comment: demo[1] }]
-      : [];
-    batch.set(db.collection("products").doc(), {
+    const kept = ((current.get(product.id) || {}).reviews || []).filter((r) => !r.sample);
+    const reviews = [...sample.publicReviews(product.id), ...kept];
+    batch.set(db.collection("products").doc(product.id), {
       name: product.name,
       brand: product.brand,
       price: product.price,
@@ -85,15 +113,45 @@ async function main() {
       seller: product.seller,
       stock: product.stock,
       reviews,
-      numOfReviews: reviews.length,
-      rating: demo ? demo[0] : 0,
+      ...reviewTotals(reviews),
+      seeded: true,
       // Spread timestamps so "newest first" keeps the catalog order.
       createdAt: Timestamp.fromMillis(now - index * 1000),
     });
   });
   await batch.commit();
+  return stale.length;
+}
 
-  console.log(`Seeded ${catalog.length} products and ${accounts.length} accounts.`);
+async function seedHistory(now) {
+  const batch = db.batch();
+  const orders = sample.historyOrders(now);
+  orders.forEach(({ id, data }) => batch.set(db.collection("orders").doc(id), data));
+  await batch.commit();
+  return orders.length;
+}
+
+// Emulators only: the demo account with its public password, filled by the
+// same code the hourly job runs in production.
+async function seedLocalDemo() {
+  const { runDemoReset } = require("../src/demoReset");
+  process.env.DEMO_UID = process.env.DEMO_UID || "demo-local";
+  return runDemoReset({ auth, db, password: "demo12345" });
+}
+
+async function main() {
+  const now = Date.now();
+  const removed = await seedProducts(now);
+  console.log(`Seeded ${catalog.length} products (removed ${removed} old ones).`);
+  if (productsOnly) return;
+
+  const accounts = (await Promise.all(ACCOUNTS.map(upsertAccount))).filter(Boolean);
+  console.log(`Refreshed ${accounts.length} accounts.`);
+  console.log(`Seeded ${await seedHistory(now)} sample orders.`);
+  if (usingEmulators) {
+    await seedLocalDemo();
+    console.log("Demo account ready: demo@phonealone.test / demo12345 (emulators only).");
+  }
 }
 
 main().then(
