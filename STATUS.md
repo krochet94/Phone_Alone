@@ -22,8 +22,12 @@
 - Q4 fixes (`ae695fa`, deployed): mobile cart "+" no longer covered (F-003); the payments-off page keeps the step bar (F-005); checklist matches the rooms design (F-001/2/4/6).
 - Rooms redesign (`80cab90`): Blender room per phone, real brands as stylised illustrations. `design/blender/render.py` renders them (about 4 min on GPU).
 
-## In progress
-- Nothing uncommitted.
+## In progress: demo revamp (plan approved by Carl 2026-12-28, defaults)
+Plan: side-session notes `phonealone-demo-revamp-plan-2026-12-27.md`. Local commits on `revamp`, not pushed or deployed:
+- P1 `c3ae967` lived-in demo data: stable product ids + in-place seed, `sampleData.js`, demoReset restores the demo's avatar/address/3 reviews/5 orders hourly (sample orders never touch stock), `PUT /me/shipping`, `GET /me/reviews`, checkout prefill.
+- P2 `9df1126` 24 phones, 16 brands, optional specs (battery, charging, refresh, weight, network).
+- P3 `9857901` calm studio Blender scene (preview sent; full render waits for Carl's OK). Site images for the new ids do not exist yet.
+- Next: full render + avatars, P4 Orders/Profile, P5 other sections, P6 engaging touches (tour, checklist, one-click demo login), extra features Carl picks, P7 QA docs. Prod: Carl runs the seed refresh (README step 7) after deploy.
 
 ## Next up
 0. **Demo account live:** `demo@phonealone.test` (password chosen by Carl, public on purpose; in secret `DEMO_PASSWORD` v1). `DEMO_UID` in git-ignored `functions/.env.phonealone`. Two manual `demoReset` runs: first restored credentials (no prior state), second a no-op; logs hold counts only. Login sent to the Portfolio session. Left: Carl's live check QA 8.3, Codex Q7, push `revamp`.
