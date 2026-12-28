@@ -37,7 +37,7 @@ Prod = `44eb45f` (https://phonealone.web.app, deployed 2026-12-28: hosting + fun
 - Manual QA is with Codex. Queue: Q20 (re-test F-011, F-007; writable-admin branches of 5.4, 9.21 step 4, 9.22 step 5, 9.23) and Q21 (re-test F-009). Codex's uncommitted `docs/qa/` files are its own; never commit them.
 
 ## Next up
-1. Codex: Q20, Q21. If its rules need it, Carl tells Codex once that the seeded local `admin@phonealone.test` (emulators only) may be used.
+1. Codex: Q22 (re-test F-011 da0feea + F-007 1.4; writable order status via `npm run qa:order`). Q20, Q21, live 7.1 done (82a9483).
 2. Codex: after Q20/Q21, a read-only 7.1 pass on the live site (hosting now `87c3799`).
 3. F-010 (3 admin icon strips just over 10 KB): re-encode in `design/blender/admin_icons.py` or relax the check to ~11 KB (Carl's call).
 4. Carl: update the portfolio's demo-login entry to `demo12345` and mention the admin demo.
@@ -48,7 +48,7 @@ Prod = `44eb45f` (https://phonealone.web.app, deployed 2026-12-28: hosting + fun
 - Wishlist route has no per-user rate limit beyond the global one.
 
 ## QA
-- Open: F-010 (minor). Fixed, awaiting re-test: F-007, F-009, F-011. F-008 verified. Queue Q20, Q21 todo. Owner-only: 3.7, 6.4, 7.3, 7.4, 8.3.
+- Open: F-010 (minor). Fixed, awaiting re-test: F-007, F-011 (Q22). F-008, F-009 verified. Owner-only: 3.7, 6.4, 7.3, 7.4, 8.3.
 
 ## Blockers / waiting on owner
 - Stripe test keys. Rotate the leaked MongoDB Atlas user and PayPal sandbox secret (still in public git history; most urgent). History rewrite: Carl's call.
