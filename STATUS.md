@@ -14,9 +14,8 @@ Live: https://phonealone.web.app. Hosting = `b136cd4`, functions + rules = `44eb
 - Nothing. Working tree clean.
 
 ## Next up
-1. Codex: Q23 (re-test F-010, check 9.20).
-2. Maybe (asked Carl, no answer yet): friendlier "payments off" text on `/payment` (it shows env var names to visitors); hero says "check out with Stripe" while checkout is off. Then `--only hosting` deploy.
-3. Carl: real-admin stock save on the live site (rest of 7.3); Stripe test keys for 3.7.
+1. Maybe (asked Carl, no answer yet): friendlier "payments off" text on `/payment` (it shows env var names to visitors); hero says "check out with Stripe" while checkout is off. Then `--only hosting` deploy.
+2. Carl: real-admin stock save on the live site (rest of 7.3); Stripe test keys for 3.7.
 
 ## Possible follow-ups (not started)
 - `App.css` ~1,460 lines (pre-existing, over the 300 rule): split by area.
@@ -26,8 +25,8 @@ Live: https://phonealone.web.app. Hosting = `b136cd4`, functions + rules = `44eb
 - Backup branch `backup/pre-rewrite-2026-12-25` can be deleted once Carl is happy.
 
 ## QA
-- Findings: none open. F-010 `fixed (7d76629)` awaiting Q23; F-007, F-008, F-009, F-011 verified.
-- Queue `todo`: Q23. Owner-only left: 3.7 (Stripe), 7.3 real-admin save.
+- Findings: none open. F-007 to F-011 all verified (Q23 `29dd3bb`).
+- Queue `todo`: none. Owner-only left: 3.7 (Stripe), 7.3 real-admin save.
 - Writable-admin checks: seeded local `admin@phonealone.test` / `admin12345` (emulators only, Carl allowed it for Codex); delete only QA-TEST records the tester made.
 
 ## Blockers / waiting on owner
