@@ -7,7 +7,7 @@ PhoneAlone is a demo smartphone store: React 19 SPA (Vite) + an Express API runn
 ## Hard rules
 
 1. **Never edit app code.** Write only inside `docs/qa/` (reports, findings, evidence, and the status of `docs/qa/QUEUE.md` lines).
-2. **Test only on:** the local emulators with the data from `npm run seed` (11 phones, demo admin and demo shopper; see README.md → Run it locally). Accounts you register yourself must use emails like `qa-test-1@phonealone.test`.
+2. **Test only on:** the local emulators with the data from `npm run seed` (24 phones; store admin, shopper, demo shopper and read-only demo admin: see CHECKLIST.md "How to read a check" and README.md → Run it locally). Accounts you register yourself must use emails like `qa-test-1@phonealone.test`.
    - **Exception, live site read-only:** CHECKLIST section 7 checks tagged `quick`/`agent` (7.1, 7.2) run against https://phonealone.web.app. There you may only browse, add to the cart and read headers with `curl -sI`. Never log in, register, review, check out or open admin pages on the live site, and never send bursts of requests or load tests (it has rate limits and a billing kill switch that would take the site offline).
 3. **Never type passwords, PINs, tokens or keys** unless your global rules allow typing seeded, local-only demo credentials. The README's demo accounts exist only in the emulator. If your rules don't allow it, mark sign-in checks `blocked: needs owner sign-in` and ask the owner.
 4. **Never push.** Commit only `git add docs/qa` + `git commit -m "qa: <what you ran>"` (never `git add -A`). Never switch branches, stash, reset or rebase. No migrations or deploys (`npm run deploy` is forbidden).

@@ -18,6 +18,12 @@ Expect: exact result
 - **Needs:** a precondition. **Blocked:** can't run now; the reason is given.
 - All typed test data starts with `QA-TEST`.
 - Default setup for every check: emulators running, `npm run seed` done, `npm run dev` at http://localhost:5173, browser window at least 1280 px wide unless the check says otherwise.
+- Seed accounts (emulators only; the passwords are fixed local defaults in `functions/scripts/seed.js` and do not exist on the live site):
+  - store admin `admin@phonealone.test` / `admin12345`: the writable "real admin" in the checks below;
+  - shopper `shopper@phonealone.test` / `shopper12345`;
+  - demo shopper `demo@phonealone.test` and read-only demo admin `demo-admin@phonealone.test`, both `demo12345` (also the "Shopper demo" / "Admin demo" buttons on the login page).
+  - `admin1@` / `customer1@phonealone.test` exist only on the live site (section 7); never on the emulators.
+- Writable admin checks (real-admin branches of 5.4, 9.12, 9.15, 9.21–9.23): sign in as `admin@phonealone.test`, make the record you change or delete yourself (`QA-TEST …`, e.g. the 5.4 product), then repeat the attempt as the demo admin to see the 403 toast. Delete only those `QA-TEST` records.
 
 ---
 
@@ -26,24 +32,24 @@ Expect: exact result
 ### 1.1 Home shows the catalog · quick
 Where: `/` signed out
 1. Open `/`.
-Expect: header (logo, search box, "Cart" with a count, "Log in"), the rooms hero "Every phone gets its own room." with the Filters panel beside it (to its right on desktop), an "All phones" heading with "11 found", and 8 product cards (brand, name, stars, review count, price like `$1,170.00`). Pagination with page 2 below the cards.
+Expect: header (logo, search box, "Cart" with a count, "Log in"), the rooms hero "Every phone gets its own room." with the Filters panel beside it (to its right on desktop), an "All phones" heading with "24 found", and 8 product cards (brand, name, stars, review count, price like `$1,299.00`). Pagination with pages 2 and 3 below the cards.
 
 ### 1.2 Brand filter comes from the API · agent
 Where: `/`
 1. Open the Brand dropdown.
 2. Pick "Apple".
-Expect: step 1 lists "All brands" then only brands that have phones (Samsung, Apple, Huawei, Xiaomi, Oppo, Vivo, Realme, Poco, Infinix; no Motorola, LG, Sony…). After step 2: "2 found", both cards are Apple. A "Clear all" link appears next to "Filters".
+Expect: step 1 lists "All brands" then only the 16 brands that have phones (Samsung, Apple, Google, Xiaomi, OnePlus, Oppo, Vivo, Honor, Motorola, Nothing, Sony, Realme, Poco, Nokia, Infinix, Tecno; no Huawei, LG, Asus…). After step 2: "2 found", both cards are Apple. A "Clear all" link appears next to "Filters".
 
 ### 1.3 Rating filter uses 0–5 stars · agent
 Where: `/`
 1. Set Minimum rating to "4+ stars".
-Expect: only phones with 4 or 5 stars show (seed: Apple iPhone 13 Pro, Xiaomi 11T Pro, Realme 9 5G Speed). Before the fix this showed nothing.
+Expect: "19 found": only phones rated 4 or more show (seed: everything except Samsung Galaxy A16 5G at 3.5 and the 4 phones without reviews: Sony Xperia 1 VII, Motorola Moto G Power 5G, Xiaomi Redmi Note 14 Pro+, Nokia G42 5G).
 
 ### 1.4 Clear filters · agent
 Where: `/`
 1. Set Brand "Apple", Minimum memory (RAM) "64 GB+".
 2. Click "Clear filters" in the empty-results box.
-Expect: after step 1 the list says "No phones match these filters." with a "Clear filters" button. After step 2 all filters are back to Any/All and "11 found" shows.
+Expect: after step 1 the list says "No phones match these filters." with a "Clear filters" button. After step 2 all filters are back to Any/All and "24 found" shows.
 
 ### 1.5 Search · agent
 Where: header search box
@@ -60,8 +66,8 @@ Expect: the catalog loads and the Apple filter shows 2 phones. The header shows 
 ## 2. Product page and reviews
 
 ### 2.1 Product details · agent
-Where: `/` → click "Apple iPhone 13 Pro"
-Expect: the brand caption "APPLE" (small caps) above the title, 5 filled stars with "(1 review)", image carousel, price `$1,170.00`, specs with units (Memory "8 GB", Storage "128 GB", Display `6.1"`), "In Stock", "Sold by: …" shows a shop name, and a "Customer reviews" section with the demo shopper's 5-star review drawn as 5 full stars.
+Where: `/product/google-pixel-9a` (or click "Google Pixel 9a" on `/`)
+Expect: the brand caption "GOOGLE" (small caps) above the title, 4.5 stars with "(2 reviews)", image carousel, price `$499.00`, specs with units (Memory "8 GB", Storage "128 GB", Display `6.3"`), "In Stock", "Sold by: …" shows a shop name, and a "Customer reviews" section with the 2 sample reviews and their stars.
 
 ### 2.2 Quantity stepper · agent
 Where: product page of a phone with stock ≥ 2
@@ -82,7 +88,7 @@ Where: product page → `/cart`
 1. On a product page set quantity 2, click "Add to Cart".
 2. Open the cart.
 3. Press "+" once, then "−" once.
-Expect: header shows "Cart" with count 1. The cart row shows the product, its price, quantity 2 and the order summary "Units 2" with the right total (for example `$2,340.00` for the iPhone 13 Pro). "+" makes it 3 and updates the total, "−" back to 2. A reload keeps the cart.
+Expect: header shows "Cart" with count 1. The cart row shows the product, its price, quantity 2 and the order summary "Units 2" with the right total (for example `$998.00` for the Google Pixel 9a). "+" makes it 3 and updates the total, "−" back to 2. A reload keeps the cart.
 
 ### 3.2 Remove from cart · agent
 Where: `/cart` with one item
@@ -134,20 +140,20 @@ Expect: step 1 goes to `/login`. Step 2 goes to `/` (not the dashboard).
 ## 5. Admin
 
 ### 5.1 Dashboard · agent
-Where: `/dashboard` · Needs: demo admin sign-in
-Expect: dark sidebar (Dashboard, Products ▾, Orders, Users, Reviews), cards: Total Amount, Products 11, Orders, Users 2, Out of Stock 1. Card colours: dark purple (Total Amount), teal (Products), burgundy (Orders), yellow (Users), olive (Out of Stock). Text is white on the dark cards and dark on the yellow card, readable on all. No site footer on admin pages.
+Where: `/dashboard` · Needs: "Admin demo" sign-in
+Expect: the dark admin menu on the left (Dashboard, Products, Orders, Users, Reviews; no Products submenu; details in 9.19) and four cards: Revenue, Orders, Average order, Users, with dollar amounts as `$1,234.56`; below them the 6-month revenue chart, "Orders by status" and "Low stock" (details in 9.12). Text is readable on every card. No site footer on admin pages.
 
-### 5.2 Sidebar products menu with the keyboard · agent
+### 5.2 Admin menu with the keyboard · agent
 Where: `/dashboard`
-1. Tab to "Products", press Enter, then Enter again.
-Expect: the first Enter opens "All" and "Create" below it, the second closes them. The URL does not change.
+1. Tab to "Products" in the admin menu, press Enter; Tab on to "Orders", press Enter.
+Expect: each Enter opens that page (`/admin/products`, `/admin/orders`) and the yellow highlight moves to it; focus rings are visible. (The old Products submenu is gone since 02e3853.)
 
 ### 5.3 Brand list in the product forms · agent
 Where: `/admin/product` (Create) and edit page of any product
-Expect: the Brand dropdown lists all 17 brands the API accepts, ending in "Others". On the edit page the product's current brand is selected.
+Expect: the Brand dropdown lists all 22 brands the API accepts, ending in "Others". On the edit page the product's current brand is selected.
 
 ### 5.4 Create a product · agent
-Where: `/admin/product`
+Where: `/admin/product` · Needs: store admin `admin@phonealone.test` (writable)
 1. Fill name `QA-TEST Phone`, price 99, brand "Others", specs, stock 3, seller `QA-TEST`, choose one image file from `frontend/public/images/`, submit.
 2. Delete `QA-TEST Phone` from `/admin/products` afterwards. This delete is permanent and is allowed: it is a `QA-TEST` record you created yourself on the emulators (AGENTS.md rule 6). Confirm it disappears from the list and from `/`.
 Expect: the file picker only offers images. The product appears in the list and on `/`. The icon-only edit and delete buttons in the table read as "Edit QA-TEST Phone" and "Delete QA-TEST Phone" in an accessibility snapshot.
@@ -190,9 +196,9 @@ These run against production, not the emulators. Never type real data; don't pla
 
 ### 7.1 Live catalog and cart · quick
 Where: https://phonealone.web.app
-1. Open the home page, then a phone that is in stock (e.g. Infinix Hot 11s).
+1. Open the home page, then a phone that is in stock (e.g. Infinix Hot 50 Pro+).
 2. Add it to the cart and open `/cart`.
-Expect: "11 found" with room images loaded; the product page shows both room views; the cart lists the phone with its price. No console errors.
+Expect: "24 found" with room images loaded; the product page shows both room views; the cart lists the phone with its price. No console errors.
 
 ### 7.2 CDN cache and rate limit headers · quick
 1. `curl -sI https://phonealone.web.app/api/v1/brands` twice.
@@ -215,12 +221,12 @@ Setup (emulators): `npm run emulators`, `npm run seed` and `npm run dev`. The se
 1. Log in as `demo@phonealone.test` / `demo12345` and open `/me`.
 2. Open `/me/update` and `/password/update` directly in the address bar.
 3. Log out, open `/password/forgot`, enter the demo email and send.
-Expect: step 1 shows "Demo account: profile changes are off" and no Edit Profile or Change Password buttons; step 2 shows the same note and a "Back to profile" link instead of the forms; step 3 shows the note as an error toast and no "Email sent" message. `customer1@phonealone.test` still sees both buttons.
+Expect: step 1 shows "Demo account: profile changes are off" and no Edit Profile or Change Password buttons; step 2 shows the same note and a "Back to profile" link instead of the forms; step 3 shows the note as an error toast and no "Email sent" message. `shopper@phonealone.test` still sees both buttons.
 
 ### 8.2 Demo reviews stay private · agent
 1. As the demo account, post a review with 1 star on any phone.
 2. Log out and reload that phone (wait 60 s for the cache if needed).
-3. Log in as `admin1@phonealone.test` and open Admin → Reviews for that phone.
+3. Log in as `admin@phonealone.test` and open Admin → Reviews for that phone.
 Expect: step 1 shows "Demo account: your review is saved privately and cleared within the hour."; step 2 does not show the review and the star rating and review count are unchanged; step 3 lists it.
 
 ### 8.4 Demo sample data · agent
@@ -259,14 +265,14 @@ Expect: step 1 shows a 4-step timeline (Placed, Paid, Shipped, Delivered) with d
 
 ### 9.4 Profile · agent
 1. As the demo, open `/me`.
-2. Log in as `customer1@phonealone.test`, open `/me`, click "Add address" (or "Edit address"), fill it in and Save; then start a checkout.
+2. Log in as `shopper@phonealone.test`, open `/me`, click "Add address" (or "Edit address"), fill it in and Save; then start a checkout.
 Expect: step 1 shows the avatar header, 3 stats (orders, spent in `$`, reviews), the demo address with "The demo address is read-only.", "My reviews" with an "Only you see this" tag, and the latest 3 orders; no Edit buttons. Step 2 saves (toast "Default address saved") and the Shipping form is prefilled with the new address.
 
 ### 9.5 Read-only demo admin · agent
 1. Log in as `demo-admin@phonealone.test` / `demo12345` and open `/dashboard`, Products, Orders, Users and Reviews.
 2. Try: edit a product and save, change an order status, delete a review, edit a user.
-3. Open a customer order that is not a sample (place one as `customer1` first) and the Users list.
-Expect: step 1 every page loads with the note "Demo admin is read-only: changes are off…" on top; step 2 each attempt shows that message as an error toast and nothing changes (reload to check); step 3 real customers' emails show as `c***@…` and the street address and phone as "Hidden in the demo", while sample orders and the demo accounts show in full. As `admin1`, the same order shows the real address.
+3. Open a customer order that is not a sample (place one as `shopper@phonealone.test` first) and the Users list.
+Expect: step 1 every page loads with the note "Demo admin is read-only: changes are off…" on top; step 2 each attempt shows that message as an error toast and nothing changes (reload to check); step 3 real customers' emails show as `c***@…` and the street address and phone as "Hidden in the demo", while sample orders and the demo accounts show in full. As `admin@phonealone.test`, the same order shows the real address.
 
 ### 9.6 Compare phones · agent
 1. On `/`, press the compare button (top right of a card) on 3 phones, then on a 4th.
@@ -308,9 +314,9 @@ Expect: step 1 grey placeholder cards in the grid shape while loading (no spinne
 Expect: step 1 specs in cards: Performance, Display, Camera, Battery, Build and software, with "Specs are approximate." below; a phone added in the admin without battery/charging shows no empty Battery card. Step 2 a rating summary (big score and 5→1 star bars that match the reviews listed), the reviews, then "You might also like" with up to 4 phones (same brand first, then similar price), never the phone itself. Step 3 the toast reads "<name> added to your cart" and "View cart" opens `/cart`; cart thumbnails sit on the phone's room colour. The footer says specs and prices are approximate.
 
 ### 9.12 Admin dashboard and spec fields · agent
-1. Log in as `admin1` (or the demo admin) and open `/dashboard`.
+1. Log in as `admin@phonealone.test` (or the demo admin) and open `/dashboard`.
 2. Click a phone under "Low stock"; on its edit form look at the Specs box.
-3. As `admin1`, add a new product with Battery 5000, Charging 45, Refresh 120, Weight 190, Network 5G; then edit it, clear Battery and save.
+3. As `admin@phonealone.test`, add a `QA-TEST` product with Battery 5000, Charging 45, Refresh 120, Weight 190, Network 5G; then edit it, clear Battery and save.
 Expect: step 1 four cards (Revenue, Orders, Average order, Users) with dollar amounts in `$1,234.56` format, a bar chart of the last 6 months (sample orders fill it), "Orders by status" counts that add up to Orders, and "Low stock" listing phones with 5 or fewer left (emptiest first, red "Out of stock"). Step 2 the edit form shows every spec including the optional ones filled in. Step 3 the product page shows the Battery card with "5,000 mAh, 45 W" and Network 5G; after clearing Battery the Battery row is gone, nothing else changes. As the demo admin, saving is refused (read-only).
 
 ### 9.13 Demo login, chip, tour, 404 · agent
@@ -329,7 +335,7 @@ Expect: step 1 the logo, Demo chip, heart, cart and avatar fit on one row and th
 
 ### 9.15 Store confirm dialog and cart refresh · agent
 1. As the demo shopper add 2 phones to the cart; on `/cart` click a bin icon, then "Cancel"; click it again, then "Remove".
-2. As `admin1`, delete a test product, order, review and user from the admin lists (Cancel first, then Delete).
+2. As `admin@phonealone.test`, delete a `QA-TEST` product, order, review and user you created from the admin lists (Cancel first, then Delete).
 3. In DevTools add a removed phone to the cart: `localStorage.cartItems` with an item whose `product` is `no-such-phone`; open `/cart`.
 4. Signed in, click "Check out".
 Expect: step 1 and 2 a centred PhoneAlone dialog ("Remove from cart?" / "Delete this …?") with Cancel and a red action button; never the browser's own pop-up; Cancel keeps the item. Step 3 a toast "Removed from your cart (no longer available): …" and the broken item is gone. Step 4 goes straight to Shipping (no login page flash).
@@ -342,7 +348,7 @@ Expect: step 1 and 2 a centred PhoneAlone dialog ("Remove from cart?" / "Delete 
 Expect: step 1 lands on `/dashboard`. Step 2 header shows a "Dashboard" button, no cart or heart; cards have no hearts; no welcome tips; the product page shows "Viewing as admin" with stock, "Manage product", "Moderate reviews" and Compare, and no Add to Cart, Save or "Submit Your Review". Step 3 menu shows "Signed in as admin" and Log out only (admin pages live in the admin menu, see 9.19); each typed shopper page goes to `/dashboard`, and the order link opens `/admin/order/<id>`. Step 4 lists 5 admin things to try (dashboard, process an order, edit form, masked users, 360°) and ticks them as you go. In the Network tab no `/me/wishlist` request is made.
 
 ### 9.17 Admin tokens refused on shopper API · agent
-1. Signed in as `admin1`, in the DevTools console run `fetch("/api/v1/orders/me", {headers: {Authorization: "Bearer " + await firebase.auth().currentUser.getIdToken()}})` (or replay any shopper request from the Network tab with the admin token): `/orders/me`, `/me/wishlist`, `PUT /review`, `POST /order/new`.
+1. Signed in as `admin@phonealone.test`, in the DevTools console run `fetch("/api/v1/orders/me", {headers: {Authorization: "Bearer " + await firebase.auth().currentUser.getIdToken()}})` (or replay any shopper request from the Network tab with the admin token): `/orders/me`, `/me/wishlist`, `PUT /review`, `POST /order/new`.
 Expect: each answers 403 "Admin accounts browse the store view-only". The same requests with the demo shopper token still work. (Covered by `functions/test/customerOnly.test.js`.)
 
 ### 9.18 Fresh page after a deploy · quick
@@ -369,9 +375,9 @@ Expect: step 1 shows soft 3D clay icons in pastel room colours (bar chart, phone
 1. Sign in with "Admin demo"; open All Products from the menu.
 2. Type "pixel" in Search, clear it; pick a brand; switch "Low stock only" on; then pick each Sort option.
 3. Set filters that match nothing, then press "Clear filters".
-4. On one row hover/press each action: Edit, View in store, Reviews, Delete (Cancel first, then Delete).
+4. On one row hover/press each action: Edit, View in store, Reviews, Delete (Cancel first). Confirm Delete only on a `QA-TEST Phone` you created as `admin@phonealone.test` (5.4): first as the demo admin, then as `admin@phonealone.test`.
 5. Resize to 375px wide; turn on reduced motion.
-Expect: step 1 a table with picture (in the phone's room colours), name with brand under it, price as `$1,299.00`, stock number with a bar (red with a "Low"/"Out" tag at 5 or less), star rating with the number, review count, and four icon buttons; "Showing N of M products" above; the clay "New product" button still animates. Products load once (Network: one `/admin/products` call when opening the page). Step 2 the list and count update at once; the low-stock switch shows the same count as the menu's Products badge. Step 3 "No products match these filters." and the button restores all phones. Step 4 Edit opens the product form, View in store opens the product page in a new tab, Reviews opens `/admin/reviews?product=<id>` with that phone's reviews already loaded, Delete asks in the store dialog; as demo admin the delete is refused with a toast (403) and the phone stays. Step 5 the toolbar stacks, the table scrolls sideways inside its card, nothing overflows the page; bars do not animate with reduced motion.
+Expect: step 1 a table with picture (in the phone's room colours), name with brand under it, price as `$1,299.00`, stock number with a bar (red with a "Low"/"Out" tag at 5 or less), star rating with the number, review count, and four icon buttons; "Showing N of M products" above; the clay "New product" button still animates. Products load once (Network: one `/admin/products` call when opening the page). Step 2 the list and count update at once; the low-stock switch shows the same count as the menu's Products badge. Step 3 "No products match these filters." and the button restores all phones. Step 4 Edit opens the product form, View in store opens the product page in a new tab, Reviews opens `/admin/reviews?product=<id>` with that phone's reviews already loaded, Delete asks in the store dialog; as demo admin the delete is refused with a toast (403) and the phone stays; as `admin@phonealone.test` it disappears from the list and from `/`. Step 5 the toolbar stacks (below 576px Search, Brand, Sort and Low stock each get a full-width row and the closed Sort shows its whole label, e.g. "Stock: lowest first"), the table scrolls sideways inside its card, nothing overflows the page; bars do not animate with reduced motion.
 
 ### 9.22 Admin reviews feed · agent
 1. Sign in with "Admin demo"; open Reviews from the menu.
