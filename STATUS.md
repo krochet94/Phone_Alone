@@ -31,14 +31,14 @@ Prod = `44eb45f` (https://phonealone.web.app, deployed 2026-12-28: hosting + fun
 - `a248fb2` F-011: admin products toolbar one control per row below 576px (Sort shows its whole label).
 - `2132d1e` F-007: CHECKLIST matches the seed (`admin@`/`shopper@` on the emulators, 24 phones, 2.1 = Pixel 9a, 5.1/5.2 current dashboard/menu) + "writable admin" setup: Codex signs in as seeded local `admin@phonealone.test` / `admin12345` and deletes only its own `QA-TEST` records. AGENTS.md rule 2 says 24 phones.
 - `7b8faa4` F-009 (Carl: per role): `lib/tried.js` keeps `triedFeatures` (shopper/guest) and `triedFeatures:admin`; `useMarkTried` waits for the user to load.
-- Frontend 139/139 (axe incl.), lint + build clean. Nothing since 44eb45f is deployed.
+- Frontend 139/139 (axe incl.), lint + build clean. Hosting deployed 2026-12-28 at `87c3799` (`--only hosting`; live bundle checked: F-011 CSS and per-role ticks present). Functions and rules still `44eb45f` (no API change since).
 
 ## In progress
 - Manual QA is with Codex. Queue: Q20 (re-test F-011, F-007; writable-admin branches of 5.4, 9.21 step 4, 9.22 step 5, 9.23) and Q21 (re-test F-009). Codex's uncommitted `docs/qa/` files are its own; never commit them.
 
 ## Next up
 1. Codex: Q20, Q21. If its rules need it, Carl tells Codex once that the seeded local `admin@phonealone.test` (emulators only) may be used.
-2. Deploy `--only hosting` (82d49cb + F-011 + F-009) when Carl says so.
+2. Codex: after Q20/Q21, a read-only 7.1 pass on the live site (hosting now `87c3799`).
 3. F-010 (3 admin icon strips just over 10 KB): re-encode in `design/blender/admin_icons.py` or relax the check to ~11 KB (Carl's call).
 4. Carl: update the portfolio's demo-login entry to `demo12345` and mention the admin demo.
 
