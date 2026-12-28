@@ -25,11 +25,18 @@
 
 @media (max-width: 767.98px) {
   .product-toolbar {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .product-toolbar-search {
     grid-column: 1 / -1;
+  }
+}
+
+/* Phones: one control per row so the closed Sort shows its whole label (F-011). */
+@media (max-width: 575.98px) {
+  .product-toolbar {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
