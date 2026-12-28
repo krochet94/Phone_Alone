@@ -73,7 +73,14 @@ function fakeStripe() {
   return {
     intents,
     paymentIntents: {
-      async create({ amount, metadata }) {
+      async create(params) {
+        const { amount, metadata } = params;
+        // Like Stripe API 2026-12-16: the old parameter is refused (F-012).
+        if ("payment_method_types" in params) {
+          throw Object.assign(new Error("The payment_method_types parameter is no longer supported."), {
+            statusCode: 400,
+          });
+        }
         const id = `pi_test_${++n}`;
         const intent = { id, amount, metadata, status: "requires_payment_method", client_secret: `${id}_secret` };
         intents.set(id, intent);

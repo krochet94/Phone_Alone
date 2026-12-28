@@ -62,7 +62,9 @@ module.exports = function ordersRouter({ stripe }) {
     const intent = await client.paymentIntents.create({
       amount: toCents(totals.totalPrice),
       currency: "usd",
-      payment_method_types: ["card"],
+      // Card only: the page uses the card form. Stripe API 2026-12-16 renamed
+      // payment_method_types (F-012).
+      allowed_payment_method_types: ["card"],
       metadata: { uid: req.user._id },
     });
     res.json({ success: true, client_secret: intent.client_secret, ...totals });
