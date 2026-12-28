@@ -14,7 +14,7 @@ Live: https://phonealone.web.app. Hosting + `api` redeployed 2026-12-29 from `74
 - 2026-12-29: Stripe test checkout ON in prod. Secret `STRIPE_SECRET_KEY` v2 = restricted `rk_test_` key `phonealone-api` (Payment Intents: Write only; v1 = old placeholder). `pk_test_…Cd4C` in `frontend/.env.production.local` (git-ignored). No code change; QA 3.7 rewritten, 3.8 added, Q24 queued.
 
 ## In progress
-- Nothing. Working tree clean.
+- Presentability refactor: phase 1 done (`503def5`, App.css split into `frontend/src/styles`, built CSS byte-identical; Q26 queued). Next phases: 2 All Products on AdminTable, 3 http.js eslint-disable + PaymentsDisabled copy, 4 recheck fn length/complexity + screens without tests, 5 README "for engineers". No deploy needed for phase 1 (same build output).
 
 ## Next up
 1. Presentability refactor (Carl 2026-12-29: recruiters will read the code). PLAN first, show Carl, then build in small commits; no behaviour change. Start: measure files over 300 lines / functions over 100 lines / lint gaps vs `~/.claude/code-standards.md`; `App.css` split by area first; then All Products on `AdminTable`, `/payment` payments-off copy, README "for engineers" section.
