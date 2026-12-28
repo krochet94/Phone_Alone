@@ -25,6 +25,11 @@
   border-radius: 999px;
   background: rgb(255 255 255 / 60%);
 }
+/* Phones: just "Demo"; the menu still shows what is done. */
+@media (max-width: 575.98px) {
+  .demo-chip.btn { padding: 0.25rem 0.55rem; }
+  .demo-chip-count { display: none; }
+}
 .demo-menu { min-width: 17rem; }
 .demo-menu .demo-done { color: var(--pa-muted); }
 

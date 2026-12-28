@@ -356,10 +356,22 @@ h6 {
   }
 }
 
+/* Phones: the signed-in row (logo, Demo chip, heart, cart, avatar) must fit
+   375px, or the account menu is pushed off-screen (F-008). */
 @media (max-width: 575.98px) {
-  .header-actions {
-    gap: 0.5rem;
-  }
+  /* If it is still too wide, the logo word is clipped, never the menu. */
+  .header-inner { grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.5rem; }
+  .header-actions { gap: 0.25rem; }
+  .brand { gap: 0.4rem; min-width: 0; overflow: hidden; }
+  .brand-mark { flex-shrink: 0; }
+  .brand-word { font-size: 1.15rem; white-space: nowrap; }
+  .cart-link { padding: 0.35rem; }
+  #cart_count { margin-left: 0.25rem; }
+  .dropdown-toggle-prof.btn { padding: 0.25rem; }
+  #dashboard_btn { padding-inline: 0.5rem; }
+}
+@media (max-width: 359.98px) {
+  .brand-word { display: none; }
 }
 
 /* Filters */
