@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPencil, faPlus, faTrash } from "@fortawesome/free-solid-svg-icons";
+import { faPencil, faTrash } from "@fortawesome/free-solid-svg-icons";
 import {
   getAdminProducts,
   deleteProduct,
@@ -13,6 +13,7 @@ import MetaData from "../layouts/MetaData";
 import Loader from "../layouts/Loader";
 import SimpleTable from "../layouts/SimpleTable";
 import { useConfirm } from "../layouts/ConfirmDialog";
+import ClayIcon from "./ClayIcon";
 import "../../App.css";
 
 const ProductList = () => {
@@ -120,8 +121,8 @@ const ProductList = () => {
       <div className="admin-page">
         <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 my-4">
           <h1 className="m-0">All Products</h1>
-          <Link className="btn btn-primary" to="/admin/product">
-            <FontAwesomeIcon icon={faPlus} className="me-2" />
+          <Link className="btn btn-primary d-inline-flex align-items-center" to="/admin/product">
+            <ClayIcon name="new-product" className="me-2" />
             New product
           </Link>
         </div>

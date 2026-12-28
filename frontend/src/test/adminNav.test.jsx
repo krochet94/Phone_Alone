@@ -5,7 +5,10 @@ import userEvent from "@testing-library/user-event";
 import axios from "axios";
 import { Route } from "react-router";
 import AdminLayout from "../components/admin/AdminLayout";
-import { activeIndex, navBadges } from "../components/admin/adminNav";
+import { NAV_ITEMS, activeIndex, navBadges } from "../components/admin/adminNav";
+import { CLAY_ICONS, clayIconUrl } from "../components/admin/ClayIcon";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { axeViolations, phone, renderWithProviders } from "./utils";
 
 const products = [
@@ -74,6 +77,23 @@ describe("AdminLayout", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "Expand admin menu" }));
     expect(localStorage.getItem("pa-admin-nav")).toBeNull();
+  });
+
+  it("shows a decorative Blender clay icon on every menu item", () => {
+    renderAt("/admin/product/a");
+    for (const item of NAV_ITEMS) {
+      const icon = screen.getByRole("link", { name: new RegExp(`^${item.label}`) }).querySelector(".clay-icon");
+      expect(icon).toHaveAttribute("aria-hidden", "true");
+      expect(icon.style.backgroundImage).toContain(clayIconUrl(item.key));
+    }
+  });
+
+  it("has a rendered strip for every clay icon", () => {
+    for (const name of CLAY_ICONS) {
+      // Vitest runs from frontend/.
+      const file = resolve("public", `.${clayIconUrl(name)}`);
+      expect(existsSync(file), name).toBe(true);
+    }
   });
 
   it("remembers the folded menu", () => {

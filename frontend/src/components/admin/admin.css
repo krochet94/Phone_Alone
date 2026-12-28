@@ -109,18 +109,38 @@
   font-weight: 700;
 }
 
-.admin-nav-icon {
+/* Blender clay icons (ClayIcon.jsx): 9-frame strips, frame 0 idle, 1-8 the hover loop. */
+.clay-icon {
+  --clay: 1.75rem;
   flex: none;
-  width: 1.6rem;
-  display: grid;
-  place-items: center;
-  font-size: 1.1rem;
+  display: inline-block;
+  width: var(--clay);
+  height: var(--clay);
+  background: no-repeat 0 0 / calc(var(--clay) * 9) var(--clay);
+}
+
+:is(a, button):is(:hover, :focus-visible) .clay-icon {
+  animation: clay-hover 0.8s steps(8) infinite;
+}
+
+@keyframes clay-hover {
+  from {
+    background-position-x: calc(var(--clay) * -1);
+  }
+
+  to {
+    background-position-x: calc(var(--clay) * -9);
+  }
+}
+
+.admin-nav-icon {
+  --clay: 1.9rem;
   transition: transform 0.3s cubic-bezier(0.34, 1.6, 0.64, 1);
 }
 
 .admin-nav-link:hover .admin-nav-icon,
 .admin-nav-link:focus-visible .admin-nav-icon {
-  transform: rotate(-12deg) scale(1.18);
+  transform: scale(1.12);
 }
 
 .admin-nav-badge {
@@ -234,5 +254,10 @@
   .admin-nav-link:hover .admin-nav-icon,
   .admin-nav-link:focus-visible .admin-nav-icon {
     transform: none;
+  }
+
+  /* Reduced motion: the idle frame only. */
+  :is(a, button):is(:hover, :focus-visible) .clay-icon {
+    animation: none;
   }
 }

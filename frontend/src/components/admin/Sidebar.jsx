@@ -1,24 +1,9 @@
 import React from "react";
 import { Link, useLocation } from "react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faAnglesLeft,
-  faAnglesRight,
-  faBoxOpen,
-  faChartPie,
-  faMobileScreen,
-  faStar,
-  faUsers,
-} from "@fortawesome/free-solid-svg-icons";
+import { faAnglesLeft, faAnglesRight } from "@fortawesome/free-solid-svg-icons";
 import { BADGE_TEXT, NAV_ITEMS, activeIndex } from "./adminNav";
-
-const ICONS = {
-  dashboard: faChartPie,
-  products: faMobileScreen,
-  orders: faBoxOpen,
-  users: faUsers,
-  reviews: faStar,
-};
+import ClayIcon from "./ClayIcon";
 
 // The admin menu: a column on desktop (folds to icons), a tab row on phones.
 const Sidebar = ({ collapsed, onToggle, badges = {} }) => {
@@ -50,9 +35,7 @@ const Sidebar = ({ collapsed, onToggle, badges = {} }) => {
                   aria-current={i === active ? "page" : undefined}
                   title={collapsed ? [item.label, note].filter(Boolean).join(": ") : note || undefined}
                 >
-                  <span className="admin-nav-icon" aria-hidden="true">
-                    <FontAwesomeIcon icon={ICONS[item.key]} />
-                  </span>
+                  <ClayIcon name={item.key} className="admin-nav-icon" />
                   <span className="admin-nav-label">{item.label}</span>
                   {count > 0 && (
                     <>
