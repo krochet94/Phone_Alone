@@ -15,5 +15,7 @@ const app = initializeApp({
 export const auth = getAuth(app);
 
 if (useEmulators) {
-  connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+  // VITE_AUTH_EMULATOR_URL lets the emulators run on spare ports when 9099 is taken.
+  const authEmulator = import.meta.env.VITE_AUTH_EMULATOR_URL || "http://127.0.0.1:9099";
+  connectAuthEmulator(auth, authEmulator, { disableWarnings: true });
 }
