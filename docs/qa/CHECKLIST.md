@@ -339,7 +339,7 @@ Expect: step 1 and 2 a centred PhoneAlone dialog ("Remove from cart?" / "Delete 
 2. Click the logo; open a phone; scroll the product page.
 3. Open the account menu; then type `/cart`, `/wishlist`, `/orders/me`, `/me` and `/order/<any order id>` in the address bar.
 4. Open the yellow "Demo" chip.
-Expect: step 1 lands on `/dashboard`. Step 2 header shows a "Dashboard" button, no cart or heart; cards have no hearts; no welcome tips; the product page shows "Viewing as admin" with stock, "Manage product", "Moderate reviews" and Compare, and no Add to Cart, Save or "Submit Your Review". Step 3 menu lists Dashboard, Products, Orders, Users, Reviews, Log out; each typed shopper page goes to `/dashboard`, and the order link opens `/admin/order/<id>`. Step 4 lists 5 admin things to try (dashboard, process an order, edit form, masked users, 360°) and ticks them as you go. In the Network tab no `/me/wishlist` request is made.
+Expect: step 1 lands on `/dashboard`. Step 2 header shows a "Dashboard" button, no cart or heart; cards have no hearts; no welcome tips; the product page shows "Viewing as admin" with stock, "Manage product", "Moderate reviews" and Compare, and no Add to Cart, Save or "Submit Your Review". Step 3 menu shows "Signed in as admin" and Log out only (admin pages live in the admin menu, see 9.19); each typed shopper page goes to `/dashboard`, and the order link opens `/admin/order/<id>`. Step 4 lists 5 admin things to try (dashboard, process an order, edit form, masked users, 360°) and ticks them as you go. In the Network tab no `/me/wishlist` request is made.
 
 ### 9.17 Admin tokens refused on shopper API · agent
 1. Signed in as `admin1`, in the DevTools console run `fetch("/api/v1/orders/me", {headers: {Authorization: "Bearer " + await firebase.auth().currentUser.getIdToken()}})` (or replay any shopper request from the Network tab with the admin token): `/orders/me`, `/me/wishlist`, `PUT /review`, `POST /order/new`.
@@ -348,3 +348,11 @@ Expect: each answers 403 "Admin accounts browse the store view-only". The same r
 ### 9.18 Fresh page after a deploy · quick
 1. `curl -sI https://phonealone.web.app/` and `curl -sI https://phonealone.web.app/product/google-pixel-9a`; then the same for one `/assets/index-*.js` file named in the page.
 Expect: the pages answer `Cache-Control: no-cache`; the hashed asset answers `public, max-age=31536000, immutable`; `/api/v1/products` keeps its own API header. After a deploy a normal reload shows the new build.
+
+### 9.19 Admin menu (layout, badges, fold, phone tabs) · agent
+1. Sign in with "Admin demo"; on `/dashboard` look at the dark menu on the left.
+2. Click Products, then a phone's edit button; then Orders, Users, Reviews.
+3. Hover each menu item; click the round arrow button at the top of the menu; reload; click it again.
+4. Open the account menu (avatar, top right).
+5. Resize to 375px wide (phone) and repeat step 2.
+Expect: step 1 shows Dashboard, Products, Orders, Users, Reviews (no Products submenu) with red count badges on Products (low stock), Orders (Processing orders) and Reviews (2 stars or less); hovering a badge-carrying item explains the count. Step 2 the yellow highlight slides to the open item and stays on Products while editing a phone; the menu does not reload or flash between pages. All Products has a "New product" button. Step 3 icons tilt on hover; the menu folds to icons (badges become corner dots, hovering shows the name), stays folded after reload, and unfolds again. Step 4 shows only "Signed in as admin" and Log out. Step 5 the menu is a scrollable row of icon tabs above the page, the open tab is yellow, and no page content is hidden under it. With reduced motion on, nothing slides or tilts.
