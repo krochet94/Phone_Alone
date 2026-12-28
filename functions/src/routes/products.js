@@ -4,7 +4,7 @@ const { db } = require("../firebase");
 const { authenticate, authorizeRoles } = require("../middleware/auth");
 const { HttpError, notFound } = require("../lib/http");
 const { serializeDoc } = require("../lib/serialize");
-const { filterProducts, paginate, RES_PER_PAGE } = require("../lib/productQuery");
+const { filterProducts, paginate, RES_PER_PAGE, sortProducts } = require("../lib/productQuery");
 const { BRANDS, parseProduct, parseImages, requireNumber, requireString } = require("../lib/validate");
 const { uploadDataUrl, deleteImage } = require("../lib/storage");
 const { isDemoReview } = require("../lib/demo");
@@ -46,7 +46,7 @@ const brandsInCatalog = (all) => {
 // GET /products?keyword=&brand=&page=&price[gte]=&rating[gte]=&specs.memory[gte]=
 router.get("/products", async (req, res) => {
   const all = await listAll(publicProduct);
-  const filtered = filterProducts(all, req.query);
+  const filtered = sortProducts(filterProducts(all, req.query), req.query.sort);
   res.json({
     success: true,
     productCount: all.length,

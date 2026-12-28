@@ -3,7 +3,7 @@ import { calculateTotals, toCents } from "../src/lib/pricing.js";
 import sample from "../src/lib/sampleData.js";
 import { parseProduct } from "../src/lib/validate.js";
 import catalog from "../src/data/products.json";
-import { filterProducts, paginate, parseRanges } from "../src/lib/productQuery.js";
+import { filterProducts, paginate, parseRanges, sortProducts } from "../src/lib/productQuery.js";
 
 describe("calculateTotals", () => {
   it("adds 5% tax and a $25 shipping fee for small orders", () => {
@@ -35,6 +35,20 @@ describe("filterProducts", () => {
   it("applies brand and bracket-style ranges together", () => {
     const result = filterProducts(products, { brand: "Samsung", "price[lte]": "500", "specs.memory[gte]": "4" });
     expect(result.map((p) => p.name)).toEqual(["Galaxy A52"]);
+  });
+
+  it("keeps only foldables and filters by battery", () => {
+    const more = [...products, { name: "Galaxy Z Flip7", price: 1099, specs: { battery: 4300 } }, { name: "Big", price: 200, specs: { battery: 6000 } }];
+    expect(filterProducts(more, { foldable: "1" }).map((p) => p.name)).toEqual(["Galaxy Z Flip7"]);
+    expect(filterProducts(more, { "specs.battery[gte]": "5500" }).map((p) => p.name)).toEqual(["Big"]);
+  });
+
+  it("sorts by price and rating, and keeps the given order otherwise", () => {
+    const names = (sort) => sortProducts(products, sort).map((p) => p.name);
+    expect(names("price-asc")).toEqual(["Galaxy A52", "iPhone SE", "Galaxy S21"]);
+    expect(names("price-desc")).toEqual(["Galaxy S21", "iPhone SE", "Galaxy A52"]);
+    expect(names("rating")).toEqual(["Galaxy S21", "iPhone SE", "Galaxy A52"]);
+    expect(names("bogus")).toEqual(["Galaxy S21", "iPhone SE", "Galaxy A52"]);
   });
 
   it("ignores unknown fields and non-numeric values", () => {

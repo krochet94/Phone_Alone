@@ -80,4 +80,41 @@ describe("Home catalog", () => {
     await screen.findByRole("link", { name: "Galaxy S21" });
     expect(await axeViolations(container)).toEqual([]);
   });
+
+  it("sorts and applies quick presets", async () => {
+    mockCatalog();
+    renderWithProviders(<Home />);
+    await screen.findByRole("link", { name: "Galaxy S21" });
+
+    await userEvent.selectOptions(screen.getByLabelText("Sort by"), "Price: low to high");
+    expect(lastUrl()).toContain("&sort=price-asc");
+
+    const foldables = screen.getByRole("button", { name: "Foldables" });
+    await userEvent.click(foldables);
+    expect(foldables).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByLabelText("Foldables and flips only")).toBeChecked();
+    expect(lastUrl()).toContain("&foldable=1");
+
+    await userEvent.click(screen.getByRole("button", { name: "Big battery" }));
+    expect(foldables).toHaveAttribute("aria-pressed", "false");
+    expect(lastUrl()).toContain("specs.battery[gte]=5500");
+    expect(lastUrl()).not.toContain("foldable");
+  });
+
+  it("labels cards with stock and rating badges", async () => {
+    mockCatalog({
+      ...catalog,
+      products: [phone({ stock: 3, rating: 4.8, numOfReviews: 5 }), phone({ _id: "p2", name: "Gone", stock: 0 })],
+    });
+    renderWithProviders(<Home />);
+    expect(await screen.findByText("Only 3 left")).toBeInTheDocument();
+    expect(screen.getByText("Top rated", { selector: ".room-badge" })).toBeInTheDocument();
+    expect(screen.getByText("Out of stock")).toBeInTheDocument();
+  });
+
+  it("shows placeholder cards while loading", () => {
+    vi.spyOn(axios, "get").mockReturnValue(new Promise(() => {}));
+    renderWithProviders(<Home />);
+    expect(screen.getByText("Loading phones")).toHaveAttribute("role", "status");
+  });
 });

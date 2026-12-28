@@ -1,7 +1,7 @@
 // Catalog search/filter/pagination. Firestore has no full-text search and
 // limited range queries, and the catalog is small, so the API filters in memory.
 const RES_PER_PAGE = 8;
-const RANGE_FIELDS = ["price", "rating", "specs.memory", "specs.storage"];
+const RANGE_FIELDS = ["price", "rating", "specs.memory", "specs.storage", "specs.battery"];
 const OPERATORS = {
   gt: (a, b) => a > b,
   gte: (a, b) => a >= b,
@@ -38,14 +38,32 @@ function filterProducts(products, query = {}) {
   const keyword = String(query.keyword || "").trim().toLowerCase();
   const brand = query.brand ? String(query.brand) : "";
   const ranges = parseRanges(query);
+  const foldable = query.foldable === "1" || query.foldable === "true";
 
   return products.filter((product) => {
     if (keyword && !product.name.toLowerCase().includes(keyword)) return false;
     if (brand && product.brand !== brand) return false;
+    if (foldable && !isFoldable(product)) return false;
     return ranges.every(({ field, op, value }) =>
       OPERATORS[op](Number(getPath(product, field) ?? 0), Number(value))
     );
   });
+}
+
+// Flip phones and foldables, told apart by name (the catalog has no form
+// field). The frontend uses the same rule (lib/specs.js isFoldable).
+const isFoldable = (product) => /\b(fold|flip|razr)/i.test(product?.name || "");
+
+// Catalog order. The list arrives newest first, which is also the default.
+const SORTS = {
+  "price-asc": (a, b) => a.price - b.price,
+  "price-desc": (a, b) => b.price - a.price,
+  rating: (a, b) => (b.rating || 0) - (a.rating || 0) || (b.numOfReviews || 0) - (a.numOfReviews || 0),
+};
+
+function sortProducts(products, sort) {
+  const compare = SORTS[sort];
+  return compare ? [...products].sort(compare) : products;
 }
 
 function paginate(items, page, perPage = RES_PER_PAGE) {
@@ -53,4 +71,4 @@ function paginate(items, page, perPage = RES_PER_PAGE) {
   return items.slice((current - 1) * perPage, current * perPage);
 }
 
-module.exports = { RES_PER_PAGE, filterProducts, paginate, parseRanges };
+module.exports = { RES_PER_PAGE, filterProducts, isFoldable, paginate, parseRanges, sortProducts };

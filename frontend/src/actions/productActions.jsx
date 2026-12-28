@@ -34,21 +34,23 @@ import {
 
 
 //Get all products
-export const getProducts = (
-  keyword = "",
-  currentPage = 1,
-  price,
-  brand,
-  rating,
-  memory,
-  storage
-) => async (dispatch) => {
+// `filters`: { price: [min, max], brand, rating, memory, storage, battery,
+// foldable, sort } as the catalog page keeps them.
+export const catalogUrl = (keyword = "", currentPage = 1, filters = {}) => {
+  const { price = [1, 2000], brand = "", rating = 0, memory = 0, storage = 0, battery = 0, foldable = false, sort = "" } = filters;
+  let link = `/api/v1/products?keyword=${encodeURIComponent(keyword)}&page=${currentPage}&price[lte]=${price[1]}&price[gte]=${price[0]}`;
+  if (brand) link += `&brand=${encodeURIComponent(brand)}`;
+  link += `&rating[gte]=${rating}&specs.memory[gte]=${memory}&specs.storage[gte]=${storage}`;
+  if (battery) link += `&specs.battery[gte]=${battery}`;
+  if (foldable) link += "&foldable=1";
+  if (sort) link += `&sort=${encodeURIComponent(sort)}`;
+  return link;
+};
+
+export const getProducts = (keyword = "", currentPage = 1, filters = {}) => async (dispatch) => {
   try {
     dispatch({ type: ALL_PRODUCTS_REQUEST });
-    let link = `/api/v1/products?keyword=${encodeURIComponent(keyword)}&page=${currentPage}&price[lte]=${price[1]}&price[gte]=${price[0]}&rating[gte]=${rating}&specs.memory[gte]=${memory}&specs.storage[gte]=${storage}`;
-    if (brand) {
-      link = `/api/v1/products?keyword=${encodeURIComponent(keyword)}&page=${currentPage}&price[lte]=${price[1]}&price[gte]=${price[0]}&brand=${encodeURIComponent(brand)}&rating[gte]=${rating}&specs.memory[gte]=${memory}&specs.storage[gte]=${storage}`;
-    }
+    const link = catalogUrl(keyword, currentPage, filters);
     const { data } = await axios.get(link);
     dispatch({
       type: ALL_PRODUCTS_SUCCESS,
