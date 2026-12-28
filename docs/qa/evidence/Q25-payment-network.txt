@@ -1,0 +1,12 @@
+2026-12-29 live F-012 retest, one authorized test payment submission.
+GET /api/health: success=true, payments=true
+POST /api/v1/payment/process: HTTP 200
+POST /api/v1/order/new: HTTP 201
+Order ID pi_3UrhcAKMQD2CFizW1J3YDLib
+Success URL https://phonealone.web.app/success
+My Orders: new Google Pixel 9a order, quantity 1, Processing, $523.95
+Order detail: Paid by card, QA-TEST Q25 1 Main St
+Pixel 9a stock before=17, after=16
+Payment button submissions=1
+Observed console/page errors: none
+Observed HTTP responses with status >=400: none

@@ -35,15 +35,17 @@ Status: `todo` · `running` · `done → reports/…` · `blocked: <why>`
 
 - [done → reports/QA-2026-12-29-q24-stripe-live.md] Q24 · 3.8 on the live site (read-only `curl`), then 3.6 on the emulators (still the payments-off page there: no local keys) · built in config only, deployed 2026-12-29 (no code commit) · Stripe test keys on prod: restricted secret (PaymentIntents write) + publishable key. Never pay on the live site: that is 3.7 (owner).
 
+- [done → reports/QA-2026-12-29-q25-f012-retest.md] Q25 · re-test F-012 / 3.7 on live, one owner-authorized test checkout · built in 7c081ef · success, Processing order, stock 17 to 16.
+
 ## Blocked (needs the owner first)
 
 - none
 
 ## Owner only (`human`)
 
-- 3.7 ❌ 2026-12-29 owner-authorized single test checkout failed, F-012. Payment process HTTP 400, no new order ID, stock unchanged. See reports/QA-2026-12-29-q24-stripe-live.md.
+- 3.7 ✅ 2026-12-29 Q25 retest passed, F-012 verified. Order pi_3UrhcAKMQD2CFizW1J3YDLib Processing, stock 17 to 16. See reports/QA-2026-12-29-q25-f012-retest.md.
 
-- 3.7 Stripe test payment on the live site (keys on prod since 2026-12-29)
+- 3.7 Stripe test payment completed in Q25 under the owner-authorized single-checkout exception.
 - 6.4 overall look on desktop and phone (now the rooms design)
 - 7.3 admin on the live site · 7.4 kill switch wired to the budget
 - 8.3 demo account on the live site (after Carl deploys it)
