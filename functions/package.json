@@ -8,7 +8,8 @@
   },
   "scripts": {
     "test": "vitest run",
-    "seed": "node scripts/seed.js"
+    "seed": "node scripts/seed.js",
+    "qa:order": "node scripts/qa-order.js"
   },
   "dependencies": {
     "express": "^5.3.0",

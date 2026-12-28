@@ -9,6 +9,7 @@
     "setup": "npm install && npm --prefix functions install && npm --prefix frontend install",
     "emulators": "firebase emulators:start --project demo-phone-alone",
     "seed": "cross-env FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 GCLOUD_PROJECT=demo-phone-alone npm --prefix functions run seed",
+    "qa:order": "cross-env FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 GCLOUD_PROJECT=demo-phone-alone npm --prefix functions run qa:order",
     "dev": "npm --prefix frontend run dev",
     "test": "firebase emulators:exec --project demo-phone-alone --only auth,firestore,storage \"npm --prefix functions test\"",
     "test:frontend": "npm --prefix frontend test",

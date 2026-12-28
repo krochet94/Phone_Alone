@@ -23,7 +23,7 @@ Expect: exact result
   - shopper `shopper@phonealone.test` / `shopper12345`;
   - demo shopper `demo@phonealone.test` and read-only demo admin `demo-admin@phonealone.test`, both `demo12345` (also the "Shopper demo" / "Admin demo" buttons on the login page).
   - `admin1@` / `customer1@phonealone.test` exist only on the live site (section 7); never on the emulators.
-- Writable admin checks (real-admin branches of 5.4, 9.12, 9.15, 9.21–9.23): sign in as `admin@phonealone.test`, make the record you change or delete yourself (`QA-TEST …`, e.g. the 5.4 product), then repeat the attempt as the demo admin to see the 403 toast. Delete only those `QA-TEST` records.
+- Writable admin checks (real-admin branches of 5.4, 9.12, 9.15, 9.21–9.23): sign in as `admin@phonealone.test`, make the record you change or delete yourself (`QA-TEST …`, e.g. the 5.4 product), then repeat the attempt as the demo admin to see the 403 toast. Delete only those `QA-TEST` records. Orders need Stripe, so for 9.23 step 2 create your own order with `npm run qa:order` (repo root, emulators + seed running; prints the `qa-test-…` order link, a Processing order for `shopper@phonealone.test` with address `QA-TEST 1 Main St`, stock unchanged).
 
 ---
 
@@ -47,7 +47,7 @@ Expect: "19 found": only phones rated 4 or more show (seed: everything except Sa
 
 ### 1.4 Clear filters · agent
 Where: `/`
-1. Set Brand "Apple", Minimum memory (RAM) "64 GB+".
+1. Set Brand "Apple", Minimum memory (RAM) "16 GB+" (the highest option; no Apple phone has 16 GB).
 2. Click "Clear filters" in the empty-results box.
 Expect: after step 1 the list says "No phones match these filters." with a "Clear filters" button. After step 2 all filters are back to Any/All and "24 found" shows.
 
@@ -392,7 +392,7 @@ Expect: step 1 one card per review, newest first: the phone picture in its room 
 
 ### 9.23 Admin orders, order stepper, users, product form · agent
 1. Sign in with "Admin demo"; open Orders from the menu. Press each status chip (Processing, Shipped, Delivered, All); type a customer name, then part of an order number, in Search; pick each Sort option.
-2. Open a Processing order (eye button or the order number). Press "Mark as Shipped".
+2. Open a Processing order (eye button or the order number). Press "Mark as Shipped". Writable branch: use your own `qa-test-…` order from `npm run qa:order`, first as the demo admin, then as `admin@phonealone.test`.
 3. Open Users. Type a name, then an email, in Search; pick "Admins", then "Shoppers" in Role; pick each Sort.
 4. Open All Products → New product; then Edit on any phone. Change the name and press "Save changes".
 5. Resize to 375px wide on Orders, an order page and Users; turn on reduced motion.

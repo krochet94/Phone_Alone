@@ -18,7 +18,7 @@ Portfolio rebuild (2026) of a 2022 MERN store on React 19 + Firebase. Architectu
 - `functions/` Express 5 API as Cloud Function `api`, plus `billingKillSwitch` and hourly `demoReset` (`src/demoReset.js`; demo-account lock in `src/lib/demo.js`). Routes in `src/routes/`, brand list in `src/lib/validate.js` (`BRANDS`), catalog in `src/data/products.json` (ids are slugs; the seed upserts by id), sample reviews/orders/demo set in `src/lib/sampleData.js` (seed + hourly `demoReset`), tests in `test/`. Emulator seed creates `demo@phonealone.test` and read-only admin `demo-admin@phonealone.test`, both `demo12345` (uids `demo-local`, `demo-admin-local`). Demo-admin lock: `middleware/auth.js` + `lib/redact.js`.
 
 ## Commands (repo root)
-- `npm run setup` · `npm run emulators` · `npm run seed` · `npm run dev` (http://localhost:5173)
+- `npm run setup` · `npm run emulators` · `npm run seed` · `npm run dev` (http://localhost:5173) · `npm run qa:order` (emulators only: one QA-TEST Processing order for shopper@)
 - `npm run test:frontend` (Vitest, no emulators) · `npm test` (API suite, starts its own emulators: stop any running emulators first) · `npm run lint` · `npm run build`
 - Port 5173 may belong to Carl's other project (Venzync): don't stop it.
 - Hosting is Firebase only (no Vercel). Keep `firebase-tools` on 15.x until CI and local Java are on 25 (v16 needs it).
