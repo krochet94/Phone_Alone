@@ -40,8 +40,7 @@ Prod = `44eb45f` (https://phonealone.web.app, deployed 2026-12-28: hosting + fun
 
 ## Next up
 1. Codex: Q23.
-2. Carl: rotate the leaked MongoDB Atlas user and PayPal sandbox secret (most urgent).
-3. Carl: portfolio demo-login entry → `demo12345` + mention the admin demo.
+2. Done 2026-12-29 (Carl): Atlas user + cluster and PayPal sandbox app/accounts deleted; portfolio entry updated (demo12345, admin demo). No history rewrite needed.
 4. Carl: real-admin stock save on live (7.3 rest); Stripe test keys for 3.7. Claude ran 6.4, 8.3, 7.3 demo part, 7.4 logs on live 2026-12-29: all pass (`docs/qa/reports/QA-2026-12-29-claude-live-owner.md`).
 5. Maybe: friendlier "payments off" text on `/payment` for visitors (now shows the env var names); hero says "check out with Stripe".
 
@@ -54,7 +53,7 @@ Prod = `44eb45f` (https://phonealone.web.app, deployed 2026-12-28: hosting + fun
 - Open: none. F-010 fixed (Q23 re-test). F-007, F-008, F-009, F-011 verified. Owner-only left: 3.7, 7.3 real-admin save.
 
 ## Blockers / waiting on owner
-- Stripe test keys. Rotate the leaked MongoDB Atlas user and PayPal sandbox secret (still in public git history; most urgent). History rewrite: Carl's call.
+- Stripe test keys.
 - `firebase-tools` 16 needs Java 25 (CI + local) first.
 
 ## Decisions to remember
