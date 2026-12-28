@@ -17,13 +17,11 @@ Live: https://phonealone.web.app. Hosting + `api` redeployed 2026-12-29 from `74
 - Nothing. Working tree clean.
 
 ## Next up
-1. Carl: real-admin stock save on the live site (rest of 7.3).
-3. Optional: `firebase functions:secrets:destroy STRIPE_SECRET_KEY@1 --project prod` (placeholder). Optional: rename the 2022 full-access `sk_test_…7T5L` key in Stripe or roll it (unused by PhoneAlone).
-4. Optional: `/payment` payments-off text still shows env var names (only seen on emulators/no-key builds now).
+1. Presentability refactor (Carl 2026-12-29: recruiters will read the code). PLAN first, show Carl, then build in small commits; no behaviour change. Start: measure files over 300 lines / functions over 100 lines / lint gaps vs `~/.claude/code-standards.md`; `App.css` split by area first; then All Products on `AdminTable`, `/payment` payments-off copy, README "for engineers" section.
+2. Carl: real-admin stock save on the live site (rest of 7.3).
+3. Optional: `firebase functions:secrets:destroy STRIPE_SECRET_KEY@1 --project prod` (placeholder); roll the 2022 full-access Stripe key `…7T5L` (unused by PhoneAlone).
 
 ## Possible follow-ups (not started)
-- `App.css` ~1,460 lines (pre-existing, over the 300 rule): split by area.
-- All Products could move onto the shared `admin/AdminTable.jsx`.
 - Admin can still reach `/me/update` and `/password/update` (not linked; kept for the real admin).
 - Wishlist route has no per-user rate limit beyond the global one.
 - Backup branch `backup/pre-rewrite-2026-12-25` can be deleted once Carl is happy.
