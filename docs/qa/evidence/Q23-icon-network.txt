@@ -1,0 +1,9 @@
+Browser response bodies observed on Dashboard and All Products, localhost:5173.
+Each URL returned HTTP 200 once during the run.
+/images/admin/dashboard.webp 7916 bytes
+/images/admin/products.webp 6250 bytes
+/images/admin/orders.webp 8680 bytes
+/images/admin/users.webp 8884 bytes
+/images/admin/reviews.webp 9128 bytes
+/images/admin/new-product.webp 8194 bytes
+All six are below 10000 bytes.
