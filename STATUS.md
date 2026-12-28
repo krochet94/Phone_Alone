@@ -30,7 +30,7 @@ Live: https://phonealone.web.app. Hosting + `api` redeployed 2026-12-29 from `74
 
 ## QA
 - Findings: none open. F-007 to F-012 all verified (F-012 by Q25 `1a2394c`).
-- Queue `todo`: Q24 (3.8 live flag, 3.6 emulators). Owner-only left: 7.3 real-admin save. 3.7 passed (Q25).
+- Queue `todo`: none (Q24, Q25 done). Owner-only left: 7.3 real-admin save. 3.7 passed (Q25).
 - Writable-admin checks: seeded local `admin@phonealone.test` / `admin12345` (emulators only, Carl allowed it for Codex); delete only QA-TEST records the tester made.
 
 ## Blockers / waiting on owner
