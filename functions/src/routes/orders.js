@@ -50,75 +50,78 @@ function requireStripe(stripe) {
   return stripe;
 }
 
+// Step 1 of checkout: the server prices the cart and opens a Stripe PaymentIntent.
+const processPayment = (stripe) => async (req, res) => {
+  const client = requireStripe(stripe);
+  const lines = parseCartLines(req.body.orderItems);
+  const { totals } = await priceCart(lines, (ref) => ref.get());
+
+  const intent = await client.paymentIntents.create({
+    amount: toCents(totals.totalPrice),
+    currency: "usd",
+    // Card only: the page uses the card form. Stripe API 2026-12-16 renamed
+    // payment_method_types (F-012).
+    allowed_payment_method_types: ["card"],
+    metadata: { uid: req.user._id },
+  });
+  res.json({ success: true, client_secret: intent.client_secret, ...totals });
+};
+
+// Step 2: after Stripe confirms the card, the order is created in a transaction
+// that re-prices the cart, checks the paid amount and decrements stock.
+const createOrder = (stripe) => async (req, res) => {
+  const client = requireStripe(stripe);
+  const lines = parseCartLines(req.body.orderItems);
+  const shippingInfo = parseShippingInfo(req.body.shippingInfo);
+  const paymentId = requireString(
+    req.body.paymentInfo && req.body.paymentInfo.id,
+    "a payment id",
+    255
+  );
+
+  const intent = await client.paymentIntents.retrieve(paymentId);
+  if (intent.status !== "succeeded") {
+    throw new HttpError("Payment has not been completed", 402);
+  }
+  if (!intent.metadata || intent.metadata.uid !== req.user._id) {
+    throw new HttpError("This payment belongs to another account", 403);
+  }
+
+  // The PaymentIntent id is the order id, so one payment can never create two orders.
+  const ref = orders.doc(intent.id);
+  await db.runTransaction(async (tx) => {
+    if ((await tx.get(ref)).exists) {
+      throw new HttpError("An order already exists for this payment", 409);
+    }
+    const { items, orderItems, totals } = await priceCart(lines, (r) => tx.get(r));
+    if (toCents(totals.totalPrice) !== intent.amount) {
+      throw new HttpError("Paid amount does not match the order total", 409);
+    }
+    for (const { ref: productRef, stock, item } of items) {
+      tx.update(productRef, { stock: stock - item.quantity });
+    }
+    tx.set(ref, {
+      user: req.user._id,
+      userName: req.user.name,
+      userEmail: req.user.email,
+      orderItems,
+      shippingInfo,
+      ...totals,
+      paymentInfo: { id: intent.id, status: intent.status },
+      paidAt: FieldValue.serverTimestamp(),
+      orderStatus: "Processing",
+      createdAt: FieldValue.serverTimestamp(),
+    });
+  });
+
+  res.status(201).json({ success: true, order: present(await ref.get()) });
+};
+
 module.exports = function ordersRouter({ stripe }) {
   const router = Router();
 
-  // Step 1 of checkout: the server prices the cart and opens a Stripe PaymentIntent.
-  router.post("/payment/process", customerOnly, async (req, res) => {
-    const client = requireStripe(stripe);
-    const lines = parseCartLines(req.body.orderItems);
-    const { totals } = await priceCart(lines, (ref) => ref.get());
-
-    const intent = await client.paymentIntents.create({
-      amount: toCents(totals.totalPrice),
-      currency: "usd",
-      // Card only: the page uses the card form. Stripe API 2026-12-16 renamed
-      // payment_method_types (F-012).
-      allowed_payment_method_types: ["card"],
-      metadata: { uid: req.user._id },
-    });
-    res.json({ success: true, client_secret: intent.client_secret, ...totals });
-  });
-
-  // Step 2: after Stripe confirms the card, the order is created in a transaction
-  // that re-prices the cart, checks the paid amount and decrements stock.
-  router.post("/order/new", customerOnly, async (req, res) => {
-    const client = requireStripe(stripe);
-    const lines = parseCartLines(req.body.orderItems);
-    const shippingInfo = parseShippingInfo(req.body.shippingInfo);
-    const paymentId = requireString(
-      req.body.paymentInfo && req.body.paymentInfo.id,
-      "a payment id",
-      255
-    );
-
-    const intent = await client.paymentIntents.retrieve(paymentId);
-    if (intent.status !== "succeeded") {
-      throw new HttpError("Payment has not been completed", 402);
-    }
-    if (!intent.metadata || intent.metadata.uid !== req.user._id) {
-      throw new HttpError("This payment belongs to another account", 403);
-    }
-
-    // The PaymentIntent id is the order id, so one payment can never create two orders.
-    const ref = orders.doc(intent.id);
-    await db.runTransaction(async (tx) => {
-      if ((await tx.get(ref)).exists) {
-        throw new HttpError("An order already exists for this payment", 409);
-      }
-      const { items, orderItems, totals } = await priceCart(lines, (r) => tx.get(r));
-      if (toCents(totals.totalPrice) !== intent.amount) {
-        throw new HttpError("Paid amount does not match the order total", 409);
-      }
-      for (const { ref: productRef, stock, item } of items) {
-        tx.update(productRef, { stock: stock - item.quantity });
-      }
-      tx.set(ref, {
-        user: req.user._id,
-        userName: req.user.name,
-        userEmail: req.user.email,
-        orderItems,
-        shippingInfo,
-        ...totals,
-        paymentInfo: { id: intent.id, status: intent.status },
-        paidAt: FieldValue.serverTimestamp(),
-        orderStatus: "Processing",
-        createdAt: FieldValue.serverTimestamp(),
-      });
-    });
-
-    res.status(201).json({ success: true, order: present(await ref.get()) });
-  });
+  router.post("/payment/process", customerOnly, processPayment(stripe));
+  router.post("/order/new", customerOnly, createOrder(stripe));
 
   router.get("/orders/me", customerOnly, async (req, res) => {
     const snap = await orders.where("user", "==", req.user._id).get();
