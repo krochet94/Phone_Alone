@@ -20,7 +20,7 @@ Status: `todo` · `running` · `done → reports/…` · `blocked: <why>`
 - [todo] Q9 · 9.1–9.4, then 1.1, 2.1 · built in 40ff8fa, 4a32ecb, 6b5d271 · full catalog render, avatars with fallback, orders as cards with filters, order timeline, new profile page.
 - [todo] Q10 · 9.5, 9.6, then 5.1, 1.1 · built in 7cf5a02, ee50aa0 · read-only demo admin (`demo-admin@phonealone.test` / `demo12345`), compare up to 3 phones.
 - [todo] Q11 · 9.7, 9.8, then 1.1 · built in 1aa0952, 0f1d864 · wishlist (hearts, header count, `/wishlist`), Find my phone quiz (`/find`).
-- [todo] Q12 · 9.9–9.13, then 1.1, 5.1 · built in ef77cda, eaff2f1, 4df5578, 1e4d44e and the P7 commit (demo login) · 360° viewer, catalog sort/presets/badges/skeletons, product page specs/ratings/related, admin dashboard + spec fields, one-click demo login, demo chip checklist, welcome tour, 404.
+- [todo] Q12 · 9.9–9.13, then 1.1, 5.1 · built in ef77cda, eaff2f1, 4df5578, 1e4d44e, 04aed03 · 360° viewer, catalog sort/presets/badges/skeletons, product page specs/ratings/related, admin dashboard + spec fields, one-click demo login, demo chip checklist, welcome tour, 404.
 
 ## Blocked (needs the owner first)
 

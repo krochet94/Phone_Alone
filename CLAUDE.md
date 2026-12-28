@@ -6,8 +6,9 @@ Portfolio rebuild (2026) of a 2022 MERN store on React 19 + Firebase. Architectu
 - `frontend/` React 19 + Vite 8 SPA. Redux Toolkit (`src/store.jsx`, `makeStore()` for tests) around legacy reducers/actions.
   - `src/App.css` theme: design tokens + Bootstrap 5.3 overrides. `bootstrap.css` must load before it (`src/index.jsx`).
   - `src/components/layouts/` shared UI: `Rating`, `QuantityStepper`, `Header`, `Search`, `Footer`, `Loader`.
-  - `src/features/` one folder per feature (`compare/`; wishlist, quiz, spin next); no imports between features.
-  - `src/lib/` `specs.js` (grouped spec list + `winners`), `useCatalog.js` (`GET /products/summary`), `api.js` (axios auth interceptor, `errorMessage`), `firebase.js`, `format.js`, `useBrands.js`, `room.js` (room colours + AA text colour per product).
+  - `src/features/` one folder per feature, no imports between features: `compare/` (localStorage), `wishlist/` (RTK slice, `/me/wishlist`), `quiz/` (`score.js` pure ranking, `/find`), `spin/` (360 viewer), `demo/` (one-click login behind `VITE_DEMO_PASSWORD`, header chip + checklist, welcome tour).
+  - `src/components/catalog/` Home's filters, toolbar (sort + presets), pages, skeletons; `product/` page parts (`ProductSpecs`, `RelatedPhones`, `badges.js`); `admin/SpecFields.jsx` shared by both product forms, `admin/dashboardStats.js`.
+  - `src/lib/` `specs.js` (grouped spec list + `winners`), `useCatalog.js` (`GET /products/summary`), `api.js` (axios auth interceptor, `errorMessage`), `firebase.js`, `format.js`, `useBrands.js`, `room.js` (room colours + AA text colour per product), `tried.js` (features mark themselves tried for the demo checklist).
   - `public/images/avatars/` (`design/blender/avatars.py`), `public/images/spin/<id>.webp` 360 strips (`design/blender/spin.py`, ~7 min).
   - `public/images/rooms/` catalog renders (`<slug>-back/-front.webp`, `empty.webp`).
 - `design/blender/` `rooms.py` + `render.py`: studio backdrop colours come from `products.json` `room`; per-phone shapes in `SHAPES`; `PA_OUT`/`PA_SAMPLES` for previews. Builds every phone scene in a new .blend and renders the catalog art (`blender -b --factory-startup --python design/blender/render.py`, about 4 min on the GPU; `-- <slug>` for one phone). The .blend is git-ignored.
