@@ -130,9 +130,9 @@ describe("Cart row on phones (QA F-003)", () => {
     const parts = [...row.children].map((el) => el.id ? `#${el.id}` : `.${el.classList[0]}`);
     expect(parts).toEqual([".cart-item-image", ".cart-item-info", ".stockCounter", "#delete_cart_item"]);
 
-    // Vitest stubs CSS imports, so read the theme file itself.
+    // Vitest stubs CSS imports, so read the cart stylesheet itself.
     const themeCss = readFileSync(
-      ["src/App.css", "frontend/src/App.css"].map((p) => resolve(process.cwd(), p)).find((p) => existsSync(p)),
+      ["src/styles/cart.css", "frontend/src/styles/cart.css"].map((p) => resolve(process.cwd(), p)).find((p) => existsSync(p)),
       "utf8"
     );
     const phone = themeCss.slice(themeCss.search(/@media \(max-width: 575\.98px\) \{\s*\.cart-item \{/));

@@ -4,7 +4,7 @@ Portfolio rebuild (2026) of a 2022 MERN store on React 19 + Firebase. Architectu
 
 ## Layout
 - `frontend/` React 19 + Vite 8 SPA. Redux Toolkit (`src/store.jsx`, `makeStore()` for tests) around legacy reducers/actions.
-  - `src/App.css` theme: design tokens + Bootstrap 5.3 overrides. `bootstrap.css` must load before it (`src/index.jsx`).
+  - `src/App.css` theme entry: only `@import`s of `src/styles/*.css` by area (base tokens + Bootstrap overrides, header, catalog, product, cart, forms, page-parts, rooms, rooms-pages); keep the import order. `bootstrap.css` must load before it (`src/index.jsx`).
   - `src/components/layouts/` shared UI: `Rating`, `QuantityStepper`, `Header` + `AccountMenu`, `Search`, `Footer`, `Loader`, `ConfirmDialog` (`useConfirm`, never `window.confirm`).
   - Roles: `lib/roles.js` (`isAdmin`); admins browse view-only, shopper routes sit in `route/CustomerRoute.jsx`, API shopper routes use `customerOnly` (`functions/src/middleware/auth.js`).
   - `src/features/` one folder per feature, no imports between features: `compare/` (localStorage), `wishlist/` (RTK slice, `/me/wishlist`), `quiz/` (`score.js` pure ranking, `/find`), `spin/` (360 viewer), `demo/` (one-click login behind `VITE_DEMO_PASSWORD`, header chip + checklist, welcome tour).

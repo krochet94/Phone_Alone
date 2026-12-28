@@ -1,0 +1,178 @@
+/* Catalog: filters, product cards, rating stars and the review star picker. */
+
+/* Filters */
+.filter-group {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  min-width: 0;
+}
+
+.filter-label {
+  display: block;
+  float: none;
+  width: auto;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--pa-ink);
+  margin-bottom: 0.5rem;
+}
+
+.rc-slider-track {
+  background-color: var(--pa-brand) !important;
+}
+
+.rc-slider-handle {
+  border-color: var(--pa-brand) !important;
+  opacity: 1 !important;
+}
+
+.rc-slider-handle:focus-visible {
+  box-shadow: var(--pa-focus) !important;
+}
+
+/* Product card */
+.product-card {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--pa-surface);
+  border: 1px solid var(--pa-border);
+  border-radius: var(--pa-radius);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.product-card:hover,
+.product-card:focus-within {
+  box-shadow: var(--pa-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.product-card-image {
+  aspect-ratio: 1 / 1;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.product-card-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.product-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem;
+  flex: 1;
+}
+
+.product-card-brand {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pa-muted);
+}
+
+.product-card-title {
+  font-size: 1rem;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.product-card-title a {
+  color: var(--pa-ink);
+  text-decoration: none;
+}
+
+.product-card-title a:focus-visible {
+  outline: none;
+}
+
+.product-card-title a:focus-visible::after {
+  outline: 3px solid var(--pa-brand);
+  outline-offset: -3px;
+  border-radius: var(--pa-radius);
+}
+
+.product-card-price {
+  margin: auto 0 0;
+  padding-top: 0.25rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--pa-ink);
+}
+
+/* Ratings: CSS stars, the number is in the aria-label */
+.ratings {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1rem;
+}
+
+.rating-outer {
+  display: inline-block;
+  position: relative;
+  color: #cbd5e1;
+  line-height: 1;
+}
+
+.rating-outer::before {
+  content: "\2605\2605\2605\2605\2605";
+}
+
+.rating-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0;
+}
+
+.rating-inner::before {
+  content: "\2605\2605\2605\2605\2605";
+  color: var(--pa-star);
+}
+
+.no_of_reviews {
+  font-size: 0.85rem;
+  color: var(--pa-muted);
+}
+
+/* Star picker (review modal) */
+.stars {
+  display: flex;
+  gap: 0.25rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.star {
+  font-size: 2.25rem;
+  color: #cbd5e1;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.star-on {
+  color: var(--pa-star);
+}
+
+.star:has(input:focus-visible) {
+  outline: 3px solid var(--pa-brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+

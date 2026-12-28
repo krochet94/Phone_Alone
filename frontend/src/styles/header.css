@@ -1,0 +1,181 @@
+/* Header: logo, search and the account row, with its phone breakpoints. */
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background: rgb(236 235 242 / 92%);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--pa-border);
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 0.55rem;
+  color: var(--pa-ink);
+  text-decoration: none;
+}
+
+/* A phone standing alone: dark body, yellow screen. */
+.brand-mark {
+  width: 22px;
+  height: 30px;
+  border-radius: 4px;
+  background: var(--pa-ink);
+  display: grid;
+  place-items: center;
+}
+
+.brand-mark::before {
+  content: "";
+  width: 14px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--pa-accent);
+}
+
+.brand-word {
+  font: 800 1.5rem/1 var(--pa-display);
+  letter-spacing: -0.03em;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cart-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--pa-ink);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.4rem 0.5rem;
+  border-radius: var(--pa-radius-sm);
+}
+
+.cart-link:hover {
+  color: var(--pa-ink);
+  background: var(--pa-brand-soft);
+}
+
+#cart_count {
+  margin-left: 0.4rem;
+  min-width: 1.4rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--pa-accent);
+  color: var(--pa-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.dropdown-toggle-prof {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent !important;
+  border: none !important;
+  color: var(--pa-ink) !important;
+  font-weight: 600;
+}
+
+.dropdown-toggle-prof::after {
+  display: none;
+}
+
+.avatar-nav {
+  width: 2.2rem;
+  height: 2.2rem;
+  object-fit: cover;
+  border: 2px solid var(--pa-border);
+}
+
+.dropdown-menu {
+  border-color: var(--pa-border);
+  border-radius: var(--pa-radius-sm);
+  box-shadow: var(--pa-shadow);
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+  background-color: var(--pa-brand);
+  color: #fff;
+}
+
+/* Search */
+.search-form {
+  display: flex;
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+#search_field {
+  height: 2.75rem;
+  border: 1.5px solid var(--pa-border);
+  border-right: 0;
+  border-radius: var(--pa-radius-sm) 0 0 var(--pa-radius-sm);
+  padding: 0 1rem;
+}
+
+#search_btn {
+  border-radius: 0 var(--pa-radius-sm) var(--pa-radius-sm) 0;
+  background: var(--pa-accent);
+  color: var(--pa-ink);
+  padding: 0 1rem;
+}
+
+#search_btn:hover {
+  background: var(--pa-brand-hover);
+  color: #fff;
+}
+
+/* Below xl the account actions need the whole first row, so the search
+   moves to its own row instead of being squeezed to a sliver. */
+@media (max-width: 1199.98px) {
+  .header-inner {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    row-gap: 0.6rem;
+  }
+  .header-search {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* Phones: the signed-in row (logo, Demo chip, heart, cart, avatar) must fit
+   375px, or the account menu is pushed off-screen (F-008). */
+@media (max-width: 575.98px) {
+  /* If it is still too wide, the logo word is clipped, never the menu. */
+  .header-inner { grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.5rem; }
+  .header-actions { gap: 0.25rem; }
+  .brand { gap: 0.4rem; min-width: 0; overflow: hidden; }
+  .brand-mark { flex-shrink: 0; }
+  .brand-word { font-size: 1.15rem; white-space: nowrap; }
+  .cart-link { padding: 0.35rem; }
+  #cart_count { margin-left: 0.25rem; }
+  .dropdown-toggle-prof.btn { padding: 0.25rem; }
+  #dashboard_btn { padding-inline: 0.5rem; }
+}
+@media (max-width: 359.98px) {
+  .brand-word { display: none; }
+}
+

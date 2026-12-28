@@ -1,0 +1,168 @@
+/* Rooms redesign, part 2: product page, empty cart and admin stat cards in room colours. */
+
+/* Stars and review count take the room's text colour, so they read on light and dark floors. */
+.room-tag .rating-outer {
+  color: color-mix(in srgb, var(--on-floor) 35%, transparent);
+}
+
+.room-tag .rating-inner::before,
+.room-tag .no_of_reviews {
+  color: var(--on-floor);
+}
+
+/* Product page: the phone's room on the left, the details on the right. */
+.showroom {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.showroom-room {
+  background: var(--wall);
+  border: 12px solid var(--pa-ink);
+  border-radius: 20px;
+  overflow: hidden;
+  position: sticky;
+  top: 6rem;
+}
+
+.showroom-room .carousel {
+  background: transparent;
+  border-radius: 0;
+}
+
+.showroom-room .carousel img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  height: auto;
+  max-height: none;
+}
+
+.showroom-info .room-brand {
+  color: var(--pa-muted);
+}
+
+.product-title {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+#product_price {
+  font: 800 2rem/1 var(--pa-display);
+  margin: 1.25rem 0;
+}
+
+.buy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.description {
+  max-width: 62ch;
+}
+
+/* Empty cart: an empty room, plinth and all. */
+.empty-cart img {
+  display: block;
+  width: min(260px, 70%);
+  height: auto;
+  margin: 0 auto 1.5rem;
+  border: 10px solid var(--pa-ink);
+  border-radius: 18px;
+}
+
+/* Admin dashboard stat cards, in room colours */
+.stat-card {
+  border: 0;
+  border-radius: var(--pa-radius);
+  color: #fff;
+}
+.stat-card .card-footer {
+  background: rgb(0 0 0 / 14%);
+  border-top: 0;
+}
+.stat-ink { background: var(--pa-ink); }
+.stat-teal { background: #125658; }
+.stat-wine { background: #5e1a26; }
+.stat-olive { background: #5f6d2e; }
+.stat-butter { background: var(--pa-accent); color: var(--pa-ink); }
+
+@media (max-width: 1199.98px) {
+  .rooms {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991.98px) {
+  .lobby,
+  .desk {
+    grid-column: 1 / -1;
+  }
+  .desk-wide .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .showroom {
+    grid-template-columns: 1fr;
+  }
+  .showroom-room {
+    position: relative; /* anchor for the 360° button */
+    top: auto; /* drop the sticky offset, or the frame slides over the title */
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .building {
+    --slab: 8px;
+    border-radius: 16px;
+  }
+  .rooms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .room-tag {
+    grid-template-columns: 1fr;
+    padding: 0.7rem 0.75rem 0.8rem;
+  }
+  .room-name,
+  .room-price {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .lobby {
+    padding: 1.4rem 1.25rem;
+    gap: 1rem;
+  }
+  .lobby h1 {
+    font-size: 2.4rem;
+  }
+  .lobby p {
+    font-size: 1rem;
+    margin-bottom: 0.9rem;
+  }
+  .desk {
+    padding: 1rem;
+  }
+  .desk .filters {
+    gap: 0.6rem 0.75rem;
+  }
+  .desk .filter-label {
+    font-size: 0.78rem;
+    margin-bottom: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-view img {
+    transition: none;
+  }
+}

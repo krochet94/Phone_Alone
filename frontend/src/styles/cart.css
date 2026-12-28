@@ -1,0 +1,165 @@
+/* Cart and the checkout steps. */
+
+/* Cart */
+.cart-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 88px 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cart-item-image {
+  width: 72px;
+  height: 90px;
+  object-fit: cover;
+  background: var(--wall, var(--pa-panel));
+  border-radius: var(--pa-radius-sm);
+}
+
+.cart-item-name {
+  color: var(--pa-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cart-item-name:hover {
+  text-decoration: underline;
+}
+
+.cart-item-price {
+  margin: 0.25rem 0 0;
+  font-weight: 700;
+  color: var(--pa-brand);
+}
+
+#delete_cart_item {
+  color: var(--pa-danger);
+}
+
+/* Phones: image on the left, name above, quantity and remove on a row of their
+   own. Named areas keep the stepper out of the narrow image column, where it
+   used to spill under the remove button and hide "+" (QA F-003). */
+@media (max-width: 575.98px) {
+  .cart-item {
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "image info info"
+      "image qty remove";
+    column-gap: 0.75rem;
+    row-gap: 0.5rem;
+  }
+  .cart-item > .cart-item-image {
+    grid-area: image;
+    align-self: start;
+  }
+  .cart-item > .cart-item-info {
+    grid-area: info;
+  }
+  .cart-item > .stockCounter {
+    grid-area: qty;
+    justify-self: start;
+  }
+  .cart-item > #delete_cart_item {
+    grid-area: remove;
+  }
+  .cart-item-image {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+#order_summary {
+  position: sticky;
+  top: 5.5rem;
+}
+
+.summary-list {
+  margin: 1rem 0 1.25rem;
+}
+
+.summary-list > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+}
+
+.summary-list dt {
+  font-weight: 400;
+  color: var(--pa-muted);
+}
+
+.summary-list dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.summary-total {
+  border-top: 1px solid var(--pa-border);
+  margin-top: 0.4rem;
+  padding-top: 0.75rem !important;
+  font-size: 1.1rem;
+}
+
+.order-summary-values {
+  float: right;
+  font-weight: 700;
+}
+
+/* Checkout steps */
+.checkout-progress {
+  margin: 2rem auto 1rem;
+}
+
+.checkout-progress ol {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--pa-muted);
+}
+
+.step a {
+  color: var(--pa-brand);
+}
+
+.step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  background: #e2e8f0;
+  color: var(--pa-ink);
+}
+
+.step-done .step-number {
+  background: var(--pa-brand-soft);
+  color: var(--pa-brand-hover);
+}
+
+.step-current {
+  color: var(--pa-ink);
+}
+
+.step-current .step-number {
+  background: var(--pa-brand);
+  color: #fff;
+}
+

@@ -1,0 +1,195 @@
+/* Design tokens, Bootstrap overrides, keyboard focus, buttons and surfaces. */
+
+:root {
+  --pa-ink: #211a33;
+  --pa-text: #211a33;
+  --pa-muted: #5c5570;
+  --pa-bg: #ecebf2;
+  --pa-surface: #ffffff;
+  --pa-panel: #f6f5fa;
+  --pa-border: #cfcbdc;
+  --pa-brand: #211a33;
+  --pa-brand-hover: #3a3052;
+  --pa-brand-soft: #e4e0f0;
+  --pa-accent: #f0c24b;
+  --pa-link: #4a3aa8;
+  --pa-font: "Instrument Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --pa-display: "Gabarito Variable", var(--pa-font);
+  --pa-star: #f59e0b;
+  --pa-danger: #b91c1c;
+  --pa-radius: 12px;
+  --pa-radius-sm: 8px;
+  --pa-shadow: 0 1px 2px rgb(15 23 42 / 6%), 0 4px 16px rgb(15 23 42 / 6%);
+  --pa-shadow-hover: 0 2px 4px rgb(15 23 42 / 8%), 0 12px 28px rgb(15 23 42 / 12%);
+  --pa-focus: 0 0 0 3px rgb(74 58 168 / 40%);
+
+  /* Bootstrap 5.3 variables */
+  --bs-body-font-family: var(--pa-font);
+  --bs-body-color: var(--pa-text);
+  --bs-body-bg: var(--pa-bg);
+  --bs-primary: var(--pa-brand);
+  --bs-primary-rgb: 33, 26, 51;
+  --bs-link-color: var(--pa-link);
+  --bs-link-color-rgb: 74, 58, 168;
+  --bs-link-hover-color: var(--pa-ink);
+  --bs-link-hover-color-rgb: 33, 26, 51;
+  --bs-border-color: var(--pa-border);
+  --bs-border-radius: var(--pa-radius-sm);
+  --bs-secondary-color: var(--pa-muted);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+main:focus {
+  outline: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--pa-ink);
+  font-family: var(--pa-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.text-muted {
+  color: var(--pa-muted) !important;
+}
+
+/* Visible keyboard focus everywhere (mouse clicks stay clean). */
+:focus-visible {
+  outline: 3px solid var(--pa-link);
+  outline-offset: 2px;
+}
+
+.btn:focus-visible,
+.form-control:focus,
+.form-select:focus,
+.page-link:focus {
+  box-shadow: var(--pa-focus);
+  border-color: var(--pa-brand);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 1100;
+  padding: 0.5rem 1rem;
+  background: var(--pa-surface);
+  color: var(--pa-ink);
+  border-radius: var(--pa-radius-sm);
+  box-shadow: var(--pa-shadow);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Buttons */
+.btn {
+  border-radius: var(--pa-radius-sm);
+  font-weight: 600;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--pa-brand);
+  --bs-btn-border-color: var(--pa-brand);
+  --bs-btn-hover-bg: var(--pa-brand-hover);
+  --bs-btn-hover-border-color: var(--pa-brand-hover);
+  --bs-btn-active-bg: var(--pa-brand-hover);
+  --bs-btn-active-border-color: var(--pa-brand-hover);
+  --bs-btn-disabled-bg: #8f89a3;
+  --bs-btn-disabled-border-color: #8f89a3;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--pa-brand);
+  --bs-btn-border-color: var(--pa-brand);
+  --bs-btn-hover-bg: var(--pa-brand);
+  --bs-btn-hover-border-color: var(--pa-brand);
+  --bs-btn-active-bg: var(--pa-brand-hover);
+}
+
+.btn-link {
+  --bs-btn-color: var(--pa-brand);
+  --bs-btn-hover-color: var(--pa-brand-hover);
+  font-weight: 600;
+}
+
+/* Legacy button ids/classes used across the checkout, profile and admin pages */
+#login_button,
+#checkout_btn,
+#cart_btn,
+#review_btn,
+#edit_profile,
+#view_btn,
+.update-btn {
+  background-color: var(--pa-brand);
+  border-color: var(--pa-brand);
+  color: #fff;
+  font-weight: 600;
+}
+
+#login_button:hover,
+#checkout_btn:hover,
+#cart_btn:hover,
+#review_btn:hover,
+#edit_profile:hover,
+#view_btn:hover,
+.update-btn:hover {
+  background-color: var(--pa-brand-hover);
+  border-color: var(--pa-brand-hover);
+  color: #fff;
+}
+
+#login_button:disabled,
+#review_btn:disabled,
+#cart_btn:disabled {
+  background-color: #8f89a3;
+  border-color: #8f89a3;
+}
+
+/* Surfaces */
+.surface {
+  background: var(--pa-surface);
+  border: 1px solid var(--pa-border);
+  border-radius: var(--pa-radius);
+  padding: 1.25rem;
+}
+
+.page {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.page-title {
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+

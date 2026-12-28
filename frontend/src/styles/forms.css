@@ -1,0 +1,164 @@
+/* Forms (login, register, shipping, profile, admin), file inputs and avatars. */
+
+/* Forms (login, register, shipping, profile, admin) */
+.wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+}
+
+.wrapper form {
+  background: var(--pa-surface);
+  border: 1px solid var(--pa-border);
+  border-radius: var(--pa-radius);
+  padding: 2rem 2.25rem;
+  box-shadow: var(--pa-shadow) !important;
+}
+
+.wrapper form h1 {
+  font-size: 1.6rem;
+}
+
+.wrapper form .btn {
+  margin-top: 1.5rem;
+}
+
+/* Submit buttons on the form pages (login, register, shipping, payment...) */
+.wrapper form .btn:not(.btn-link):not(.btn-outline-primary) {
+  background-color: var(--pa-brand);
+  border-color: var(--pa-brand);
+  color: #fff;
+}
+
+.wrapper form .btn:not(.btn-link):not(.btn-outline-primary):hover {
+  background-color: var(--pa-brand-hover);
+  border-color: var(--pa-brand-hover);
+}
+
+.wrapper form .btn:disabled {
+  background-color: #8f89a3;
+  border-color: #8f89a3;
+}
+
+.wrapper form a {
+  font-size: 0.9rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+label,
+.form-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.form-control,
+.form-select {
+  border-radius: var(--pa-radius-sm);
+  background-color: #fff;
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+  background-color: #f1f5f9;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* File input (Bootstrap 4 custom-file, still used by the image forms) */
+.custom-file {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  height: calc(1.5em + 0.75rem + 2px);
+  margin-bottom: 0;
+}
+
+.custom-file-input {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: calc(1.5em + 0.75rem + 2px);
+  margin: 0;
+  overflow: hidden;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.custom-file-input:focus-visible ~ .custom-file-label {
+  box-shadow: var(--pa-focus);
+  border-color: var(--pa-brand);
+}
+
+.custom-file-label {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: calc(1.5em + 0.75rem + 2px);
+  padding: 0.375rem 0.75rem;
+  overflow: hidden;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--pa-text);
+  background-color: #fff;
+  border: 1px solid #ced4da;
+  border-radius: var(--pa-radius-sm);
+}
+
+.custom-file-label::after {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: 3;
+  display: block;
+  padding: 0.375rem 0.75rem;
+  line-height: 1.5;
+  color: var(--pa-text);
+  content: "Browse";
+  background-color: #e9ecef;
+  border-left: inherit;
+  border-radius: 0 var(--pa-radius-sm) var(--pa-radius-sm) 0;
+}
+
+/* Avatar / profile */
+.avatar {
+  display: inline-block;
+  margin-bottom: 0;
+  height: 3rem;
+  width: 3rem;
+  border-radius: 50%;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-profile {
+  height: 14rem;
+  width: 14rem;
+}
+
+.user-info h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--pa-muted);
+  margin-top: 1.5rem;
+}
+
+.user-info p {
+  font-size: 1.1rem;
+}
+
+.order-confirm p,
+.order-details p {
+  margin-left: 1.5rem;
+}
+

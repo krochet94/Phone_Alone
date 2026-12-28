@@ -1,0 +1,204 @@
+/* Rooms redesign, part 1: the catalog building and its rooms. */
+
+/* ------------------------------------------------------------------
+   Rooms redesign: "Every phone gets its own room."
+   The catalog is a building cut open: an ink frame (the slabs) holding
+   a lobby, a front desk with the filters, and one coloured room per phone.
+   Room colours come from each product (lib/room.js).
+   ------------------------------------------------------------------ */
+.building {
+  --slab: 12px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--slab);
+  padding: var(--slab);
+  background: var(--pa-ink);
+  border-radius: 20px;
+}
+
+.lobby,
+.desk,
+.floors-head,
+.floors-empty,
+.floors-loading,
+.floors-pages {
+  background: var(--pa-panel);
+  border-radius: 10px;
+}
+
+.lobby {
+  grid-column: span 7;
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.lobby h1 {
+  font-size: clamp(2.6rem, 5.6vw, 5.2rem);
+  font-weight: 800;
+  line-height: 0.93;
+  letter-spacing: -0.035em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.lobby p {
+  font-size: 1.125rem;
+  color: var(--pa-muted);
+  max-width: 42ch;
+  margin-bottom: 1.25rem;
+}
+
+.desk {
+  grid-column: span 5;
+  padding: 1.5rem;
+}
+
+.desk-wide {
+  grid-column: 1 / -1;
+}
+
+.desk .filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1rem;
+}
+
+.desk .filters > :first-child,
+.desk .filters > fieldset {
+  grid-column: 1 / -1;
+}
+
+.desk .filter-group {
+  margin: 0;
+}
+
+.desk-wide .filters {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.floors {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--slab);
+}
+
+.floors-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.9rem 1.25rem;
+}
+
+.floors-head h2 {
+  font-size: 1.4rem;
+}
+
+.floors-head h2:focus {
+  outline: none;
+}
+
+.floors-loading {
+  padding: 2rem;
+}
+
+.floors-pages {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 1rem 0;
+}
+
+.rooms {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--slab);
+  margin: 0;
+}
+
+.room {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--wall);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.room-view {
+  overflow: hidden;
+}
+
+.room-view img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.room:hover .room-view img,
+.room:focus-within .room-view img {
+  transform: scale(1.03);
+}
+
+.room-tag {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
+  padding: 0.9rem 1rem 1rem;
+  background: var(--floor);
+  color: var(--on-floor);
+}
+
+.room-brand {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.room-tag .room-brand {
+  color: inherit;
+}
+
+.room-name {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.room-name a {
+  color: var(--on-floor);
+  text-decoration: none;
+}
+
+.room-name a:focus-visible {
+  outline: none;
+}
+
+.room-name a:focus-visible::after {
+  outline: 4px solid var(--pa-accent);
+  outline-offset: -4px;
+  border-radius: 10px;
+}
+
+.room-price {
+  margin: 0;
+  font: 700 1.15rem/1.2 var(--pa-display);
+}
+
+.room-tag .ratings {
+  grid-column: 1 / -1;
+  margin-top: 0.25rem;
+  color: inherit;
+}
+

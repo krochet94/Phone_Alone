@@ -1,0 +1,82 @@
+/* Pagination, loader, footer and the admin page frame. */
+
+/* Pagination */
+.pagination {
+  --bs-pagination-color: var(--pa-brand);
+  --bs-pagination-hover-color: var(--pa-brand-hover);
+  --bs-pagination-active-bg: var(--pa-brand);
+  --bs-pagination-active-border-color: var(--pa-brand);
+  --bs-pagination-focus-box-shadow: var(--pa-focus);
+}
+
+/* Loader */
+.loader {
+  display: block;
+  margin: 4rem auto;
+  width: 56px;
+  height: 56px;
+}
+
+.loader::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 4px;
+  border-radius: 50%;
+  border: 5px solid var(--pa-brand);
+  border-color: var(--pa-brand) transparent;
+  animation: pa-spin 1s linear infinite;
+}
+
+@keyframes pa-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader::after {
+    animation-duration: 3s;
+  }
+  .product-card {
+    transition: none;
+  }
+  .product-card:hover,
+  .product-card:focus-within {
+    transform: none;
+  }
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 4rem;
+  padding: 1.5rem 0;
+  background: var(--pa-ink);
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.site-footer a {
+  color: var(--pa-accent);
+}
+
+/* Admin */
+.card-font-size {
+  font-size: 1.5rem;
+}
+
+.stat-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.stat-link:hover {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.table {
+  --bs-table-bg: var(--pa-surface);
+}
+

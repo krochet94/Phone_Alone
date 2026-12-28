@@ -1,0 +1,86 @@
+/* Product page details and the quantity stepper. */
+
+/* Product details */
+.product-title {
+  font-size: 1.75rem;
+}
+
+#product_id {
+  color: var(--pa-muted);
+  font-size: 0.85rem;
+}
+
+#product_price {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--pa-ink);
+}
+
+#product_seller {
+  color: var(--pa-muted);
+  font-size: 0.9rem;
+}
+
+#stock_status {
+  font-weight: 700;
+  margin-left: 0.3rem;
+}
+
+.redColor {
+  color: var(--pa-danger);
+}
+
+.greenColor {
+  color: #1f6b45;
+}
+
+.carousel {
+  background: #f1f5f9;
+  border-radius: var(--pa-radius);
+  overflow: hidden;
+}
+
+.carousel img {
+  object-fit: contain;
+  max-height: 460px;
+}
+
+.review-card .review_user {
+  margin: 0.4rem 0;
+}
+
+.review_user {
+  font-size: 0.85rem;
+  color: var(--pa-muted);
+}
+
+/* Quantity stepper */
+.stockCounter {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--pa-border);
+  border-radius: var(--pa-radius-sm);
+  background: var(--pa-surface);
+  overflow: hidden;
+}
+
+.stockCounter .btn {
+  border: 0;
+  border-radius: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.15rem;
+  color: var(--pa-ink);
+  background: #f1f5f9;
+}
+
+.stockCounter .btn:hover:not(:disabled) {
+  background: var(--pa-brand-soft);
+}
+
+.stockCounter .count {
+  min-width: 2.75rem;
+  text-align: center;
+  font-weight: 700;
+}
+
