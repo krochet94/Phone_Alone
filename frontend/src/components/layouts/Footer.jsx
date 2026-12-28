@@ -7,7 +7,7 @@ const Footer = () => (
         &copy; {new Date().getFullYear()} PhoneAlone. A portfolio demo store; no real orders ship.
         <br />
         Brand and model names belong to their owners. The phone pictures are illustrations, not
-        product photos, and this store is not affiliated with any brand.
+        product photos, specs and prices are approximate, and this store is not affiliated with any brand.
       </p>
       <p className="mb-0">
         <a href="https://github.com/krochet94/Phone_Alone" target="_blank" rel="noreferrer">

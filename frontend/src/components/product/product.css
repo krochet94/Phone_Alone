@@ -1,0 +1,44 @@
+.spec-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.75rem;
+}
+.spec-group {
+  background: var(--pa-surface);
+  border: 1px solid var(--pa-border);
+  border-radius: var(--pa-radius);
+  padding: 0.85rem 1rem;
+}
+.spec-group-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pa-muted);
+  margin-bottom: 0.5rem;
+}
+.spec-group dl { margin: 0; }
+.spec-group dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.2rem 0; }
+.spec-group dt { font-weight: 500; color: var(--pa-muted); }
+.spec-group dd { margin: 0; font-weight: 600; text-align: right; }
+
+.rating-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  align-items: center;
+  margin-top: 3rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--pa-surface);
+  border-radius: var(--pa-radius);
+  box-shadow: var(--pa-shadow);
+}
+.rating-big { display: block; font-size: 2.75rem; font-weight: 800; line-height: 1; }
+.rating-bars { flex: 1; min-width: 14rem; max-width: 28rem; }
+.rating-bars li { display: grid; grid-template-columns: 3.5rem 1fr 2rem; gap: 0.6rem; align-items: center; font-size: 0.85rem; }
+.rating-bar { height: 0.5rem; border-radius: 999px; background: var(--pa-panel); overflow: hidden; }
+.rating-bar > span { display: block; height: 100%; background: var(--pa-accent); }
+.rating-bar-count { text-align: right; color: var(--pa-muted); }
+
+.rooms-related { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 991.98px) { .rooms-related { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

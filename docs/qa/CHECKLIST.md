@@ -293,3 +293,16 @@ Expect: step 1 opens `/find` with "Question 1 of 4" and Next disabled until a ch
 2. Drag the phone sideways; then Tab to it and press the arrow keys; use the ‹ › buttons.
 3. Open a phone added in the admin (no seeded picture); try on a phone-size window.
 Expect: step 1 a dialog "<name> in 360°" opens; the strip loads only now (Network tab: `/images/spin/<id>.webp`). Step 2 the phone turns smoothly in 30° steps and wraps round after 12 frames, keys and buttons too; the page does not scroll while dragging sideways. Step 3 no "360° view" button for admin-added phones; on a phone the button still sits on the picture.
+
+### 9.10 Catalog sort, presets, badges · agent
+1. On `/`, reload with the Network tab throttled ("Slow 4G").
+2. Use "Sort by": "Price: low to high", then "Top rated".
+3. Click the quick filters one by one: "Under $300", "Big battery", "Foldables", "Top rated", "256 GB+"; click the active one again.
+4. In the sidebar set "Minimum battery" 6,000 mAh+, then tick "Foldables and flips only".
+Expect: step 1 grey placeholder cards in the grid shape while loading (no spinner). Step 2 the order changes (cheapest first; then highest rating first). Step 3 one chip is dark at a time and the sidebar shows the same filter (price slider $1–$300, battery 5,500 mAh+, foldables ticked, 4+ stars, 256 GB+); Foldables shows only the Z Fold7, Z Flip7 and razr; clicking the active chip clears it. Step 4 "No phones match these filters." with "Clear filters". Cards show badges top left where they apply: "Only N left" (stock 1–5), "Out of stock", "Top rated" (4.6+ with 2+ reviews), "Foldable".
+
+### 9.11 Product page specs, ratings, related · agent
+1. Open `/product/google-pixel-9a`.
+2. Scroll down past the description.
+3. Click "Add to Cart", then the toast's "View cart"; look at the cart thumbnails.
+Expect: step 1 specs in cards: Performance, Display, Camera, Battery, Build and software, with "Specs are approximate." below; a phone added in the admin without battery/charging shows no empty Battery card. Step 2 a rating summary (big score and 5→1 star bars that match the reviews listed), the reviews, then "You might also like" with up to 4 phones (same brand first, then similar price), never the phone itself. Step 3 the toast reads "<name> added to your cart" and "View cart" opens `/cart`; cart thumbnails sit on the phone's room colour. The footer says specs and prices are approximate.

@@ -631,7 +631,7 @@ h6 {
   width: 72px;
   height: 90px;
   object-fit: cover;
-  background: var(--pa-panel);
+  background: var(--wall, var(--pa-panel));
   border-radius: var(--pa-radius-sm);
 }
 
@@ -1327,42 +1327,6 @@ input[type="number"] {
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
-}
-
-.spec-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  margin: 0;
-  background: var(--pa-border);
-  border: 1px solid var(--pa-border);
-  border-radius: var(--pa-radius);
-  overflow: hidden;
-}
-
-.spec-grid > div {
-  display: grid;
-  grid-template-columns: 1.75rem 1fr;
-  gap: 0 0.5rem;
-  padding: 0.85rem 1rem;
-  background: var(--pa-surface);
-}
-
-.spec-grid svg {
-  grid-row: span 2;
-  margin-top: 0.2rem;
-  color: var(--pa-muted);
-}
-
-.spec-grid dt {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--pa-muted);
-}
-
-.spec-grid dd {
-  margin: 0;
-  font-weight: 600;
 }
 
 .description {

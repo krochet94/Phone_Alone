@@ -7,6 +7,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import QuantityStepper from "../layouts/QuantityStepper";
 import { formatPrice, plural } from "../../lib/format";
+import { roomStyle } from "../../lib/room";
 
 const Cart = () => {
   const dispatch = useDispatch();
@@ -63,7 +64,7 @@ const Cart = () => {
                 <ul className="list-unstyled cart-list">
                   {cartItems.map((item) => (
                     <li className="cart-item surface" key={item.product}>
-                      <img src={item.image} alt={item.name} className="cart-item-image" />
+                      <img src={item.image} alt="" className="cart-item-image" style={roomStyle(item)} />
                       <div className="cart-item-info">
                         <Link to={`/product/${item.product}`} className="cart-item-name">
                           {item.name}
