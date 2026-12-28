@@ -1,6 +1,6 @@
 # Status: Phone_Alone (updated 2026-12-28, admin redesign done)
 
-Prod = `d7308e2` (https://phonealone.web.app, last deploy: hosting). `revamp` is ahead with unpushed admin-redesign commits (phase 1 `02e3853`, phase 2 `5597244`, phase 3 `06d9d7f`, phase 4 `8a147b2`, phase 5 `2c1a5d8`, QA + STATUS). Demo logins are public: shopper `demo@phonealone.test`, read-only admin `demo-admin` (DEMO_ADMIN_UID), both `demo12345`; one-click demo buttons live (`VITE_DEMO_PASSWORD` in `frontend/.env.production.local`). PhoneAlone is Carl's main employer showcase: lean rich and polished.
+Prod = `44eb45f` (https://phonealone.web.app, deployed 2026-12-28: hosting + functions + rules; `main` = `revamp`). Admin redesign phases 1–5 are live. Demo logins are public: shopper `demo@phonealone.test`, read-only admin `demo-admin` (DEMO_ADMIN_UID), both `demo12345`; one-click demo buttons live (`VITE_DEMO_PASSWORD` in `frontend/.env.production.local`). PhoneAlone is Carl's main employer showcase: lean rich and polished.
 
 ## Done recently
 - Revamp P1–P7 (24-phone rooms catalog, lived-in demo data, wishlist, compare, quiz, 360, admin dashboard, demo chip/tour): see git log up to `05d3101`.
@@ -27,10 +27,10 @@ Prod = `d7308e2` (https://phonealone.web.app, last deploy: hosting). `revamp` is
 - Tests: API 64/64 (unchanged), frontend 138/138, lint + build clean. QA 9.19 / Q15, 9.20 / Q16, 9.21 / Q17, 9.22 / Q18, 9.23 / Q19.
 
 ## In progress
-- Nothing. Admin redesign (5 phases) is done on `revamp`, unpushed.
+- Nothing. Admin redesign (5 phases) is pushed and deployed.
 
 ## Next up
-1. Ask Carl what's next: push/deploy the admin redesign, or his next live-site issue (one at a time; short numbered replies with time estimates).
+1. Ask Carl for his next live-site issue (one at a time; short numbered replies with time estimates).
 2. Codex: QA queue Q7–Q19.
 3. Carl: update the portfolio's demo-login entry to `demo12345` and mention the admin demo.
 
