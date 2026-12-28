@@ -39,6 +39,25 @@ Design decisions worth calling out:
 - **Locked-down rules.** Firestore rules deny all client access; every read and write goes through the API, which validates input and enforces the `admin` role. Storage allows public reads of images only.
 - **Cost guardrails.** The function is capped at 3 instances and 256 MiB. The catalog is small, so search and range filters run in memory rather than needing composite indexes.
 
+## For engineers: a 10-minute code tour
+
+Start with these files, in this order:
+
+1. `functions/src/routes/orders.js`: checkout. `priceCart` prices the cart from Firestore, `processPayment` opens the PaymentIntent, and `createOrder` re-prices, checks the paid amount and takes the stock in one transaction.
+2. `functions/src/middleware/auth.js`: ID-token check, roles, `customerOnly` (admins browse view-only) and the read-only demo admin.
+3. `functions/src/lib/pricing.js` and `frontend/src/lib/orderPrices.js`: the same price rules on both sides. The server's numbers are the ones that count.
+4. `frontend/src/features/quiz/score.js`: "Find my phone" ranking, a pure function with its own tests.
+5. `frontend/src/components/admin/productTable.js` + `ProductList.jsx` + `AdminTable.jsx`: how an admin screen is built. The rules (search, filter, sort) live in plain functions, the screen stays thin, and one shared table serves Products, Orders and Users.
+
+How the code is kept tidy:
+
+- **Rules apart from screens.** Pricing, filtering, sorting, quiz scoring and order status steps are plain functions with unit tests. Components call them.
+- **One folder per feature** under `frontend/src/features/` (compare, wishlist, quiz, spin, demo). Features never import from each other.
+- **Small units.** No source file over 300 lines and no function over 100 (checked with ESLint's `max-lines`, `max-lines-per-function` and `complexity` rules during the 2026 clean-up). Styles are split by area in `frontend/src/styles/`.
+- **Every screen has a test** of its main action, plus a refused save where it saves. Each one also gets an axe accessibility scan.
+- **Failures are never silent.** API errors reach the shopper as a toast in plain words (`lib/api.js` `errorMessage`), and forms keep what was typed.
+- **Hand-tested too.** `docs/qa/` holds a manual checklist and reports from a second tester (Codex) for each change.
+
 ## Run it locally
 
 Requirements: Node 24 (22.22+ works), Java 21+ (for the Firestore and Storage emulators). `firebase-tools` stays on 15.x for now: 16 needs Java 25 for the emulators.
@@ -72,7 +91,8 @@ npm run lint
 
 The frontend suite covers:
 - the catalog: cards, API-driven brand filter, rating filter, search, empty state
-- the cart: quantities, totals, removal, the sign-in redirect
+- the cart and checkout: quantities, totals, removal, the sign-in redirect, Confirm order and the price preview
+- registration, profile and admin user forms, including refused saves
 - login with Firebase Auth mocked, the error messages and the route guards
 - the shipping form, the header and search, and the axios auth interceptor
 - an automated accessibility scan (axe-core) of every page it renders
@@ -157,7 +177,8 @@ The login page shows "Shopper demo" and "Admin demo" buttons when the web build 
 frontend/            React app (Vite)
   src/features/      one folder per feature: compare, wishlist, quiz, spin (360°), demo
   src/components/    pages and shared UI (catalog, product, cart, order, user, admin, layouts)
-  src/lib/           Firebase client, axios auth interceptor, specs, catalog summary, formatting
+  src/lib/           Firebase client, axios auth interceptor, specs, catalog summary, price preview, formatting
+  src/styles/        theme split by area (imported in order by src/App.css)
   src/test/          Vitest + Testing Library + axe suites
 functions/           Cloud Function `api`
   src/routes/        products, users, orders + payments
