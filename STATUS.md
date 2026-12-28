@@ -27,11 +27,11 @@ Prod = `44eb45f` (https://phonealone.web.app, deployed 2026-12-28: hosting + fun
 - Tests: API 64/64 (unchanged), frontend 138/138, lint + build clean. QA 9.19 / Q15, 9.20 / Q16, 9.21 / Q17, 9.22 / Q18, 9.23 / Q19.
 
 ## In progress
-- Nothing. Admin redesign (5 phases) is pushed and deployed.
+- Full QA run by Claude (Carl's ask, Codex usage is full): queue Q7–Q19, not started. Setup on spare ports (PhilOnce holds 8080/9099/5173): relay note `relay-2026-12-28-phonealone-qa-run.md` in the side-session notes folder. `f9e740a` adds `VITE_AUTH_EMULATOR_URL` for that.
 
 ## Next up
 1. Ask Carl for his next live-site issue (one at a time; short numbered replies with time estimates).
-2. Codex: QA queue Q7–Q19.
+2. Claude runs QA queue Q7–Q19 (see In progress), then fixes findings.
 3. Carl: update the portfolio's demo-login entry to `demo12345` and mention the admin demo.
 
 ## Possible follow-ups (not started)
