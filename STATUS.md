@@ -1,6 +1,6 @@
-# Status: Phone_Alone (updated 2026-12-28, admin redesign phase 4)
+# Status: Phone_Alone (updated 2026-12-28, admin redesign done)
 
-Prod = `d7308e2` (https://phonealone.web.app, last deploy: hosting). `revamp` is ahead with unpushed admin-redesign commits (phase 1 `02e3853`, phase 2 `5597244`, phase 3 `06d9d7f`, phase 4 `8a147b2`, QA + STATUS). Demo logins are public: shopper `demo@phonealone.test`, read-only admin `demo-admin` (DEMO_ADMIN_UID), both `demo12345`; one-click demo buttons live (`VITE_DEMO_PASSWORD` in `frontend/.env.production.local`). PhoneAlone is Carl's main employer showcase: lean rich and polished.
+Prod = `d7308e2` (https://phonealone.web.app, last deploy: hosting). `revamp` is ahead with unpushed admin-redesign commits (phase 1 `02e3853`, phase 2 `5597244`, phase 3 `06d9d7f`, phase 4 `8a147b2`, phase 5 `2c1a5d8`, QA + STATUS). Demo logins are public: shopper `demo@phonealone.test`, read-only admin `demo-admin` (DEMO_ADMIN_UID), both `demo12345`; one-click demo buttons live (`VITE_DEMO_PASSWORD` in `frontend/.env.production.local`). PhoneAlone is Carl's main employer showcase: lean rich and polished.
 
 ## Done recently
 - Revamp P1–P7 (24-phone rooms catalog, lived-in demo data, wishlist, compare, quiz, 360, admin dashboard, demo chip/tour): see git log up to `05d3101`.
@@ -18,25 +18,30 @@ Prod = `d7308e2` (https://phonealone.web.app, last deploy: hosting). `revamp` is
 - `5597244` admin redesign phase 2: Blender clay icons (`design/blender/admin_icons.py`, ~1 min on the GPU, `-- <key>` for one) as 9-frame strips in `public/images/admin/` (frame 0 idle, 1-8 hover loop, 55 KB total); `admin/ClayIcon.jsx` used by `Sidebar` and the New product button; reduced motion = idle frame.
 - `06d9d7f` admin redesign phase 3: All Products table (`ProductList` + `ProductToolbar` + `ProductRow`, rules in `admin/productTable.js`, styles `productTable.css`): room-coloured picture, name+brand, price, stock bar (red + Low/Out via `lowStock`), rating, review count; search, brand, sort, low-stock switch; Edit / View in store / Reviews / Delete (`useConfirm`, reloads list). No own fetch (AdminLayout loads once). `ProductReviews` reads `?product=<id>` and loads it. Not eyeballed in a browser yet (Q17).
 - `8a147b2` admin redesign phase 4: reviews feed. API `GET /admin/reviews` (adminOnly, one product read, `reviewFeed` in `lib/reviews.js`, demo reviews flagged). Reviews now have `createdAt` (PUT /review; sample + demo reviews get past dates, demo reset compares without dates). Page `ProductReviews` + `ReviewToolbar` (phone picker synced with `?product=`, search, sort) + `StarFilter` (average, 5-1 star bars that filter) + `ReviewCard`; rules in `admin/reviewFeed.js`, styles `reviewFeed.css`. Delete via `useConfirm`, then reloads feed + admin products (ratings, badge). Not eyeballed in a browser (Q18).
-- Tests: API 64/64, frontend 129/129, lint + build clean. QA 9.19 / Q15, 9.20 / Q16, 9.21 / Q17, 9.22 / Q18.
+- `2c1a5d8` admin redesign phase 5 (no API change):
+  - Orders: `OrderList` + `OrderToolbar` (status chips with counts, search, sort) + `OrderRow` (order #, customer, date, items, amount, `StatusChip`); shared `AdminTable` + `adminTable.css` (rows stack into labelled cards below 768px). Rules `orderTable.js`, `orderStatus.js`.
+  - `ProcessOrder`: `StatusStepper` (dates from createdAt/shippedAt/deliveredAt), `OrderSummary`, "Mark as" forward-only buttons; reloads admin orders (badges). Styles `processOrder.css`.
+  - Users: `UsersList` + `UserRow` (avatar, role chip incl. demo labels, join date, search, role filter, sort); rules `userTable.js`.
+  - `ProductForm` shared by `NewProduct` / `UpdateProduct` (reuses `SpecFields`; values in `productFormValues.js`); lists reload after save. UpdateProduct 69 lines.
+  - Not eyeballed in a browser (Q19). All Products still uses its own table markup (could move onto `AdminTable`).
+- Tests: API 64/64 (unchanged), frontend 138/138, lint + build clean. QA 9.19 / Q15, 9.20 / Q16, 9.21 / Q17, 9.22 / Q18, 9.23 / Q19.
 
 ## In progress
-- Admin redesign, plan approved by Carl (each phase: tests incl. axe, lint, build, QA check + queue line, commit; no push/deploy unasked). Carl wants a senior-web-designer finish and Blender art.
-  - Phase 5 (next, ~1 h, ask Carl first): Orders (status chips, filter, customer/date, fix phone overflow), ProcessOrder status stepper, Users (avatar, role chip, search), shared New/Update product form (UpdateProduct under 300 lines).
+- Nothing. Admin redesign (5 phases) is done on `revamp`, unpushed.
 
 ## Next up
-1. Ask Carl, then admin redesign phase 5; afterwards ask Carl for his next live-site issue (one at a time; short numbered replies with time estimates).
-2. Codex: QA queue Q7–Q18.
+1. Ask Carl what's next: push/deploy the admin redesign, or his next live-site issue (one at a time; short numbered replies with time estimates).
+2. Codex: QA queue Q7–Q19.
 3. Carl: update the portfolio's demo-login entry to `demo12345` and mention the admin demo.
 
 ## Possible follow-ups (not started)
-- `App.css` ~1,460 lines (pre-existing, over the 300 rule): split by area. `UpdateProduct.jsx` ~265 lines.
+- `App.css` ~1,460 lines (pre-existing, over the 300 rule): split by area. 
 - Admin can still reach `/me/update` and `/password/update` (not linked; kept for the real admin).
 - Wishlist route has no per-user rate limit beyond the global one.
 - At 375px the header's Dashboard button is cut off on the right (pre-existing).
 
 ## QA
-- No open findings. Queue todo: Q7–Q18 (Q13 = 9.14–9.17 post-launch fixes, Q14 = 9.18 cache headers on live). Owner-only: 3.7, 6.4, 7.3, 7.4, 8.3.
+- No open findings. Queue todo: Q7–Q19 (Q13 = 9.14–9.17 post-launch fixes, Q14 = 9.18 cache headers on live). Owner-only: 3.7, 6.4, 7.3, 7.4, 8.3.
 
 ## Blockers / waiting on owner
 - Stripe test keys. Rotate the leaked MongoDB Atlas user and PayPal sandbox secret (still in public git history; most urgent). History rewrite: Carl's call.
