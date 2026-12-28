@@ -344,3 +344,7 @@ Expect: step 1 lands on `/dashboard`. Step 2 header shows a "Dashboard" button, 
 ### 9.17 Admin tokens refused on shopper API · agent
 1. Signed in as `admin1`, in the DevTools console run `fetch("/api/v1/orders/me", {headers: {Authorization: "Bearer " + await firebase.auth().currentUser.getIdToken()}})` (or replay any shopper request from the Network tab with the admin token): `/orders/me`, `/me/wishlist`, `PUT /review`, `POST /order/new`.
 Expect: each answers 403 "Admin accounts browse the store view-only". The same requests with the demo shopper token still work. (Covered by `functions/test/customerOnly.test.js`.)
+
+### 9.18 Fresh page after a deploy · quick
+1. `curl -sI https://phonealone.web.app/` and `curl -sI https://phonealone.web.app/product/google-pixel-9a`; then the same for one `/assets/index-*.js` file named in the page.
+Expect: the pages answer `Cache-Control: no-cache`; the hashed asset answers `public, max-age=31536000, immutable`; `/api/v1/products` keeps its own API header. After a deploy a normal reload shows the new build.
