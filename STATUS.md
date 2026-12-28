@@ -42,7 +42,8 @@ Prod = `44eb45f` (https://phonealone.web.app, deployed 2026-12-28: hosting + fun
 1. Codex: Q23.
 2. Carl: rotate the leaked MongoDB Atlas user and PayPal sandbox secret (most urgent).
 3. Carl: portfolio demo-login entry → `demo12345` + mention the admin demo.
-4. Carl: owner checks 6.4 (look), 7.3 (live admin), 8.3 (live demo account); Stripe test keys for 3.7.
+4. Carl: real-admin stock save on live (7.3 rest); Stripe test keys for 3.7. Claude ran 6.4, 8.3, 7.3 demo part, 7.4 logs on live 2026-12-29: all pass (`docs/qa/reports/QA-2026-12-29-claude-live-owner.md`).
+5. Maybe: friendlier "payments off" text on `/payment` for visitors (now shows the env var names); hero says "check out with Stripe".
 
 ## Possible follow-ups (not started)
 - `App.css` ~1,460 lines (pre-existing, over the 300 rule): split by area. 
@@ -50,7 +51,7 @@ Prod = `44eb45f` (https://phonealone.web.app, deployed 2026-12-28: hosting + fun
 - Wishlist route has no per-user rate limit beyond the global one.
 
 ## QA
-- Open: none. F-010 fixed (Q23 re-test). F-007, F-008, F-009, F-011 verified. Owner-only: 3.7, 6.4, 7.3, 8.3 (7.4 log part seen).
+- Open: none. F-010 fixed (Q23 re-test). F-007, F-008, F-009, F-011 verified. Owner-only left: 3.7, 7.3 real-admin save.
 
 ## Blockers / waiting on owner
 - Stripe test keys. Rotate the leaked MongoDB Atlas user and PayPal sandbox secret (still in public git history; most urgent). History rewrite: Carl's call.
