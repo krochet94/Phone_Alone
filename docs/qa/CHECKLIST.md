@@ -116,7 +116,13 @@ Where: `/order/confirm` → "Proceed to Payment"
 Expect: "Payments are not configured" page. No card form. (A real Stripe test payment is a `human` check: 3.7.)
 
 ### 3.7 Real Stripe test payment · human
-Blocked: needs Stripe test keys from the owner (README → Run it locally).
+Where: live site, `/payment` · Needs: demo shopper sign-in (Stripe test keys are on prod since 2026-12-29; the emulators have none, so 3.6 still applies there)
+1. Add a phone, check out, pay with card `4242 4242 4242 4242`, any future date, any CVC.
+Expect: order success page, the order in `/orders/me` as Processing, stock down by the quantity, the payment in the Stripe test dashboard. The demo reset deletes the order after 24 hours and gives the stock back.
+
+### 3.8 Live payments flag · quick
+Where: `curl -s https://phonealone.web.app/api/health`
+Expect: `"payments":true`.
 
 ## 4. Accounts
 

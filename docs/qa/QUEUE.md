@@ -33,13 +33,15 @@ Status: `todo` · `running` · `done → reports/…` · `blocked: <why>`
 - [done → reports/QA-2026-12-28-q22-fixes-order.md] Q22 · re-test F-011 (9.21 step 5 at 375, 768, 1024, 1280 px) and F-007 (1.4), then 9.23 step 2 writable branch: run `npm run qa:order`, open the printed `qa-test-…` order, "Mark as Shipped" as the demo admin (403), then as `admin@phonealone.test` (stepper moves, Processing badge drops by one) · built in da0feea, 6ec8fdd · toolbar wraps by its own width; QA order script.
 - [done → reports/QA-2026-12-28-q23-admin-icons.md] Q23 · re-test F-010 (9.20: each `/images/admin/*.webp` under 10 KB, icons look the same) · built in 7d76629 · admin icon strips at WebP quality 80.
 
+- [todo] Q24 · 3.8 on the live site (read-only `curl`), then 3.6 on the emulators (still the payments-off page there: no local keys) · built in config only, deployed 2026-12-29 (no code commit) · Stripe test keys on prod: restricted secret (PaymentIntents write) + publishable key. Never pay on the live site: that is 3.7 (owner).
+
 ## Blocked (needs the owner first)
 
-- [blocked: needs Stripe test keys] 3.7 real Stripe test payment
+- none
 
 ## Owner only (`human`)
 
-- 3.7 Stripe test payment once keys are in `functions/.secret.local` and `frontend/.env.development.local`
+- 3.7 Stripe test payment on the live site (keys on prod since 2026-12-29)
 - 6.4 overall look on desktop and phone (now the rooms design)
 - 7.3 admin on the live site · 7.4 kill switch wired to the budget
 - 8.3 demo account on the live site (after Carl deploys it)

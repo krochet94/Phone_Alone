@@ -1,6 +1,6 @@
 # Status: Phone_Alone (updated 2026-12-29)
 
-Live: https://phonealone.web.app. Hosting = `b136cd4`, functions + rules = `44eb45f` (no API change since). `main` = `revamp` = `origin/main` = `origin/revamp` (latest docs commit 7aa6dd8). Demo logins are public: shopper `demo@phonealone.test`, read-only admin `demo-admin@phonealone.test`, both `demo12345`, plus one-click buttons (`VITE_DEMO_PASSWORD` in `frontend/.env.production.local`). PhoneAlone is Carl's main employer showcase: lean rich and polished.
+Live: https://phonealone.web.app. Hosting + `api` redeployed 2026-12-29 from `74188a8` with Stripe test keys (checkout ON, `/api/health` → `payments:true`); rules = `44eb45f`. `main` = `revamp` = `origin/main` = `origin/revamp` (latest docs commit 7aa6dd8). Demo logins are public: shopper `demo@phonealone.test`, read-only admin `demo-admin@phonealone.test`, both `demo12345`, plus one-click buttons (`VITE_DEMO_PASSWORD` in `frontend/.env.production.local`). PhoneAlone is Carl's main employer showcase: lean rich and polished.
 
 ## Done recently
 - Revamp P1–P7 and admin redesign phases 1–5 (rooms catalog, demo data, wishlist, compare, quiz, 360, admin layout/menu/clay icons, products table, reviews feed, orders/stepper/users, shared product form): git log up to `2c1a5d8`.
@@ -10,12 +10,15 @@ Live: https://phonealone.web.app. Hosting = `b136cd4`, functions + rules = `44eb
 - Carl (2026-12-29): leaked MongoDB Atlas user + cluster and PayPal sandbox app/accounts deleted; portfolio entry updated (demo12345, admin demo). No history rewrite needed.
 - Frontend 139/139 (axe incl.), API 64/64, lint + build clean.
 
+- 2026-12-29: Stripe test checkout ON in prod. Secret `STRIPE_SECRET_KEY` v2 = restricted `rk_test_` key `phonealone-api` (Payment Intents: Write only; v1 = old placeholder). `pk_test_…Cd4C` in `frontend/.env.production.local` (git-ignored). No code change; QA 3.7 rewritten, 3.8 added, Q24 queued.
+
 ## In progress
 - Nothing. Working tree clean.
 
 ## Next up
-1. Maybe (asked Carl, no answer yet): friendlier "payments off" text on `/payment` (it shows env var names to visitors); hero says "check out with Stripe" while checkout is off. Then `--only hosting` deploy.
-2. Carl: real-admin stock save on the live site (rest of 7.3); Stripe test keys for 3.7.
+1. Carl: live test payment (3.7: card 4242 4242 4242 4242 as demo shopper); real-admin stock save (rest of 7.3).
+2. Optional: `firebase functions:secrets:destroy STRIPE_SECRET_KEY@1 --project prod` (placeholder). Optional: rename the 2022 full-access `sk_test_…7T5L` key in Stripe or roll it (unused by PhoneAlone).
+3. Optional: `/payment` payments-off text still shows env var names (only seen on emulators/no-key builds now).
 
 ## Possible follow-ups (not started)
 - `App.css` ~1,460 lines (pre-existing, over the 300 rule): split by area.
@@ -26,16 +29,16 @@ Live: https://phonealone.web.app. Hosting = `b136cd4`, functions + rules = `44eb
 
 ## QA
 - Findings: none open. F-007 to F-011 all verified (Q23 `29dd3bb`).
-- Queue `todo`: none. Owner-only left: 3.7 (Stripe), 7.3 real-admin save.
+- Queue `todo`: Q24 (3.8 live flag, 3.6 emulators). Owner-only left: 3.7 (live Stripe payment), 7.3 real-admin save.
 - Writable-admin checks: seeded local `admin@phonealone.test` / `admin12345` (emulators only, Carl allowed it for Codex); delete only QA-TEST records the tester made.
 
 ## Blockers / waiting on owner
-- Stripe test keys.
 - `firebase-tools` 16 needs Java 25 (CI + local) first; stay on 15.x.
 
 ## Decisions to remember
 - Admins browse the storefront view-only: no cart, wishlist, reviews, checkout or shopper pages (UI and API). Compare stays (local only).
 - Demo lock stays: profile changes 403, demo reviews hidden and uncounted, hourly reset; demo admin writes 403 in `authenticate`. Demo checklist ticks are per role (Carl).
+- Stripe keys: Claude never handles secret keys; Carl sets them via `firebase functions:secrets:set`. Never put `sk_`/`rk_` keys in `VITE_*` files (Carl once pasted the rk key there; caught before build).
 - Remove the portfolio demo-login entry, the one-click demo buttons and `VITE_DEMO_PASSWORD` before Stripe goes live.
 - All-Firebase on Blaze; deploy with `--project prod` (`--only hosting` for frontend only); tests/emulators pin `demo-phone-alone`. Cost guards stay: rate limits, maxInstances 3, $10 kill switch. Never create prod accounts with passwords Claude picks; Claude never types passwords on the live site (one-click demo buttons are fine).
 - Spare emulator ports when others are taken: temp copy of `firebase.json` with auth 19099, firestore 18080 (websocketPort 19151), storage 19199, hub 14400, logging 14500, ui off; `firebase emulators:exec --config <copy>`, then delete the copy. Stop only emulators you started.
