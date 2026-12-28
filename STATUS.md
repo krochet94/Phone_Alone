@@ -16,7 +16,7 @@ Live: https://phonealone.web.app. Hosting + `api` redeployed 2026-12-29 from `74
 - Nothing. Working tree clean.
 
 ## Next up
-1. F-012 (live checkout 400: Stripe API 2026-12-16 refuses `payment_method_types`) fixed in `7c081ef` (`allowed_payment_method_types`), NOT deployed yet: `firebase deploy --only functions:api --project prod`, then re-test 3.7 (one Shopper demo payment, card 4242). F-012 finding + queue line still to update.
+1. F-012 (live checkout 400: Stripe API 2026-12-16 refuses `payment_method_types`) fixed in `7c081ef` (`allowed_payment_method_types`), api deployed 2026-12-29; next: Codex re-tests 3.7 (one Shopper demo payment, card 4242). F-012 finding + queue line still to update.
 2. Carl: real-admin stock save (rest of 7.3).
 3. Optional: `firebase functions:secrets:destroy STRIPE_SECRET_KEY@1 --project prod` (placeholder). Optional: rename the 2022 full-access `sk_test_…7T5L` key in Stripe or roll it (unused by PhoneAlone).
 4. Optional: `/payment` payments-off text still shows env var names (only seen on emulators/no-key builds now).
