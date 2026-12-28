@@ -148,7 +148,9 @@ describe("Cart row on phones (QA F-003)", () => {
 describe("Payments not configured (QA F-005)", () => {
   it("keeps the step bar so the shopper can go back to Confirm order", async () => {
     const { container } = renderWithProviders(<PaymentsDisabled />, { route: "/payment" });
-    expect(screen.getByRole("heading", { name: "Payments are not configured" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Payment is switched off here" })).toBeInTheDocument();
+    expect(screen.queryByText(/VITE_|STRIPE_/)).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Back to cart" })).toHaveAttribute("href", "/cart");
     const steps = screen.getByRole("navigation", { name: "Checkout progress" });
     expect(within(steps).getByRole("link", { name: "Confirm order" })).toHaveAttribute("href", "/order/confirm");
     expect(within(steps).getByRole("link", { name: "Shipping" })).toHaveAttribute("href", "/shipping");
