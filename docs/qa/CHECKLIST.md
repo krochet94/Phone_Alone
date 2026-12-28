@@ -273,3 +273,10 @@ Expect: step 1 every page loads with the note "Demo admin is read-only: changes 
 2. Use the tray at the bottom: remove one, then click "Compare (2)".
 3. On a product page press "Compare"; reload the page.
 Expect: step 1 the 4th shows "You can compare up to 3 phones. Remove one first."; the tray lists the picked phones. Step 2 opens `/compare` with a table: price, rating, then Performance, Display, Camera, Battery, Build groups; the best value in each row is bold on green. Step 3 the button reads "In compare" and the pick survives the reload. With fewer than 2 phones, `/compare` shows "Pick at least two phones".
+
+### 9.7 Wishlist · agent
+1. Signed out, press the heart (top right of a card, above compare).
+2. Log in as `demo@phonealone.test` / `demo12345`; look at the header heart, then press the heart on 2 more phones and on a product page ("Save").
+3. Open `/wishlist` (header heart or account menu): press "Move to cart" on one phone, "Remove" on another; reload.
+4. As `demo-admin@phonealone.test`, press a heart.
+Expect: step 1 a toast "Log in to save phones to your wishlist" with a "Log in" button that opens `/login`, nothing saved. Step 2 the header heart shows the sample count, rises with each save and the hearts turn red (product page reads "Saved"). Step 3 the moved phone is in the cart (count +1) and gone from the list, the removed one is gone, both stay gone after reload; out-of-stock phones have "Move to cart" disabled; an empty list shows "No saved phones yet". Step 4 an error toast (read-only) and the heart turns back.

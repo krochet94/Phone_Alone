@@ -8,6 +8,7 @@ import { faCartShopping } from "@fortawesome/free-solid-svg-icons";
 import Search from "./Search";
 import Avatar from "./Avatar";
 import { logout } from "../../actions/userActions";
+import WishlistLink from "../../features/wishlist/WishlistLink";
 
 const Header = () => {
   const dispatch = useDispatch();
@@ -33,6 +34,7 @@ const Header = () => {
         </div>
 
         <div className="header-actions">
+          {user && <WishlistLink />}
           <NavLink
             to="/cart"
             className="cart-link"
@@ -65,6 +67,9 @@ const Header = () => {
                 </Dropdown.Item>
                 <Dropdown.Item as={NavLink} to="/orders/me">
                   Orders
+                </Dropdown.Item>
+                <Dropdown.Item as={NavLink} to="/wishlist">
+                  Wishlist
                 </Dropdown.Item>
                 <Dropdown.Divider />
                 <Dropdown.Item as={Link} to="/" className="text-danger" onClick={logoutHandler}>

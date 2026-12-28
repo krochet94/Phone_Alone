@@ -1,0 +1,40 @@
+/* Heart: grey outline look when off, filled red when saved. */
+.card-action.wishlist-toggle { color: var(--pa-muted); }
+.card-action.wishlist-toggle[aria-pressed="true"] { background: #fff; color: var(--pa-danger); }
+.btn.wishlist-toggle[aria-pressed="true"] svg { color: var(--pa-danger); }
+
+.wishlist-link { position: relative; }
+.wishlist-link .wishlist-count {
+  margin-left: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.wishlist-grid {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}
+
+.wishlist-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: var(--pa-radius, 1rem);
+  background: #fff;
+  box-shadow: var(--pa-shadow);
+}
+
+.wishlist-item .wishlist-thumb {
+  flex: none;
+  width: 88px;
+  border-radius: var(--pa-radius-sm, 0.5rem);
+  overflow: hidden;
+}
+
+.wishlist-item .wishlist-thumb img { width: 100%; height: auto; display: block; }
+.wishlist-item .wishlist-body { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.wishlist-item .wishlist-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }

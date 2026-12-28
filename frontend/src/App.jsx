@@ -14,6 +14,7 @@ import ProtectedRoute from "./components/route/ProtectedRoute";
 import NotForDemo from "./components/user/DemoNotice";
 import AdminRoute from "./components/route/AdminRoute";
 import CompareTray from "./features/compare/CompareTray";
+import { useWishlistSync } from "./features/wishlist/useWishlistSync";
 
 // Every page except the catalog loads on demand, so the first visit
 // downloads only what the home page needs.
@@ -42,6 +43,7 @@ const UsersList = lazy(() => import("./components/admin/UsersList"));
 const UpdateUser = lazy(() => import("./components/admin/UpdateUser"));
 const ProductReviews = lazy(() => import("./components/admin/ProductReviews"));
 const ComparePage = lazy(() => import("./features/compare/ComparePage"));
+const WishlistPage = lazy(() => import("./features/wishlist/WishlistPage"));
 
 const stripeKey = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY;
 const stripePromise = stripeKey ? loadStripe(stripeKey) : null;
@@ -52,6 +54,7 @@ function App() {
   }, []);
 
   const { user, loading } = useSelector((state) => state.auth);
+  useWishlistSync();
 
   return (
     <Router>
@@ -80,6 +83,7 @@ function App() {
               <Route path="/shipping" element={<Shipping />} />
               <Route path="/order/confirm" element={<ConfirmOrder />} />
               <Route path="/orders/me" element={<ListOrders />} />
+              <Route path="/wishlist" element={<WishlistPage />} />
               <Route path="/order/:id" element={<OrderDetails />} />
               <Route path="/success" element={<OrderSuccess />} />
               <Route

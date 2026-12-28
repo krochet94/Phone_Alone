@@ -1,10 +1,9 @@
 import React from "react";
 import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router";
+import { screen } from "@testing-library/react";
 import Product from "../components/product/Product";
 import { roomStyle, textOn } from "../lib/room";
-import { axeViolations } from "./utils";
+import { axeViolations, renderWithProviders } from "./utils";
 
 const phone = {
   _id: "p1",
@@ -37,12 +36,10 @@ describe("room colours", () => {
 
 describe("Product room card", () => {
   it("is one link named after the phone, in its own room colours", async () => {
-    const { container } = render(
-      <MemoryRouter>
-        <ul>
-          <Product product={phone} />
-        </ul>
-      </MemoryRouter>
+    const { container } = renderWithProviders(
+      <ul>
+        <Product product={phone} />
+      </ul>
     );
     expect(screen.getByRole("link", { name: "Vivo X70" })).toHaveAttribute("href", "/product/p1");
     expect(screen.getAllByRole("link")).toHaveLength(1);

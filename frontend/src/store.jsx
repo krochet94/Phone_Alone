@@ -23,6 +23,7 @@ import {
   allOrdersReducer,
   orderReducer,
 } from "./reducers/orderReducers";
+import wishlistReducer from "./features/wishlist/wishlistSlice";
 
 const readJson = (storage, key, fallback) => {
   try {
@@ -54,6 +55,8 @@ export const reducer = {
   orderDetails: orderDetailsReducer,
   allOrders: allOrdersReducer,
   order: orderReducer,
+
+  wishlist: wishlistReducer,
 };
 
 // Redux Toolkit store: thunk and the DevTools hookup come built in.

@@ -29,6 +29,7 @@ import Rating from "../layouts/Rating";
 import { formatPrice } from "../../lib/format";
 import { roomStyle } from "../../lib/room";
 import CompareToggle from "../../features/compare/CompareToggle";
+import WishlistToggle from "../../features/wishlist/WishlistToggle";
 
 // Seeded phones have a back view then a front view.
 const VIEW_NAMES = ["back view", "front view"];
@@ -156,6 +157,7 @@ const ProductDetails = () => {
                   >
                     Add to Cart
                   </button>
+                  <WishlistToggle product={product} className="btn btn-outline-primary btn-lg" withText />
                   <CompareToggle product={product} className="btn btn-outline-primary btn-lg" withText />
                 </div>
                 <p className="mt-3 mb-0">
