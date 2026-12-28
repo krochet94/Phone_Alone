@@ -10,14 +10,14 @@ Live: https://phonealone.web.app. Hosting + `api` redeployed 2026-12-29 from `74
 - Carl (2026-12-29): leaked MongoDB Atlas user + cluster and PayPal sandbox app/accounts deleted; portfolio entry updated (demo12345, admin demo). No history rewrite needed.
 - Frontend 139/139 (axe incl.), API 64/64, lint + build clean.
 
+- 2026-12-29: F-012 (Stripe API 2026-12-16 refuses `payment_method_types`) fixed `7c081ef`, api deployed; Codex Q25 live 3.7 PASS (order `pi_3Urhc…`, stock 17→16, `1a2394c`).
 - 2026-12-29: Stripe test checkout ON in prod. Secret `STRIPE_SECRET_KEY` v2 = restricted `rk_test_` key `phonealone-api` (Payment Intents: Write only; v1 = old placeholder). `pk_test_…Cd4C` in `frontend/.env.production.local` (git-ignored). No code change; QA 3.7 rewritten, 3.8 added, Q24 queued.
 
 ## In progress
 - Nothing. Working tree clean.
 
 ## Next up
-1. F-012 (live checkout 400: Stripe API 2026-12-16 refuses `payment_method_types`) fixed in `7c081ef` (`allowed_payment_method_types`), api deployed 2026-12-29; next: Codex re-tests 3.7 (one Shopper demo payment, card 4242). F-012 finding + queue line still to update.
-2. Carl: real-admin stock save (rest of 7.3).
+1. Carl: real-admin stock save on the live site (rest of 7.3).
 3. Optional: `firebase functions:secrets:destroy STRIPE_SECRET_KEY@1 --project prod` (placeholder). Optional: rename the 2022 full-access `sk_test_…7T5L` key in Stripe or roll it (unused by PhoneAlone).
 4. Optional: `/payment` payments-off text still shows env var names (only seen on emulators/no-key builds now).
 
@@ -29,8 +29,8 @@ Live: https://phonealone.web.app. Hosting + `api` redeployed 2026-12-29 from `74
 - Backup branch `backup/pre-rewrite-2026-12-25` can be deleted once Carl is happy.
 
 ## QA
-- Findings: none open. F-007 to F-011 all verified (Q23 `29dd3bb`).
-- Queue `todo`: Q24 (3.8 live flag, 3.6 emulators). Owner-only left: 3.7 (live Stripe payment), 7.3 real-admin save.
+- Findings: none open. F-007 to F-012 all verified (F-012 by Q25 `1a2394c`).
+- Queue `todo`: Q24 (3.8 live flag, 3.6 emulators). Owner-only left: 7.3 real-admin save. 3.7 passed (Q25).
 - Writable-admin checks: seeded local `admin@phonealone.test` / `admin12345` (emulators only, Carl allowed it for Codex); delete only QA-TEST records the tester made.
 
 ## Blockers / waiting on owner
