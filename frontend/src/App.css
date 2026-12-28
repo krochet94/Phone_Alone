@@ -1413,7 +1413,7 @@ input[type="number"] {
     grid-template-columns: 1fr;
   }
   .showroom-room {
-    position: static;
+    position: relative; /* anchor for the 360° button */
     max-width: 480px;
     width: 100%;
     margin: 0 auto;

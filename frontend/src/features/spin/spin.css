@@ -1,0 +1,31 @@
+.spin-stage {
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 360 / 450;
+  margin: 0 auto;
+  background-repeat: no-repeat;
+  background-size: 1200% 100%; /* 12 frames */
+  border-radius: var(--pa-radius-sm);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.spin-stage:active { cursor: grabbing; }
+.spin-stage:focus-visible { outline: none; box-shadow: var(--pa-focus); }
+
+.spin-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.spin-open {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 3;
+  font-weight: 600;
+  box-shadow: var(--pa-shadow);
+}

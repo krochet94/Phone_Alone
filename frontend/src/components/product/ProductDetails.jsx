@@ -30,6 +30,8 @@ import { formatPrice } from "../../lib/format";
 import { roomStyle } from "../../lib/room";
 import CompareToggle from "../../features/compare/CompareToggle";
 import WishlistToggle from "../../features/wishlist/WishlistToggle";
+import SpinViewer from "../../features/spin/SpinViewer";
+import { hasSpin } from "../../features/spin/spin";
 
 // Seeded phones have a back view then a front view.
 const VIEW_NAMES = ["back view", "front view"];
@@ -130,6 +132,7 @@ const ProductDetails = () => {
                       </Carousel.Item>
                     ))}
                 </Carousel>
+                {hasSpin(product) && <SpinViewer product={product} />}
               </div>
 
               <div className="showroom-info">

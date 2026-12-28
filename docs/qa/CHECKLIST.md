@@ -287,3 +287,9 @@ Expect: step 1 a toast "Log in to save phones to your wishlist" with a "Log in" 
 3. Copy the address, open it in a new tab; then click "Start over".
 4. Run it again with "No limit", "Foldable", "Any size", "Samsung".
 Expect: step 1 opens `/find` with "Question 1 of 4" and Next disabled until a choice is made. Step 2 "Back" keeps "Battery" picked; results show 3 phones, each under $600 with "% match", reasons ("Within your budget", "… mAh battery, … W charging") and a link to the product. Step 3 the copied link opens straight on the same results; "Start over" goes back to question 1. Step 4 the Galaxy Z Fold7 and Z Flip7 come first with "Folds open into a tablet" / "Flips shut to pocket size" and "Made by Samsung". Keyboard only: arrow keys move between choices, Enter goes Next.
+
+### 9.9 360° view · agent
+1. Open any seeded phone's page (e.g. `/product/google-pixel-9a`) and click "360° view" (top left of the picture).
+2. Drag the phone sideways; then Tab to it and press the arrow keys; use the ‹ › buttons.
+3. Open a phone added in the admin (no seeded picture); try on a phone-size window.
+Expect: step 1 a dialog "<name> in 360°" opens; the strip loads only now (Network tab: `/images/spin/<id>.webp`). Step 2 the phone turns smoothly in 30° steps and wraps round after 12 frames, keys and buttons too; the page does not scroll while dragging sideways. Step 3 no "360° view" button for admin-added phones; on a phone the button still sits on the picture.
