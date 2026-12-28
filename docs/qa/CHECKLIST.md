@@ -109,11 +109,11 @@ Expect: step 1 is blocked by the browser's required-field message on Country. St
 ### 3.5 Step bar links · agent
 Where: `/order/confirm`
 1. Click "Shipping" in the step bar.
-Expect: goes to `/shipping` with the saved values filled in. On `/payment` (also the "Payments are not configured" page), the step bar shows, and "Confirm order" in it goes to `/order/confirm` (it used to point at a misspelled URL; F-005).
+Expect: goes to `/shipping` with the saved values filled in. On `/payment` (also the "Payment is switched off here" page), the step bar shows, and "Confirm order" in it goes to `/order/confirm` (it used to point at a misspelled URL; F-005).
 
 ### 3.6 Payments not configured · quick
 Where: `/order/confirm` → "Proceed to Payment"
-Expect: "Payments are not configured" page. No card form. (A real Stripe test payment is a `human` check: 3.7.)
+Expect: "Payment is switched off here" page in plain words (no `VITE_`/`STRIPE_` names), "Your cart is saved", a "Back to cart" button that opens `/cart`. No card form. (A real Stripe test payment is a `human` check: 3.7.)
 
 ### 3.7 Real Stripe test payment · human
 Where: live site, `/payment` · Needs: demo shopper sign-in (Stripe test keys are on prod since 2026-12-29; the emulators have none, so 3.6 still applies there)
@@ -408,3 +408,11 @@ Expect: step 1 table columns Order (#last 6 of the id), Customer (name + email),
 1. On the emulators, open Home, a product page, Cart (empty and with one phone), Shipping, Login, the Find my phone quiz and the admin Dashboard and All Products as "Admin demo".
 2. Repeat at 375 × 812, and once with reduced motion on.
 Expect: every page looks as in the last passing report (colours, spacing, header row, cart row grid, rooms, stat cards, focus rings); no unstyled or missing parts; no CSS 404 in the network tab. The split (`frontend/src/styles/*.css`, imported by `App.css`) builds byte-identical CSS, so any difference is a finding.
+
+### 9.25 Refactor parity: All Products, cart, checkout, account forms · agent
+1. As "Admin demo", open All Products at desktop width and at 375 × 812; search, filter, sort, clear filters.
+2. As the demo shopper, add two phones, change quantities (stops at 1 and at stock), remove one (confirm dialog), check out to Confirm order.
+3. On Confirm order, read the line totals and Subtotal / Shipping / Tax / Total; press "Proceed to Payment".
+4. Signed out, open `/register`; then as `shopper@phonealone.test` (emulators) open `/me/update`; click the "Name" label, then "Avatar"; pick a picture, then open the picker and cancel.
+5. As `admin@phonealone.test` (emulators), open a user from All Users and change the role on a QA-TEST user only.
+Expect: step 1 the table looks as in 9.21 (frame, uppercase header, hover, stock bars) and on phones keeps its columns and scrolls sideways (it does not turn into cards); "Showing N of M products". Step 2 the cart looks and works as before (3.1, 3.2, 9.15). Step 3 prices use the store format ("$1,299.00", "$0.00"), free shipping over $200, tax 5%; Payment shows the same total. Step 4 forms look as before; the Name label focuses the Name field, the Avatar label the file picker; the preview updates; cancelling changes nothing and logs no error. Step 5 the save returns to All Users with the new role; the demo admin is refused with a toast and stays.
