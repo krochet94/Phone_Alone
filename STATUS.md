@@ -1,6 +1,6 @@
-# Status: Phone_Alone (updated 2026-12-28, admin redesign phase 1)
+# Status: Phone_Alone (updated 2026-12-28, admin redesign phase 2)
 
-Prod = `d7308e2` (https://phonealone.web.app, last deploy: hosting). `revamp` is ahead with unpushed admin-redesign commits (`02e3853`, `8791c34`, STATUS). Demo logins are public: shopper `demo@phonealone.test`, read-only admin `demo-admin` (DEMO_ADMIN_UID), both `demo12345`; one-click demo buttons live (`VITE_DEMO_PASSWORD` in `frontend/.env.production.local`). PhoneAlone is Carl's main employer showcase: lean rich and polished.
+Prod = `d7308e2` (https://phonealone.web.app, last deploy: hosting). `revamp` is ahead with unpushed admin-redesign commits (phase 1 `02e3853`, phase 2 `5597244`, QA + STATUS). Demo logins are public: shopper `demo@phonealone.test`, read-only admin `demo-admin` (DEMO_ADMIN_UID), both `demo12345`; one-click demo buttons live (`VITE_DEMO_PASSWORD` in `frontend/.env.production.local`). PhoneAlone is Carl's main employer showcase: lean rich and polished.
 
 ## Done recently
 - Revamp P1–P7 (24-phone rooms catalog, lived-in demo data, wishlist, compare, quiz, 360, admin dashboard, demo chip/tour): see git log up to `05d3101`.
@@ -15,18 +15,18 @@ Prod = `d7308e2` (https://phonealone.web.app, last deploy: hosting). `revamp` is
   - `admin/AdminLayout.jsx` is a layout route in `App.jsx` around all 9 admin pages (pages wrap content in `.admin-page`, no own sidebar column). It loads admin products + orders once; `Dashboard` only loads users.
   - `admin/Sidebar.jsx` + `adminNav.js` (items, `activeIndex`, `navBadges`, `useCollapsedNav` in localStorage `pa-admin-nav`) + `admin/admin.css`: sliding yellow highlight, icon tilt, badges (low stock, Processing orders, reviews <=2 stars), fold to icons, phone tab row below 768px. Icons are Font Awesome for now (phase 2 swaps them).
   - Admin account dropdown = "Signed in as admin" + Log out only; Products submenu replaced by a "New product" button on All Products.
-- Tests: API 62/62, frontend 116/116, lint + build clean. QA 9.19 / Q15.
+- `5597244` admin redesign phase 2: Blender clay icons (`design/blender/admin_icons.py`, ~1 min on the GPU, `-- <key>` for one) as 9-frame strips in `public/images/admin/` (frame 0 idle, 1-8 hover loop, 55 KB total); `admin/ClayIcon.jsx` used by `Sidebar` and the New product button; reduced motion = idle frame.
+- Tests: API 62/62, frontend 118/118, lint + build clean. QA 9.19 / Q15, 9.20 / Q16.
 
 ## In progress
 - Admin redesign, plan approved by Carl (each phase: tests incl. axe, lint, build, QA check + queue line, commit; no push/deploy unasked). Carl wants a senior-web-designer finish and Blender art.
-  - Phase 2 (next, ~1 h): 3D clay-style menu icons in Blender (dashboard, phones, new phone, orders, users, reviews) in the room palette; idle frame + 8-frame hover strip (like the 360 viewer) as small `.webp` under `public/images/admin/`; script `design/blender/admin_icons.py`; swap into `Sidebar.jsx` (keep `aria-hidden` icons, reduced-motion = idle frame).
-  - Phase 3 (~1 h): All Products table: picture, name+brand, price, stock bar (red when low), rating, reviews count; search, brand filter, sort, low-stock toggle; actions Edit / View in store / Reviews (`/admin/reviews?product=<id>`) / Delete.
+  - Phase 3 (next, ~1 h, ask Carl first): All Products table: picture, name+brand, price, stock bar (red when low), rating, reviews count; search, brand filter, sort, low-stock toggle; actions Edit / View in store / Reviews (`/admin/reviews?product=<id>`) / Delete.
   - Phase 4 (~1 h): reviews without product IDs: API `GET /admin/reviews` (all reviews with product; ~24 doc reads), review feed with product picker, star filter, search, sort; reviews have no date yet (add `createdAt` on PUT /review + sample data if a date is shown). Keep demo locks (demo-admin deletes 403, demo reviews hidden from public).
   - Phase 5 (~1 h): Orders (status chips, filter, customer/date, fix phone overflow), ProcessOrder status stepper, Users (avatar, role chip, search), shared New/Update product form (UpdateProduct under 300 lines).
 
 ## Next up
-1. Admin redesign phase 2 (Blender icons), then phases 3–5; afterwards ask Carl for his next live-site issue (one at a time; short numbered replies with time estimates).
-2. Codex: QA queue Q7–Q15.
+1. Ask Carl, then admin redesign phases 3–5; afterwards ask Carl for his next live-site issue (one at a time; short numbered replies with time estimates).
+2. Codex: QA queue Q7–Q16.
 3. Carl: update the portfolio's demo-login entry to `demo12345` and mention the admin demo.
 
 ## Possible follow-ups (not started)
@@ -36,7 +36,7 @@ Prod = `d7308e2` (https://phonealone.web.app, last deploy: hosting). `revamp` is
 - At 375px the header's Dashboard button is cut off on the right (pre-existing).
 
 ## QA
-- No open findings. Queue todo: Q7–Q14 (Q13 = 9.14–9.17 post-launch fixes, Q14 = 9.18 cache headers on live). Owner-only: 3.7, 6.4, 7.3, 7.4, 8.3.
+- No open findings. Queue todo: Q7–Q16 (Q13 = 9.14–9.17 post-launch fixes, Q14 = 9.18 cache headers on live). Owner-only: 3.7, 6.4, 7.3, 7.4, 8.3.
 
 ## Blockers / waiting on owner
 - Stripe test keys. Rotate the leaked MongoDB Atlas user and PayPal sandbox secret (still in public git history; most urgent). History rewrite: Carl's call.

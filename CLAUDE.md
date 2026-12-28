@@ -11,6 +11,7 @@ Portfolio rebuild (2026) of a 2022 MERN store on React 19 + Firebase. Architectu
   - `src/components/catalog/` Home's filters, toolbar (sort + presets), pages, skeletons; `product/` page parts (`ProductSpecs`, `RelatedPhones`, `badges.js`); `admin/SpecFields.jsx` shared by both product forms, `admin/dashboardStats.js`.
   - `src/lib/` `specs.js` (grouped spec list + `winners`), `useCatalog.js` (`GET /products/summary`), `api.js` (axios auth interceptor, `errorMessage`), `firebase.js`, `format.js`, `useBrands.js`, `room.js` (room colours + AA text colour per product), `tried.js` (features mark themselves tried for the demo checklist).
   - `public/images/avatars/` (`design/blender/avatars.py`), `public/images/spin/<id>.webp` 360 strips (`design/blender/spin.py`, ~7 min).
+  - `public/images/admin/<key>.webp` admin menu clay icons, 9-frame strips (`design/blender/admin_icons.py`, `admin/ClayIcon.jsx`).
   - `public/images/rooms/` catalog renders (`<slug>-back/-front.webp`, `empty.webp`).
 - `design/blender/` `rooms.py` + `render.py`: studio backdrop colours come from `products.json` `room`; per-phone shapes in `SHAPES`; `PA_OUT`/`PA_SAMPLES` for previews. Builds every phone scene in a new .blend and renders the catalog art (`blender -b --factory-startup --python design/blender/render.py`, about 4 min on the GPU; `-- <slug>` for one phone). The .blend is git-ignored.
   - `src/test/` Vitest + Testing Library + axe-core (`utils.jsx` has `renderWithProviders`, `axeViolations`).
