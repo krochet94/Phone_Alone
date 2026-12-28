@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Connection: keep-alive
+Content-Length: 1297
+Cache-Control: no-cache
+Content-Type: text/html; charset=utf-8
+Etag: "5717ae5d3c84a0fcd0b4c5119091b43f9ad07011b099a220c9cfa45edd8242b2"
+Last-Modified: Mon, 28 Dec 2026 14:46:13 GMT
+Strict-Transport-Security: max-age=31556926; includeSubDomains; preload
+Accept-Ranges: bytes
+Date: Mon, 28 Dec 2026 15:26:38 GMT
+X-Served-By: cache-mnl2150044-MNL
+X-Cache: MISS
+X-Cache-Hits: 0
+X-Timer: S1798471598.386465,VS0,VE50
+Vary: x-fh-requested-host, accept-encoding
+alt-svc: h3=":443";ma=86400,h3-29=":443";ma=86400,h3-27=":443";ma=86400
