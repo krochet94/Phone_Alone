@@ -1,0 +1,265 @@
+/* Admin All Orders + All Users: toolbar, status/role chips, the table and its
+   phone layout (AdminTable, OrderToolbar, OrderRow, UserToolbar, UserRow). */
+.admin-toolbar {
+  background: var(--pa-surface);
+  border: 1px solid var(--pa-border);
+  border-radius: var(--pa-radius);
+  padding: 1rem 1.25rem;
+  box-shadow: var(--pa-shadow);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.admin-toolbar .form-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--pa-muted);
+  margin-bottom: 0.25rem;
+}
+
+.admin-toolbar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.admin-toolbar-row {
+  display: grid;
+  grid-template-columns: minmax(12rem, 2fr) minmax(10rem, 1fr);
+  gap: 0.75rem 1rem;
+  align-items: end;
+}
+
+.admin-toolbar-row-3 {
+  grid-template-columns: minmax(12rem, 2fr) repeat(2, minmax(9rem, 1fr));
+}
+
+@media (max-width: 575.98px) {
+  .admin-toolbar-row,
+  .admin-toolbar-row-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.min-w-0 {
+  min-width: 0;
+}
+
+/* Filter chips: toggle buttons, coloured dot per status. */
+.filter-chip {
+  --chip-dot: var(--pa-brand);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--pa-border);
+  background: var(--pa-panel);
+  color: var(--pa-ink);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.filter-chip::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--chip-dot);
+}
+
+.filter-chip:hover {
+  border-color: var(--pa-brand);
+  transform: translateY(-1px);
+}
+
+.filter-chip[aria-pressed="true"] {
+  background: var(--pa-brand);
+  border-color: var(--pa-brand);
+  color: #fff;
+}
+
+.filter-chip-count {
+  font-variant-numeric: tabular-nums;
+  background: rgb(255 255 255 / 60%);
+  color: var(--pa-ink);
+  border-radius: 999px;
+  padding: 0 0.45rem;
+  font-size: 0.75rem;
+}
+
+.filter-chip.is-processing,
+.status-chip.is-processing { --chip-dot: #d97706; }
+.filter-chip.is-shipped,
+.status-chip.is-shipped { --chip-dot: #2563eb; }
+.filter-chip.is-delivered,
+.status-chip.is-delivered { --chip-dot: #16a34a; }
+
+/* Status + role pills inside the table. */
+.status-chip,
+.role-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-chip::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--chip-dot);
+}
+
+.status-chip.is-processing { background: #fdf0c8; color: #7a4100; }
+.status-chip.is-shipped { background: #dbe8fb; color: #1e3a8a; }
+.status-chip.is-delivered { background: #d9f2e2; color: #14532d; }
+
+.role-chip { background: var(--pa-panel); color: var(--pa-ink); border: 1px solid var(--pa-border); }
+.role-chip.is-admin { background: var(--pa-brand); color: #fff; border-color: var(--pa-brand); }
+.role-chip.is-demo { background: #fdf0c8; color: #7a4100; border-color: #f0c24b; }
+
+/* Table frame. */
+.admin-count {
+  color: var(--pa-muted);
+  font-size: 0.875rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.admin-table-wrap {
+  background: var(--pa-surface);
+  border: 1px solid var(--pa-border);
+  border-radius: var(--pa-radius);
+  box-shadow: var(--pa-shadow);
+  overflow-x: auto;
+}
+
+.admin-table {
+  margin: 0;
+}
+
+.admin-table thead th {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pa-muted);
+  background: var(--pa-panel);
+  border-bottom: 1px solid var(--pa-border);
+  white-space: nowrap;
+}
+
+.admin-table tbody tr > * {
+  transition: background-color 0.15s ease;
+}
+
+.admin-table tbody tr:hover > * {
+  background: var(--pa-panel);
+}
+
+.admin-table .tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-row-actions {
+  white-space: nowrap;
+  text-align: end;
+}
+
+.admin-row-actions .btn + .btn {
+  margin-left: 0.4rem;
+}
+
+.order-number {
+  font-family: var(--pa-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.user-cell img {
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: cover;
+  flex: none;
+  box-shadow: 0 0 0 2px var(--pa-surface), 0 0 0 3px var(--pa-border);
+}
+
+.admin-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--pa-muted);
+}
+
+/* Phones: each row becomes a card, every cell labelled by its column. */
+@media (max-width: 767.98px) {
+  .admin-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .admin-table,
+  .admin-table tbody,
+  .admin-table tr,
+  .admin-table th,
+  .admin-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .admin-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem 1rem;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--pa-border);
+  }
+
+  .admin-table tbody tr > * {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    text-align: start;
+  }
+
+  .admin-table tbody tr > [data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--pa-muted);
+  }
+
+  .admin-table tbody tr > :first-child,
+  .admin-table tbody tr > .admin-row-actions,
+  .admin-table tbody tr > .admin-wide {
+    grid-column: 1 / -1;
+  }
+
+  .admin-table tbody tr > :first-child::before,
+  .admin-table tbody tr > .admin-row-actions::before {
+    display: none;
+  }
+
+  .admin-row-actions {
+    text-align: start;
+    padding-top: 0.35rem !important;
+  }
+}

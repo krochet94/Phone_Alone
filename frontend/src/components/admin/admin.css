@@ -261,3 +261,22 @@
     animation: none;
   }
 }
+
+/* Shared New/Update product form (ProductForm). */
+.product-form {
+  width: min(100%, 44rem);
+}
+
+.product-form-previews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.product-form-previews img {
+  border-radius: var(--pa-radius-sm);
+  background: var(--pa-panel);
+  border: 1px solid var(--pa-border);
+  object-fit: contain;
+}

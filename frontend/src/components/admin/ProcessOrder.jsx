@@ -1,197 +1,103 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { Link, useParams } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
-import {
-  updateOrder,
-  getOrderDetails,
-  clearErrors,
-} from "../../actions/orderActions";
+import { allOrders, updateOrder, getOrderDetails, clearErrors } from "../../actions/orderActions";
 import MetaData from "../layouts/MetaData";
 import Loader from "../layouts/Loader";
-import "../../App.css";
+import { formatDate } from "../../lib/format";
 import { useMarkTried } from "../../lib/tried";
+import StatusChip from "./StatusChip";
+import StatusStepper from "./StatusStepper";
+import OrderSummary from "./OrderSummary";
+import { nextStatuses } from "./orderStatus";
+import { shortId } from "./orderTable";
+import "./adminTable.css";
+import "./processOrder.css";
+
+// Payment state and the buttons that move the order to its next status.
+const StatusPanel = ({ order, busy, onMove }) => {
+  const paid = order.paymentInfo?.status === "succeeded";
+  const next = nextStatuses(order.orderStatus);
+  return (
+    <>
+      <section className="process-card" aria-labelledby="process-payment">
+        <h2 id="process-payment" className="process-card-title">Payment</h2>
+        <p className={`process-paid ${paid ? "is-paid" : "is-unpaid"}`}>{paid ? "Paid" : "Not paid"}</p>
+        {order.paymentInfo?.id && (
+          <p className="small text-muted text-break mb-0">Payment ID: {order.paymentInfo.id}</p>
+        )}
+      </section>
+      <section className="process-card" aria-labelledby="process-status">
+        <h2 id="process-status" className="process-card-title">Update status</h2>
+        {next.length ? (
+          <div className="d-grid gap-2">
+            {next.map((status) => (
+              <button key={status} type="button" className="btn btn-primary" disabled={busy} onClick={() => onMove(status)}>
+                Mark as {status}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <p className="mb-0 text-muted">Delivered orders are final.</p>
+        )}
+      </section>
+    </>
+  );
+};
 
 const ProcessOrder = () => {
   useMarkTried("admin-order");
-  const { loading, order = {} } = useSelector((state) => state.orderDetails);
-  const { error, isUpdated } = useSelector((state) => state.order);
-  const {
-    shippingInfo,
-    orderItems,
-    paymentInfo,
-    user,
-    totalPrice,
-    orderStatus,
-  } = order;
   const dispatch = useDispatch();
   const { id } = useParams();
-  const UPDATE_ORDER_RESET = "UPDATE_ORDER_RESET";
-  const [status, setStatus] = useState("");
-  const updateOrderHandler = (id) => {
-    const formData = new FormData();
-    formData.set("status", status);
-    dispatch(updateOrder(id, formData));
-  };
-
-  const shippingDetails =
-    shippingInfo &&
-    `${shippingInfo.address}, ${shippingInfo.city},  ${shippingInfo.postalCode}, ${shippingInfo.country}`;
-
-  const isPaid =
-    paymentInfo && paymentInfo.status === "succeeded" ? true : false;
+  const { loading, order = {} } = useSelector((state) => state.orderDetails);
+  const { error, isUpdated, loading: busy } = useSelector((state) => state.order);
 
   useEffect(() => {
     dispatch(getOrderDetails(id));
+  }, [dispatch, id]);
+
+  useEffect(() => {
     if (error) {
       toast.error(error);
       dispatch(clearErrors());
     }
     if (isUpdated) {
-      toast.success("Order updated successfully");
-      dispatch({ type: UPDATE_ORDER_RESET });
+      toast.success("Order status updated");
+      dispatch({ type: "UPDATE_ORDER_RESET" });
+      dispatch(getOrderDetails(id));
+      dispatch(allOrders());
     }
   }, [dispatch, error, isUpdated, id]);
 
+  const onMove = (status) => {
+    const formData = new FormData();
+    formData.set("status", status);
+    dispatch(updateOrder(id, formData));
+  };
+
+  const ready = order._id === id;
   return (
     <>
-      <MetaData title={`Process Order #${order && order._id} - Admin`} />
+      <MetaData title={`Order ${shortId(id)} - Admin`} />
       <div className="admin-page">
-        {loading ? (
+        <Link to="/admin/orders" className="process-back">← All orders</Link>
+        {loading && !ready ? (
           <Loader />
         ) : (
           <>
-            <div className="container container-fluid">
-              <div className="row d-flex justify-content-around">
-                <div className="col-12 col-lg-7 order-details">
-                  <h2 className="my-5">Order # {order._id}</h2>
-
-                  <h4 className="mb-4">Shipping Info</h4>
-                  <p>
-                    <b className="me-3">Name:</b>
-                    {user && user.name}
-                  </p>
-                  <p>
-                    <b className="me-3">Phone:</b>{" "}
-                    {shippingInfo && shippingInfo.phoneNo}
-                  </p>
-                  <p className="mb-4">
-                    <b className="me-3">Address:</b>
-                    {shippingDetails}
-                  </p>
-                  <p>
-                    <b className="me-3">Amount:</b> $
-                    {totalPrice && totalPrice.toFixed(2)}
-                  </p>
-
-                  <hr />
-
-                  <h4 className="my-4">Payment</h4>
-                  <p className={isPaid ? "greenColor" : "redColor"}>
-                    <b>{isPaid ? "PAID" : "NOT PAID"}</b>
-                  </p>
-
-                  <hr />
-
-                  <h4 className="my-4">Stripe ID</h4>
-                  <p>
-                    <b>{paymentInfo && paymentInfo.id}</b>
-                  </p>
-
-                  <hr />
-
-                  <h4 className="my-4">Order Status:</h4>
-                  <p
-                    className={
-                      orderStatus && String(orderStatus).includes("Delivered")
-                        ? "greenColor"
-                        : "redColor"
-                    }
-                  >
-                    <b>{orderStatus}</b>
-                  </p>
-
-                  <h4 className="my-4">Order Items:</h4>
-
-                  <hr />
-                  <div className="cart-item my-1">
-                    {orderItems &&
-                      orderItems.map((item) => (
-                        <div className="row my-5" key={item.product}>
-                          <div className="col-4 col-lg-2">
-                            <img
-                              src={item.image}
-                              alt={item.name}
-                              height="45"
-                              width="65"
-                            />
-                          </div>
-
-                          <div className="col-5 col-lg-5">
-                            <Link to={`/products/${item.product}`}>
-                              {item.name}
-                            </Link>
-                          </div>
-
-                          <div className="col-4 col-lg-2 mt-4 mt-lg-0">
-                            <p>${item.price.toFixed(2)}</p>
-                          </div>
-
-                          <div className="col-4 col-lg-3 mt-4 mt-lg-0">
-                            <p>
-                              {" "}
-                              {item.quantity <= 1 ? (
-                                <>{item.quantity} Piece</>
-                              ) : (
-                                <>{item.quantity} Pieces</>
-                              )}
-                            </p>
-                          </div>
-                        </div>
-                      ))}
-                  </div>
-                  <hr />
-                </div>
-
-                <div className="col-12 col-lg-3 mt-5">
-                  <h4 className="my-4">Status</h4>
-
-                  <div className="form-group">
-                    <select
-                      className="form-control"
-                      name="status"
-                      value={status}
-                      onChange={(e) => setStatus(e.target.value)}
-                      disabled={String(orderStatus).includes("Delivered")
-                          ? true
-                          : false
-                      }
-                    >
-                      {String(orderStatus).includes("Processing") ? 
-                      (
-                        <>
-                          <option value="Processing">Processing</option>
-                          <option value="Shipped">Shipped</option>
-                          <option value="Delivered">Delivered</option>
-                        </>
-                      ) : String(orderStatus).includes("Shipped")?(
-                        <>
-                          <option value="Shipped">Shipped</option>
-                          <option value="Delivered">Delivered</option>
-                        </>
-                      ):(
-                        <option value="Delivered">Delivered</option>
-                      )}
-                    </select>
-                  </div>
-
-                  <button
-                    className="btn btn-primary w-100"
-                    onClick={() => updateOrderHandler(order._id)}
-                  >
-                    Update Status
-                  </button>
-                </div>
+            <div className="process-head">
+              <h1 className="m-0">Order {shortId(order._id)}</h1>
+              <StatusChip status={order.orderStatus} />
+              <span className="text-muted">Placed {formatDate(order.createdAt) || "—"}</span>
+            </div>
+            <StatusStepper order={order} />
+            <div className="process-grid">
+              <div>
+                <OrderSummary order={order} />
+              </div>
+              <div>
+                <StatusPanel order={order} busy={busy} onMove={onMove} />
               </div>
             </div>
           </>

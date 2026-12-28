@@ -1,112 +1,57 @@
-import React, { useEffect } from "react";
-import { Link, useNavigate } from "react-router";
+import React, { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEye, faTrash } from "@fortawesome/free-solid-svg-icons";
-import {
-  allOrders,
-  deleteOrder,
-  clearErrors,
-} from "../../actions/orderActions";
+import { allOrders, deleteOrder, clearErrors } from "../../actions/orderActions";
 import MetaData from "../layouts/MetaData";
 import Loader from "../layouts/Loader";
-import SimpleTable from "../layouts/SimpleTable";
 import { useConfirm } from "../layouts/ConfirmDialog";
-import "../../App.css";
+import AdminTable from "./AdminTable";
+import OrderToolbar from "./OrderToolbar";
+import OrderRow from "./OrderRow";
+import { DEFAULT_FILTERS, filterOrders, shortId, statusCounts } from "./orderTable";
 
+const COLUMNS = [
+  { label: "Order" },
+  { label: "Customer" },
+  { label: "Date" },
+  { label: "Items" },
+  { label: "Amount", end: true },
+  { label: "Status" },
+  { label: "Actions", hidden: true },
+];
+
+// Admin All Orders. AdminLayout loads the list once; this page only reloads it
+// after a delete.
 const OrderList = () => {
   const dispatch = useDispatch();
   const [confirm, confirmDialog] = useConfirm();
-  const navigate = useNavigate();
-  const DELETE_ORDER_RESET = "DELETE_ORDER_RESET";
-  const { loading, error, orders } = useSelector((state) => state.allOrders);
-  const { isDeleted } = useSelector((state) => state.order);
+  const [filters, setFilters] = useState(DEFAULT_FILTERS);
+  const { loading, error, orders = [] } = useSelector((state) => state.allOrders);
+  const { error: deleteError, isDeleted } = useSelector((state) => state.order);
 
-  const setOrders = () => {
-    const data = {
-      columns: [
-        {
-          label: "Order ID",
-          field: "id",
-          sort: "asc",
-        },
-        {
-          label: "No. of Items",
-          field: "numOfItems",
-          sort: "asc",
-        },
-        {
-          label: "Amount",
-          field: "amount",
-          sort: "asc",
-        },
-        {
-          label: "Status",
-          field: "status",
-          sort: "asc",
-        },
-        {
-          label: "Actions",
-          field: "actions",
-        },
-      ],
-      rows: [],
-    };
-
-    orders.forEach((order) => {
-      data.rows.push({
-        id: order._id,
-        numOfItems: order.orderItems.length,
-        amount: `$${order.totalPrice}`,
-        stock: order.stock,
-        status:
-          order.orderStatus &&
-          String(order.orderStatus).includes("Delivered") ? (
-            <p style={{ color: "green" }}>{order.orderStatus}</p>
-          ) : (
-            <p style={{ color: "red" }}>{order.orderStatus}</p>
-          ),
-        actions: (
-          <>
-            <Link
-              to={`/admin/order/${order._id}`}
-              className="btn btn-primary py-1 px-2"
-              aria-label={`View order ${order._id}`}
-            >
-              <FontAwesomeIcon icon={faEye} />
-            </Link>
-            <button
-              className="btn btn-danger py-1 px-2 ms-2"
-              aria-label={`Delete order ${order._id}`}
-              onClick={async () => {
-                if (await confirm({ title: "Delete this order?", body: "It is removed for the customer too.", confirmLabel: "Delete" })) {
-                  dispatch(deleteOrder(order._id));
-                }
-              }}
-            >
-              <FontAwesomeIcon icon={faTrash} />
-            </button>
-          </>
-        ),
-      });
-    });
-
-    return data;
-  };
+  const counts = useMemo(() => statusCounts(orders), [orders]);
+  const shown = useMemo(() => filterOrders(orders, filters), [orders, filters]);
 
   useEffect(() => {
-    dispatch(allOrders());
-    if (error) {
-      toast.error(error);
+    if (error || deleteError) {
+      toast.error(error || deleteError);
       dispatch(clearErrors());
     }
     if (isDeleted) {
-      toast.success("Order deleted succesfully...");
-      dispatch({ type: DELETE_ORDER_RESET });
-      navigate("/admin/orders");
+      toast.success("Order deleted");
+      dispatch({ type: "DELETE_ORDER_RESET" });
+      dispatch(allOrders());
     }
-  }, [dispatch, error, isDeleted, navigate]);
+  }, [dispatch, error, deleteError, isDeleted]);
+
+  const onDelete = async (order) => {
+    const ok = await confirm({
+      title: `Delete order ${shortId(order._id)}?`,
+      body: "It is removed for the customer too.",
+      confirmLabel: "Delete",
+    });
+    if (ok) dispatch(deleteOrder(order._id));
+  };
 
   return (
     <>
@@ -114,13 +59,23 @@ const OrderList = () => {
       {confirmDialog}
       <div className="admin-page">
         <h1 className="my-4">All Orders</h1>
-        {loading ? (
+        <OrderToolbar filters={filters} onChange={setFilters} counts={counts} />
+        {loading && orders.length === 0 ? (
           <Loader />
         ) : (
-          <SimpleTable
-            data={setOrders()}
-            className="px-3"
-          />
+          <AdminTable
+            caption="All orders"
+            columns={COLUMNS}
+            count={shown.length}
+            total={orders.length}
+            noun={orders.length === 1 ? "order" : "orders"}
+            empty={orders.length ? "No orders match these filters." : "No orders yet."}
+            onClear={() => setFilters(DEFAULT_FILTERS)}
+          >
+            {shown.map((o) => (
+              <OrderRow key={o._id} order={o} onDelete={onDelete} />
+            ))}
+          </AdminTable>
         )}
       </div>
     </>
