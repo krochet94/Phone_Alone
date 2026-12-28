@@ -1,0 +1,6 @@
+dashboard.webp: 200, 10062 response body bytes
+orders.webp: 200, 10776 response body bytes
+products.webp: 200, 6250 response body bytes
+users.webp: 200, 8884 response body bytes
+reviews.webp: 200, 9128 response body bytes
+new-product.webp: 200, 10108 response body bytes
