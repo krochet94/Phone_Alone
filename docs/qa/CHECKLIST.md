@@ -364,3 +364,11 @@ Expect: step 1 shows Dashboard, Products, Orders, Users, Reviews (no Products su
 4. Fold the menu (round arrow button), then resize to 375px wide.
 5. Turn on reduced motion (OS setting or DevTools > Rendering > prefers-reduced-motion) and hover again.
 Expect: step 1 shows soft 3D clay icons in pastel room colours (bar chart, phone, box, two people, star), sharp and not cut off, on the dark menu and on the yellow highlight. Step 2 each icon loops a short animation while hovered or focused (bars rise and fall, phone turns, box lid opens, people bob, star flips) and settles back to the still icon when the pointer leaves. Step 3 the button shows a phone with a plus that spins on hover. Step 4 icons stay crisp and centred when folded and in the phone tab row. Step 5 icons stay still. In the Network tab each icon is one small `/images/admin/<name>.webp` (under 10 KB); screen readers do not announce the icons.
+
+### 9.21 Admin All Products table · agent
+1. Sign in with "Admin demo"; open All Products from the menu.
+2. Type "pixel" in Search, clear it; pick a brand; switch "Low stock only" on; then pick each Sort option.
+3. Set filters that match nothing, then press "Clear filters".
+4. On one row hover/press each action: Edit, View in store, Reviews, Delete (Cancel first, then Delete).
+5. Resize to 375px wide; turn on reduced motion.
+Expect: step 1 a table with picture (in the phone's room colours), name with brand under it, price as `$1,299.00`, stock number with a bar (red with a "Low"/"Out" tag at 5 or less), star rating with the number, review count, and four icon buttons; "Showing N of M products" above; the clay "New product" button still animates. Products load once (Network: one `/admin/products` call when opening the page). Step 2 the list and count update at once; the low-stock switch shows the same count as the menu's Products badge. Step 3 "No products match these filters." and the button restores all phones. Step 4 Edit opens the product form, View in store opens the product page in a new tab, Reviews opens `/admin/reviews?product=<id>` with that phone's reviews already loaded, Delete asks in the store dialog; as demo admin the delete is refused with a toast (403) and the phone stays. Step 5 the toolbar stacks, the table scrolls sideways inside its card, nothing overflows the page; bars do not animate with reduced motion.
