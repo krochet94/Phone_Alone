@@ -1,118 +1,62 @@
-import React, { useEffect } from "react";
-import { Link, useNavigate } from "react-router";
+import React, { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPencil, faTrash } from "@fortawesome/free-solid-svg-icons";
-import {
-  getAdminProducts,
-  deleteProduct,
-  clearErrors,
-} from "../../actions/productActions";
+import { getAdminProducts, deleteProduct, clearErrors } from "../../actions/productActions";
 import MetaData from "../layouts/MetaData";
 import Loader from "../layouts/Loader";
-import SimpleTable from "../layouts/SimpleTable";
 import { useConfirm } from "../layouts/ConfirmDialog";
+import { plural } from "../../lib/format";
 import ClayIcon from "./ClayIcon";
-import "../../App.css";
+import ProductToolbar from "./ProductToolbar";
+import ProductRow from "./ProductRow";
+import { DEFAULT_FILTERS, brandsOf, filterProducts, lowStockIds } from "./productTable";
+import "./productTable.css";
 
+const COLUMNS = [
+  { label: "Picture", hidden: true },
+  { label: "Name" },
+  { label: "Price", end: true },
+  { label: "Stock" },
+  { label: "Rating" },
+  { label: "Reviews", end: true },
+  { label: "Actions", hidden: true },
+];
+
+// Admin All Products. AdminLayout loads the list once; this page only reloads
+// it after a delete.
 const ProductList = () => {
   const dispatch = useDispatch();
   const [confirm, confirmDialog] = useConfirm();
-  const navigate = useNavigate();
-  const DELETE_PRODUCT_RESET = "DELETE_PRODUCT_RESET";
-  const { loading, error, products } = useSelector((state) => state.products);
-  const { error: deleteError, isDeleted } = useSelector(
-    (state) => state.product
-  );
+  const [filters, setFilters] = useState(DEFAULT_FILTERS);
+  const { loading, error, products = [] } = useSelector((state) => state.products);
+  const { error: deleteError, isDeleted } = useSelector((state) => state.product);
 
-  const setProducts = () => {
-    const data = {
-      columns: [
-        {
-          label: "ID",
-          field: "id",
-          sort: "asc",
-        },
-        {
-          label: "Name",
-          field: "name",
-          sort: "asc",
-        },
-        {
-          label: "Price",
-          field: "price",
-          sort: "asc",
-        },
-        {
-          label: "Stock",
-          field: "stock",
-          sort: "asc",
-        },
-        {
-          label: "Actions",
-          field: "actions",
-        },
-      ],
-      rows: [],
-    };
-
-    products.forEach((product) => {
-      data.rows.push({
-        id: product._id,
-        name: (
-          <>
-            <Link to={`/product/${product._id}`} target="_blank" rel="noreferrer">
-              {product.name}
-            </Link>
-          </>
-        ),
-        price: `$${product.price}`,
-        stock: product.stock,
-        actions: (
-          <>
-            <Link
-              to={`/admin/product/${product._id}`}
-              className="btn btn-primary py-1 px-2"
-              aria-label={`Edit ${product.name}`}
-            >
-              <FontAwesomeIcon icon={faPencil} />
-            </Link>
-            <button
-              className="btn btn-danger py-1 px-2"
-              aria-label={`Delete ${product.name}`}
-              onClick={async () => {
-                if (await confirm({ title: "Delete this product?", body: "It leaves the catalog and every cart.", confirmLabel: "Delete" })) {
-                  dispatch(deleteProduct(product._id));
-                }
-              }}
-            >
-              <FontAwesomeIcon icon={faTrash} />
-            </button>
-          </>
-        ),
-      });
-    });
-
-    return data;
-  };
+  const brands = useMemo(() => brandsOf(products), [products]);
+  const low = useMemo(() => lowStockIds(products), [products]);
+  const maxStock = useMemo(() => Math.max(0, ...products.map((p) => Number(p.stock) || 0)), [products]);
+  const shown = useMemo(() => filterProducts(products, filters), [products, filters]);
 
   useEffect(() => {
-    dispatch(getAdminProducts());
-    if (error) {
-      toast.error(error);
-      dispatch(clearErrors());
-    }
-    if (deleteError) {
-      toast.error(deleteError);
+    if (error || deleteError) {
+      toast.error(error || deleteError);
       dispatch(clearErrors());
     }
     if (isDeleted) {
-      toast.success("Product deleted succesfully...");
-      dispatch({ type: DELETE_PRODUCT_RESET });
-      navigate("/admin/products");
+      toast.success("Product deleted");
+      dispatch({ type: "DELETE_PRODUCT_RESET" });
+      dispatch(getAdminProducts());
     }
-  }, [dispatch, error, deleteError, isDeleted, navigate]);
+  }, [dispatch, error, deleteError, isDeleted]);
+
+  const onDelete = async (product) => {
+    const ok = await confirm({
+      title: `Delete ${product.name}?`,
+      body: "It leaves the catalog and every cart.",
+      confirmLabel: "Delete",
+    });
+    if (ok) dispatch(deleteProduct(product._id));
+  };
 
   return (
     <>
@@ -126,13 +70,42 @@ const ProductList = () => {
             New product
           </Link>
         </div>
-        {loading ? (
+        <ProductToolbar filters={filters} onChange={setFilters} brands={brands} lowCount={low.size} />
+        {loading && products.length === 0 ? (
           <Loader />
         ) : (
-          <SimpleTable
-            data={setProducts()}
-            className="px-3"
-          />
+          <>
+            <p className="product-count" aria-live="polite">
+              Showing {shown.length} of {plural(products.length, "product")}
+            </p>
+            <div className="table-responsive product-table-wrap">
+              <table className="table align-middle product-table">
+                <caption className="visually-hidden">All products</caption>
+                <thead>
+                  <tr>
+                    {COLUMNS.map((c) => (
+                      <th key={c.label} scope="col" className={c.end ? "text-end" : undefined}>
+                        {c.hidden ? <span className="visually-hidden">{c.label}</span> : c.label}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {shown.map((p) => (
+                    <ProductRow key={p._id} product={p} low={low.has(p._id)} maxStock={maxStock} onDelete={onDelete} />
+                  ))}
+                </tbody>
+              </table>
+              {shown.length === 0 && (
+                <div className="product-empty">
+                  <p className="mb-2">No products match these filters.</p>
+                  <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => setFilters(DEFAULT_FILTERS)}>
+                    Clear filters
+                  </button>
+                </div>
+              )}
+            </div>
+          </>
         )}
       </div>
     </>

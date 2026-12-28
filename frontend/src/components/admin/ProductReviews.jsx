@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useSearchParams } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -16,7 +17,9 @@ import "../../App.css";
 const ProductReviews = () => {
   const dispatch = useDispatch();
   const [confirm, confirmDialog] = useConfirm();
-  const [productId, setProductId] = useState("");
+  const [params] = useSearchParams();
+  const linkedId = params.get("product") || "";
+  const [productId, setProductId] = useState(linkedId);
   const DELETE_REVIEW_RESET = "DELETE_REVIEW_RESET";
   const { error, reviews } = useSelector((state) => state.productReviews);
   const { isDeleted } = useSelector((state) => state.review);
@@ -79,6 +82,11 @@ const ProductReviews = () => {
     return data;
   };
 
+  // Opened from All Products (?product=<id>): load that phone's reviews.
+  useEffect(() => {
+    if (linkedId) dispatch(getProductReviews(linkedId));
+  }, [dispatch, linkedId]);
+
   useEffect(() => {
     if (error) {
       toast.error(error);
@@ -111,7 +119,7 @@ const ProductReviews = () => {
                 <label htmlFor="productId_field">Enter Product ID</label>
                 <input
                   type="text"
-                  id="email_field"
+                  id="productId_field"
                   className="form-control"
                   value={productId}
                   onChange={(e) => setProductId(e.target.value)}
