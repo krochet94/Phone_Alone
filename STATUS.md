@@ -1,4 +1,4 @@
-# Status: Phone_Alone (updated 2026-12-28, admin redesign done)
+# Status: Phone_Alone (updated 2026-12-28, Claude QA Q7–Q15 done, QA back to Codex)
 
 Prod = `44eb45f` (https://phonealone.web.app, deployed 2026-12-28: hosting + functions + rules; `main` = `revamp`). Admin redesign phases 1–5 are live. Demo logins are public: shopper `demo@phonealone.test`, read-only admin `demo-admin` (DEMO_ADMIN_UID), both `demo12345`; one-click demo buttons live (`VITE_DEMO_PASSWORD` in `frontend/.env.production.local`). PhoneAlone is Carl's main employer showcase: lean rich and polished.
 
@@ -26,22 +26,25 @@ Prod = `44eb45f` (https://phonealone.web.app, deployed 2026-12-28: hosting + fun
   - Not eyeballed in a browser (Q19). All Products still uses its own table markup (could move onto `AdminTable`).
 - Tests: API 64/64 (unchanged), frontend 138/138, lint + build clean. QA 9.19 / Q15, 9.20 / Q16, 9.21 / Q17, 9.22 / Q18, 9.23 / Q19.
 
+- QA by Claude (Codex was out of usage): Q7–Q13 + Q15 run, report `docs/qa/reports/QA-2026-12-28-claude-q7-q15.md` (`4666962`), 25 checks pass. Findings F-007 (checklist stale), F-008 (phone header), F-009 (demo checklist ticks shared per browser).
+- `82d49cb` F-008 fix: below 576px the header row fits 375px (smaller logo word, tight gaps, Demo chip shows only "Demo"; logo word clips before the menu leaves the screen). Frontend 138/138, lint + build clean. Not deployed.
+
 ## In progress
-- Full QA run by Claude (Carl's ask, Codex usage is full): queue Q7–Q19, not started. Setup on spare ports (PhilOnce holds 8080/9099/5173): relay note `relay-2026-12-28-phonealone-qa-run.md` in the side-session notes folder. `f9e740a` adds `VITE_AUTH_EMULATOR_URL` for that.
+- Manual QA is back with Codex (Carl's call). Codex was running Q7–Q19 in parallel in this folder: its uncommitted `QUEUE.md` (Q7 `running`) and `docs/qa/evidence/*` are its own; never commit them. Claude killed processes on its QA ports during its run (node 19776, java 23440/33284) that may have been Codex's emulators.
 
 ## Next up
-1. Ask Carl for his next live-site issue (one at a time; short numbered replies with time estimates).
-2. Claude runs QA queue Q7–Q19 (see In progress), then fixes findings.
-3. Carl: update the portfolio's demo-login entry to `demo12345` and mention the admin demo.
+1. Codex: re-test F-008 (fixed 82d49cb), then queue Q16–Q19 (and mark Q7–Q13, Q15 from Claude's report if Carl agrees).
+2. Claude: fix F-007 (checklist: seed accounts are `admin@`/`shopper@` on the emulators, 24 phones, 2.1 → `google-pixel-9a`, rewrite 5.1) and any Codex findings. F-009 waits for Carl (per role or per browser).
+3. Deploy `82d49cb` (`--only hosting`) when Carl says so.
+4. Carl: update the portfolio's demo-login entry to `demo12345` and mention the admin demo.
 
 ## Possible follow-ups (not started)
 - `App.css` ~1,460 lines (pre-existing, over the 300 rule): split by area. 
 - Admin can still reach `/me/update` and `/password/update` (not linked; kept for the real admin).
 - Wishlist route has no per-user rate limit beyond the global one.
-- At 375px the header's Dashboard button is cut off on the right (pre-existing).
 
 ## QA
-- No open findings. Queue todo: Q7–Q19 (Q13 = 9.14–9.17 post-launch fixes, Q14 = 9.18 cache headers on live). Owner-only: 3.7, 6.4, 7.3, 7.4, 8.3.
+- Open: F-007 (checklist stale, minor), F-009 (minor, Carl decides); F-008 fixed 82d49cb, needs Codex re-test. Queue: Q7–Q13, Q15 have results in Claude report (lines not marked: Codex owns QUEUE.md now), Q16–Q19 todo. Owner-only: 3.7, 6.4, 7.3, 7.4, 8.3.
 
 ## Blockers / waiting on owner
 - Stripe test keys. Rotate the leaked MongoDB Atlas user and PayPal sandbox secret (still in public git history; most urgent). History rewrite: Carl's call.
@@ -52,7 +55,7 @@ Prod = `44eb45f` (https://phonealone.web.app, deployed 2026-12-28: hosting + fun
 - Demo lock stays: profile changes 403, demo reviews hidden and uncounted, hourly reset; demo admin writes 403 in `authenticate`.
 - Remove the portfolio demo-login entry, the one-click demo buttons and `VITE_DEMO_PASSWORD` before Stripe goes live.
 - All-Firebase on Blaze; deploy with `--project prod` (`--only hosting` for frontend/headers only); tests/emulators pin `demo-phone-alone`. Cost guards stay: rate limits, maxInstances 3, $10 kill switch. Never create prod accounts with passwords Claude picks.
-- `npm test` needs 8080/9099 free: stop only emulators you started (an orphaned java.exe Firestore emulator can survive stopping the task). If another project's emulators hold them, run the suite on spare ports with a temp copy of `firebase.json` (emulator ports 18080/19099/19199, hub 14400, logging 14500, ui off) via `firebase emulators:exec --config <copy>`, then delete the copy.
+- `npm test` needs 8080/9099 free: stop only emulators you started (an orphaned java.exe Firestore emulator can survive stopping the task). If another project's emulators hold them, run the suite on spare ports with a temp copy of `firebase.json` (emulator ports 18080/19099/19199, hub 14400, logging 14500, ui off) via `firebase emulators:exec --config <copy>`, then delete the copy. Port 9151 (Firestore websocket) may be another project's: set `firestore.websocketPort` in the copy. A second Vite for this folder needs `--bypass-lock`.
 - Auth store default `user` is `{}` (truthy): use `isAuthenticated` for "signed in".
 - The API owns the brand list (`BRANDS` in `functions/src/lib/validate.js`). Ratings 0–5, prices via `formatPrice`. Foldable = name matches fold/flip/razr.
 - On Windows, don't give two files in one folder names that differ only by case/extension.
