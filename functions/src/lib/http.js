@@ -8,7 +8,8 @@ class HttpError extends Error {
 const notFound = (what) => new HttpError(`${what} not found`, 404);
 
 // Express 5 forwards rejected promises from handlers to this middleware.
-// eslint-disable-next-line no-unused-vars
+// Express knows an error handler by its four parameters, so `next` stays
+// even though it is unused.
 function errorHandler(err, req, res, next) {
   const statusCode = err.statusCode || 500;
   if (statusCode >= 500) {
