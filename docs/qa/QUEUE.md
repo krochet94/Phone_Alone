@@ -31,6 +31,7 @@ Status: `todo` · `running` · `done → reports/…` · `blocked: <why>`
 - [done → reports/QA-2026-12-28-q20-writable-admin.md] Q20 · re-test F-011 (9.21 step 5 at 375 × 812 and 768 px) and F-007 (1.1–1.4, 2.1, 5.1–5.3 against the seed), then the writable-admin branches as `admin@phonealone.test` (setup in CHECKLIST "How to read a check"): 5.4 (creates `QA-TEST Phone`), 9.21 step 4 (confirm Delete on it: demo admin 403, then admin), 9.22 step 5 (delete your own QA-TEST review), 9.23 steps 2 and 4 · built in a248fb2, 2132d1e · phone product toolbar one control per row; checklist uses the seed accounts, 24 phones and the current dashboard.
 - [done → reports/QA-2026-12-28-q21-role-ticks.md] Q21 · re-test F-009 (9.16 steps 1–4: Shopper demo opens a 360° view, then Admin demo in the same browser sees 0 ticks until it does things itself; log back in as Shopper demo and the 360° tick is still there) · built in 7b8faa4 · demo checklist ticks per role.
 - [done → reports/QA-2026-12-28-q22-fixes-order.md] Q22 · re-test F-011 (9.21 step 5 at 375, 768, 1024, 1280 px) and F-007 (1.4), then 9.23 step 2 writable branch: run `npm run qa:order`, open the printed `qa-test-…` order, "Mark as Shipped" as the demo admin (403), then as `admin@phonealone.test` (stepper moves, Processing badge drops by one) · built in da0feea, 6ec8fdd · toolbar wraps by its own width; QA order script.
+- [todo] Q23 · re-test F-010 (9.20: each `/images/admin/*.webp` under 10 KB, icons look the same) · built in 7d76629 · admin icon strips at WebP quality 80.
 
 ## Blocked (needs the owner first)
 
