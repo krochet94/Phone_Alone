@@ -37,6 +37,8 @@ Status: `todo` · `running` · `done → reports/…` · `blocked: <why>`
 
 - [done → reports/QA-2026-12-29-q25-f012-retest.md] Q25 · re-test F-012 / 3.7 on live, one owner-authorized test checkout · built in 7c081ef · success, Processing order, stock 17 to 16.
 
+- todo Q26 · 9.24, then 1.1, 3.1, 6.1 at 375 × 812 on the emulators · built in 503def5 · presentability refactor phase 1: App.css split by area into frontend/src/styles (no visual change expected).
+
 ## Blocked (needs the owner first)
 
 - none
