@@ -1,18 +1,31 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { toast } from "sonner";
 import MetaData from "../layouts/MetaData";
 import { Link, useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
-import { addItemToCart, removeItemFromCart } from "../../actions/cartActions";
+import { addItemToCart, refreshCart, removeItemFromCart } from "../../actions/cartActions";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import QuantityStepper from "../layouts/QuantityStepper";
 import { formatPrice, plural } from "../../lib/format";
 import { roomStyle } from "../../lib/room";
+import { useConfirm } from "../layouts/ConfirmDialog";
 
 const Cart = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { cartItems } = useSelector((state) => state.cart);
+  const { isAuthenticated } = useSelector((state) => state.auth);
+  const [confirm, confirmDialog] = useConfirm();
+
+  // Re-check the saved cart against the catalog once per visit.
+  useEffect(() => {
+    dispatch(refreshCart()).then((removed) => {
+      if (removed.length) {
+        toast.info(`Removed from your cart (no longer available): ${removed.join(", ")}`);
+      }
+    });
+  }, [dispatch]);
   const incQuantity = (id, quantity, stock) => {
     const newQuantity = quantity + 1;
     if (newQuantity > stock) return;
@@ -30,7 +43,7 @@ const Cart = () => {
   };
 
   const checkoutHandler = () => {
-    navigate("/login?redirect=shipping");
+    navigate(isAuthenticated ? "/shipping" : "/login?redirect=/shipping");
   };
 
   const totalUnits = cartItems.reduce(
@@ -44,6 +57,7 @@ const Cart = () => {
   return (
     <>
       <MetaData title="Your Cart" />
+      {confirmDialog}
       <div className="container page">
         {cartItems.length === 0 ? (
           <div className="empty-state empty-cart">
@@ -83,10 +97,13 @@ const Cart = () => {
                         id="delete_cart_item"
                         className="btn btn-link"
                         aria-label={`Remove ${item.name} from cart`}
-                        onClick={() => {
-                          if (window.confirm("Remove this item from your cart?")) {
-                            removeCartItemHandler(item.product);
-                          }
+                        onClick={async () => {
+                          const ok = await confirm({
+                            title: "Remove from cart?",
+                            body: `${item.name} will be taken out of your cart.`,
+                            confirmLabel: "Remove",
+                          });
+                          if (ok) removeCartItemHandler(item.product);
                         }}
                       >
                         <FontAwesomeIcon icon={faTrash} />

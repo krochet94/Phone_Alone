@@ -13,10 +13,12 @@ import MetaData from "../layouts/MetaData";
 import Loader from "../layouts/Loader";
 import Sidebar from "./Sidebar";
 import SimpleTable from "../layouts/SimpleTable";
+import { useConfirm } from "../layouts/ConfirmDialog";
 import "../../App.css";
 
 const OrderList = () => {
   const dispatch = useDispatch();
+  const [confirm, confirmDialog] = useConfirm();
   const navigate = useNavigate();
   const DELETE_ORDER_RESET = "DELETE_ORDER_RESET";
   const { loading, error, orders } = useSelector((state) => state.allOrders);
@@ -78,10 +80,8 @@ const OrderList = () => {
             <button
               className="btn btn-danger py-1 px-2 ms-2"
               aria-label={`Delete order ${order._id}`}
-              onClick={() => {
-                if (
-                  window.confirm("Are you sure you want to delete this order?")
-                ) {
+              onClick={async () => {
+                if (await confirm({ title: "Delete this order?", body: "It is removed for the customer too.", confirmLabel: "Delete" })) {
                   dispatch(deleteOrder(order._id));
                 }
               }}
@@ -112,6 +112,7 @@ const OrderList = () => {
   return (
     <>
       <MetaData title="All Orders - Admin" />
+      {confirmDialog}
       <div className="row">
         <div className="col-12 col-md-3">
           <Sidebar />

@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { safeRedirect } from "../../lib/redirect";
+import { adminLanding, isAdmin } from "../../lib/roles";
 import "../../App.css";
 import { Link, useNavigate, useLocation } from "react-router";
 import { toast } from "sonner";
@@ -12,22 +14,22 @@ const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { search } = useLocation();
-  const redirect = search ? `/${search.split("=")[1]}` : "/";
+  const redirect = safeRedirect(search);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const { isAuthenticated, error, loading } = useSelector(
+  const { isAuthenticated, error, loading, user } = useSelector(
     (state) => state.auth
   );
 
   useEffect(() => {
     if (isAuthenticated) {
-      navigate(redirect);
+      navigate(isAdmin(user) ? adminLanding(redirect) : redirect, { replace: true });
     }
     if (error) {
       toast.error(error);
       dispatch(clearErrors());
     }
-  }, [dispatch, error, isAuthenticated, navigate, redirect]);
+  }, [dispatch, error, isAuthenticated, navigate, redirect, user]);
 
   const submitHandler = (e) => {
     e.preventDefault();

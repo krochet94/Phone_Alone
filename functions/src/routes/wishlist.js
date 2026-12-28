@@ -1,13 +1,13 @@
 const { Router } = require("express");
 const { FieldValue } = require("firebase-admin/firestore");
 const { db } = require("../firebase");
-const { authenticate } = require("../middleware/auth");
+const { customerOnly } = require("../middleware/auth");
 const { HttpError, notFound } = require("../lib/http");
 const { productSummary } = require("../lib/summary");
 
 // Saved phones, kept on the profile as a list of product ids. The demo
 // customer may use it (the hourly reset puts its sample list back); the demo
-// admin cannot (its writes stop in `authenticate`).
+// admin, like every admin, cannot (`customerOnly`).
 const router = Router();
 const users = db.collection("users");
 const products = db.collection("products");
@@ -30,9 +30,9 @@ const productId = (req) => {
   return id;
 };
 
-router.get("/me/wishlist", authenticate, (req, res) => reply(res, req.user._id));
+router.get("/me/wishlist", customerOnly, (req, res) => reply(res, req.user._id));
 
-router.put("/me/wishlist/:id", authenticate, async (req, res) => {
+router.put("/me/wishlist/:id", customerOnly, async (req, res) => {
   const id = productId(req);
   if (!(await products.doc(id).get()).exists) throw notFound("Product");
   const current = req.user.wishlist || [];
@@ -43,7 +43,7 @@ router.put("/me/wishlist/:id", authenticate, async (req, res) => {
   await reply(res, req.user._id);
 });
 
-router.delete("/me/wishlist/:id", authenticate, async (req, res) => {
+router.delete("/me/wishlist/:id", customerOnly, async (req, res) => {
   await users.doc(req.user._id).update({ wishlist: FieldValue.arrayRemove(productId(req)) });
   await reply(res, req.user._id);
 });

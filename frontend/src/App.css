@@ -342,14 +342,23 @@ h6 {
   color: #fff;
 }
 
-@media (max-width: 767.98px) {
+/* Below xl the account actions need the whole first row, so the search
+   moves to its own row instead of being squeezed to a sliver. */
+@media (max-width: 1199.98px) {
   .header-inner {
     grid-template-columns: auto auto;
     justify-content: space-between;
+    row-gap: 0.6rem;
   }
   .header-search {
     grid-column: 1 / -1;
     grid-row: 2;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .header-actions {
+    gap: 0.5rem;
   }
 }
 
@@ -1378,6 +1387,7 @@ input[type="number"] {
   }
   .showroom-room {
     position: relative; /* anchor for the 360° button */
+    top: auto; /* drop the sticky offset, or the frame slides over the title */
     max-width: 480px;
     width: 100%;
     margin: 0 auto;

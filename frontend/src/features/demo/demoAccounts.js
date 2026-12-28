@@ -18,3 +18,12 @@ export const CHECKLIST = [
   { key: "quiz", label: "Take the Find my phone quiz", to: "/find" },
   { key: "order", label: "Open an order's timeline", to: "/orders/me" },
 ];
+
+// The read-only demo admin gets its own list: admins browse the store view-only.
+export const ADMIN_CHECKLIST = [
+  { key: "admin-dashboard", label: "Read the dashboard KPIs and revenue chart", to: "/dashboard" },
+  { key: "admin-order", label: "Open an order to process", to: "/admin/orders" },
+  { key: "admin-product", label: "Open a product's edit form", to: "/admin/products" },
+  { key: "admin-users", label: "See customers with masked emails", to: "/admin/users" },
+  { key: "spin", label: "Turn a phone in 360° on the storefront", to: "/product/google-pixel-9a" },
+];

@@ -1,7 +1,7 @@
 const { Router } = require("express");
 const { FieldValue } = require("firebase-admin/firestore");
 const { db } = require("../firebase");
-const { authenticate, authorizeRoles } = require("../middleware/auth");
+const { authenticate, authorizeRoles, customerOnly } = require("../middleware/auth");
 const { HttpError, notFound } = require("../lib/http");
 const { serializeDoc } = require("../lib/serialize");
 const { redactOrder } = require("../lib/redact");
@@ -54,7 +54,7 @@ module.exports = function ordersRouter({ stripe }) {
   const router = Router();
 
   // Step 1 of checkout: the server prices the cart and opens a Stripe PaymentIntent.
-  router.post("/payment/process", authenticate, async (req, res) => {
+  router.post("/payment/process", customerOnly, async (req, res) => {
     const client = requireStripe(stripe);
     const lines = parseCartLines(req.body.orderItems);
     const { totals } = await priceCart(lines, (ref) => ref.get());
@@ -70,7 +70,7 @@ module.exports = function ordersRouter({ stripe }) {
 
   // Step 2: after Stripe confirms the card, the order is created in a transaction
   // that re-prices the cart, checks the paid amount and decrements stock.
-  router.post("/order/new", authenticate, async (req, res) => {
+  router.post("/order/new", customerOnly, async (req, res) => {
     const client = requireStripe(stripe);
     const lines = parseCartLines(req.body.orderItems);
     const shippingInfo = parseShippingInfo(req.body.shippingInfo);
@@ -118,7 +118,7 @@ module.exports = function ordersRouter({ stripe }) {
     res.status(201).json({ success: true, order: present(await ref.get()) });
   });
 
-  router.get("/orders/me", authenticate, async (req, res) => {
+  router.get("/orders/me", customerOnly, async (req, res) => {
     const snap = await orders.where("user", "==", req.user._id).get();
     const list = snap.docs.map(present).sort(byNewest);
     res.json({ success: true, orders: list });

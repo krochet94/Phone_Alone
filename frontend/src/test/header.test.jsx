@@ -17,15 +17,30 @@ describe("Header", () => {
     expect(screen.getByRole("link", { name: "Log in" })).toHaveAttribute("href", "/login");
   });
 
-  it("shows the account menu for signed-in users", async () => {
+  it("shows the account menu for signed-in shoppers", async () => {
     renderWithProviders(<Header />, {
-      state: { cart: cart(1), auth: { loading: false, isAuthenticated: true, user: { name: "Ana", role: "admin" } } },
+      state: { cart: cart(1), auth: { loading: false, isAuthenticated: true, user: { _id: "u1", name: "Ana", role: "user" } } },
     });
     expect(screen.getByRole("link", { name: "Cart, 1 item" })).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole("button", { name: /ana/i }));
-    expect(await screen.findByRole("link", { name: "Dashboard" })).toHaveAttribute("href", "/dashboard");
-    expect(screen.getByRole("link", { name: "Orders" })).toHaveAttribute("href", "/orders/me");
+    expect(await screen.findByRole("link", { name: "Orders" })).toHaveAttribute("href", "/orders/me");
+    expect(screen.getByRole("link", { name: "Wishlist" })).toHaveAttribute("href", "/wishlist");
+    expect(screen.queryByRole("link", { name: "Dashboard" })).not.toBeInTheDocument();
+  });
+
+  it("gives admins the admin pages and no cart or wishlist", async () => {
+    renderWithProviders(<Header />, {
+      state: { cart: cart(1), auth: { loading: false, isAuthenticated: true, user: { _id: "a1", name: "Ana", role: "admin" } } },
+    });
+    expect(screen.queryByRole("link", { name: /^Cart/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /wishlist/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute("href", "/dashboard");
+
+    await userEvent.click(screen.getByRole("button", { name: /ana/i }));
+    expect(await screen.findByRole("link", { name: "Orders" })).toHaveAttribute("href", "/admin/orders");
+    expect(screen.getByRole("link", { name: "Users" })).toHaveAttribute("href", "/admin/users");
+    expect(screen.queryByRole("link", { name: "Profile" })).not.toBeInTheDocument();
   });
 
   it("searches by keyword and goes home on an empty search", async () => {

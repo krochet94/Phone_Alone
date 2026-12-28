@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router";
 import { useSelector } from "react-redux";
+import { isAdmin } from "../../lib/roles";
 import { demoLoginEnabled } from "./demoAccounts";
 import "./demo.css";
 
@@ -27,7 +28,8 @@ const WelcomeTour = () => {
   const [open, setOpen] = useState(() => !seen());
   const [step, setStep] = useState(0);
   const steps = STEPS.filter((s) => !s.needsDemo || (demoLoginEnabled() && !user));
-  if (!open || pathname !== "/" || !steps.length) return null;
+  // Shopper tips only: admins browse the storefront view-only.
+  if (!open || pathname !== "/" || !steps.length || isAdmin(user)) return null;
 
   const close = () => {
     localStorage.setItem(KEY, "1");

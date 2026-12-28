@@ -6,6 +6,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHeart } from "@fortawesome/free-solid-svg-icons";
 import { selectSavedIds, toggleWishlist } from "./wishlistSlice";
 import { markTried } from "../../lib/tried";
+import { isAdmin } from "../../lib/roles";
 import "./wishlist.css";
 
 // Heart button: saves a phone to (or removes it from) the shopper's wishlist.
@@ -15,6 +16,8 @@ const WishlistToggle = ({ product, className = "card-action", withText = false }
   const navigate = useNavigate();
   const user = useSelector((state) => state.auth.user);
   const on = useSelector(selectSavedIds).includes(product._id);
+
+  if (isAdmin(user)) return null;
 
   const click = async (e) => {
     e.preventDefault();

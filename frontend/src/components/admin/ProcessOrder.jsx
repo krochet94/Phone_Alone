@@ -11,8 +11,10 @@ import MetaData from "../layouts/MetaData";
 import Loader from "../layouts/Loader";
 import Sidebar from "./Sidebar";
 import "../../App.css";
+import { useMarkTried } from "../../lib/tried";
 
 const ProcessOrder = () => {
+  useMarkTried("admin-order");
   const { loading, order = {} } = useSelector((state) => state.orderDetails);
   const { error, isUpdated } = useSelector((state) => state.order);
   const {

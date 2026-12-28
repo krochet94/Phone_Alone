@@ -66,20 +66,52 @@ describe("Cart page", () => {
     expect(JSON.parse(localStorage.getItem("cartItems"))[0].quantity).toBe(2);
   });
 
-  it("removes an item after confirmation", async () => {
-    vi.spyOn(window, "confirm").mockReturnValue(true);
+  it("removes an item only after confirming in the store's own dialog", async () => {
+    const native = vi.spyOn(window, "confirm");
     renderWithProviders(<Cart />, withItems([item(), item({ product: "p2", name: "iPhone SE" })]));
 
     await userEvent.click(screen.getByRole("button", { name: "Remove iPhone SE from cart" }));
+    const dialog = await screen.findByRole("dialog", { name: "Remove from cart?" });
+    await userEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+    expect(screen.getByText("iPhone SE")).toBeInTheDocument();
 
-    expect(screen.queryByText("iPhone SE")).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /your cart \(1 item\)/i })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Remove iPhone SE from cart" }));
+    await userEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Remove" }));
+
+    expect(await screen.findByRole("heading", { name: /your cart \(1 item\)/i })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "iPhone SE" })).not.toBeInTheDocument();
+    expect(native).not.toHaveBeenCalled();
   });
 
-  it("sends shoppers to log in before shipping", async () => {
+  it("sends signed-out shoppers to log in, then shipping", async () => {
     renderWithProviders(<Cart />, withItems([item()]));
     await userEvent.click(screen.getByRole("button", { name: "Check out" }));
     expect(screen.getByTestId("location")).toHaveTextContent("/login");
+  });
+
+  it("sends signed-in shoppers straight to shipping", async () => {
+    renderWithProviders(<Cart />, {
+      state: { cart: { cartItems: [item()], shippingInfo: {} }, auth: { isAuthenticated: true, loading: false, user: { _id: "u1" } } },
+      route: "/cart",
+    });
+    await userEvent.click(screen.getByRole("button", { name: "Check out" }));
+    expect(screen.getByTestId("location")).toHaveTextContent("/shipping");
+  });
+
+  it("drops phones that left the catalog and refreshes the rest", async () => {
+    vi.spyOn(axios, "get").mockImplementation((url) =>
+      url.endsWith("/gone")
+        ? Promise.reject({ response: { status: 404 } })
+        : Promise.resolve({ data: { product: phone({ price: 799, stock: 2 }) } })
+    );
+    const { store } = renderWithProviders(
+      <Cart />,
+      withItems([item({ quantity: 4 }), item({ product: "gone", name: "Infinix Hot 11s" })])
+    );
+
+    expect(await screen.findByRole("heading", { name: /your cart \(1 item\)/i })).toBeInTheDocument();
+    const [kept] = store.getState().cart.cartItems;
+    expect(kept).toMatchObject({ product: "p1", price: 799, quantity: 2 });
   });
 
   it("has no detectable accessibility violations", async () => {

@@ -22,6 +22,8 @@ import SpinViewer from "../../features/spin/SpinViewer";
 import { hasSpin } from "../../features/spin/spin";
 import ProductSpecs from "./ProductSpecs";
 import RelatedPhones from "./RelatedPhones";
+import AdminProductBox from "./AdminProductBox";
+import { isAdmin } from "../../lib/roles";
 import "./product.css";
 
 // Seeded phones have a back view then a front view.
@@ -84,11 +86,12 @@ const ProductDetails = () => {
   const [searchParams] = useSearchParams();
   const askReview = searchParams.get("review") === "1";
   const isDemo = Boolean(user && user.demo);
+  const admin = isAdmin(user);
 
   // "Review this phone" on a delivered order links here with ?review=1.
   useEffect(() => {
-    if (askReview && user) setReviewShow(true);
-  }, [askReview, user]);
+    if (askReview && user && !admin) setReviewShow(true);
+  }, [askReview, user, admin]);
 
   useEffect(() => {
     dispatch(getProductDetails(id));
@@ -137,7 +140,7 @@ const ProductDetails = () => {
             <h1 className="product-title">{product.name}</h1>
             <Rating value={product.rating} reviews={product.numOfReviews} />
             <p id="product_price">{formatPrice(product.price)}</p>
-            <BuyBox product={product} />
+            {admin ? <AdminProductBox product={product} /> : <BuyBox product={product} />}
 
             <h2 className="h5 mt-4">Specs</h2>
             <ProductSpecs specs={product.specs} />
@@ -154,7 +157,7 @@ const ProductDetails = () => {
               Sold by: <strong>{product.seller}</strong>
             </p>
 
-            {user ? (
+            {admin ? null : user ? (
               <button id="review_btn" type="button" className="btn btn-primary mt-4" onClick={() => setReviewShow(true)}>
                 Submit Your Review
               </button>

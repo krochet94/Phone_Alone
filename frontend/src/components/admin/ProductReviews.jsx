@@ -11,10 +11,12 @@ import {
 import MetaData from "../layouts/MetaData";
 import Sidebar from "./Sidebar";
 import SimpleTable from "../layouts/SimpleTable";
+import { useConfirm } from "../layouts/ConfirmDialog";
 import "../../App.css";
 
 const ProductReviews = () => {
   const dispatch = useDispatch();
+  const [confirm, confirmDialog] = useConfirm();
   const [productId, setProductId] = useState("");
   const DELETE_REVIEW_RESET = "DELETE_REVIEW_RESET";
   const { error, reviews } = useSelector((state) => state.productReviews);
@@ -62,10 +64,8 @@ const ProductReviews = () => {
             <button
               className="btn btn-danger py-1 px-2 ms-2"
               aria-label={`Delete review by ${review.name}`}
-              onClick={() => {
-                if (
-                  window.confirm("Are you sure you want to delete this review?")
-                ) {
+              onClick={async () => {
+                if (await confirm({ title: "Delete this review?", body: "The product rating is recalculated.", confirmLabel: "Delete" })) {
                   dispatch(deleteReview(review._id, productId));
                 }
               }}
@@ -96,6 +96,7 @@ const ProductReviews = () => {
   return (
     <>
       <MetaData title="All Product Reviews - Admin" />
+      {confirmDialog}
       <div className="row">
         <div className="col-12 col-md-3">
           <Sidebar />

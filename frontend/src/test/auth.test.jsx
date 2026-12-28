@@ -121,3 +121,13 @@ describe("route guards", () => {
     expect(screen.queryByRole("heading")).not.toBeInTheDocument();
   });
 });
+
+describe("safeRedirect", () => {
+  it("keeps same-site paths and rejects other hosts", async () => {
+    const { safeRedirect } = await import("../lib/redirect");
+    expect(safeRedirect("")).toBe("/");
+    expect(safeRedirect("?redirect=shipping")).toBe("/shipping");
+    expect(safeRedirect("?redirect=/shipping")).toBe("/shipping");
+    expect(safeRedirect("?redirect=//evil.example")).toBe("/");
+  });
+});

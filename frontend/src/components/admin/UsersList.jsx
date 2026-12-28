@@ -13,10 +13,14 @@ import MetaData from "../layouts/MetaData";
 import Loader from "../layouts/Loader";
 import Sidebar from "./Sidebar";
 import SimpleTable from "../layouts/SimpleTable";
+import { useConfirm } from "../layouts/ConfirmDialog";
 import "../../App.css";
+import { useMarkTried } from "../../lib/tried";
 
 const UserList = () => {
+  useMarkTried("admin-users");
   const dispatch = useDispatch();
+  const [confirm, confirmDialog] = useConfirm();
   const navigate = useNavigate();
   const DELETE_USER_RESET = "DELETE_USER_RESET";
   const { loading, error, users } = useSelector((state) => state.allUsers);
@@ -71,10 +75,8 @@ const UserList = () => {
             <button
               className="btn btn-danger py-1 px-2"
               aria-label={`Delete ${user.name}`}
-              onClick={() => {
-                if (
-                  window.confirm("Are you sure you want to delete this user?")
-                ) {
+              onClick={async () => {
+                if (await confirm({ title: "Delete this user?", body: "Their account and sign-in are removed.", confirmLabel: "Delete" })) {
                   dispatch(deleteUser(user._id));
                 }
               }}
@@ -105,6 +107,7 @@ const UserList = () => {
   return (
     <>
       <MetaData title="All Users - Admin" />
+      {confirmDialog}
       <div className="row">
         <div className="col-12 col-md-3">
           <Sidebar />

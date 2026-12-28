@@ -18,7 +18,7 @@ const CatalogToolbar = ({ filters, sort, onPreset, onSort }) => (
       ))}
     </div>
     <div className="catalog-sort">
-      <label htmlFor="sort_by" className="small text-muted me-2">Sort by</label>
+      <label htmlFor="sort_by" className="catalog-sort-label">Sort by</label>
       <select id="sort_by" className="form-select form-select-sm" value={sort} onChange={(e) => onSort(e.target.value)}>
         {SORTS.map((s) => (
           <option key={s.value} value={s.value}>{s.label}</option>

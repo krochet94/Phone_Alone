@@ -1,7 +1,7 @@
 const { Router } = require("express");
 const { FieldValue } = require("firebase-admin/firestore");
 const { auth, db } = require("../firebase");
-const { authenticate, authorizeRoles } = require("../middleware/auth");
+const { authenticate, authorizeRoles, customerOnly } = require("../middleware/auth");
 const { HttpError, notFound } = require("../lib/http");
 const { serializeDoc } = require("../lib/serialize");
 const { requireEmail, requireString, parseShippingInfo, ROLES } = require("../lib/validate");
@@ -101,7 +101,7 @@ router.put("/me/update", authenticate, async (req, res) => {
 });
 
 // The default shipping address, used to prefill checkout.
-router.put("/me/shipping", authenticate, async (req, res) => {
+router.put("/me/shipping", customerOnly, async (req, res) => {
   refuseDemo(req.user._id);
   const shippingInfo = parseShippingInfo(req.body.shippingInfo);
   await users.doc(req.user._id).update({ shippingInfo });
@@ -110,7 +110,7 @@ router.put("/me/shipping", authenticate, async (req, res) => {
 
 // Every review the signed-in customer wrote, newest product first. Includes the
 // demo account's reviews, which the public catalog leaves out.
-router.get("/me/reviews", authenticate, async (req, res) => {
+router.get("/me/reviews", customerOnly, async (req, res) => {
   const snap = await db.collection("products").orderBy("createdAt", "desc").get();
   const reviews = [];
   for (const doc of snap.docs) {

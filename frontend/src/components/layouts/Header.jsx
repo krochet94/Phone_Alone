@@ -2,11 +2,11 @@ import React from "react";
 import { Link, NavLink } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
-import { Dropdown } from "react-bootstrap";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCartShopping } from "@fortawesome/free-solid-svg-icons";
 import Search from "./Search";
-import Avatar from "./Avatar";
+import AccountMenu from "./AccountMenu";
+import { isAdmin } from "../../lib/roles";
 import { logout } from "../../actions/userActions";
 import WishlistLink from "../../features/wishlist/WishlistLink";
 import DemoChip from "../../features/demo/DemoChip";
@@ -16,6 +16,8 @@ const Header = () => {
   const { loading, user } = useSelector((state) => state.auth);
   const { cartItems } = useSelector((state) => state.cart);
   const cartCount = cartItems.length;
+  // Admins browse view-only: no cart or wishlist, a way back to the dashboard.
+  const admin = isAdmin(user);
 
   const logoutHandler = () => {
     dispatch(logout());
@@ -36,49 +38,31 @@ const Header = () => {
 
         <div className="header-actions">
           <DemoChip />
-          {user && <WishlistLink />}
-          <NavLink
-            to="/cart"
-            className="cart-link"
-            aria-label={`Cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
-          >
-            <FontAwesomeIcon icon={faCartShopping} aria-hidden="true" />
-            <span className="d-none d-sm-inline ms-2" aria-hidden="true">
-              Cart
-            </span>
-            <span id="cart_count" aria-hidden="true">
-              {cartCount}
-            </span>
-          </NavLink>
+          {admin ? (
+            <NavLink to="/dashboard" className="btn btn-primary btn-sm" id="dashboard_btn">
+              Dashboard
+            </NavLink>
+          ) : (
+            <>
+              {user && <WishlistLink />}
+              <NavLink
+                to="/cart"
+                className="cart-link"
+                aria-label={`Cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
+              >
+                <FontAwesomeIcon icon={faCartShopping} aria-hidden="true" />
+                <span className="d-none d-sm-inline ms-2" aria-hidden="true">
+                  Cart
+                </span>
+                <span id="cart_count" aria-hidden="true">
+                  {cartCount}
+                </span>
+              </NavLink>
+            </>
+          )}
 
           {user ? (
-            <Dropdown align="end">
-              <Dropdown.Toggle className="dropdown-toggle-prof" id="user_menu">
-                <Avatar src={user.avatar?.url} alt="" className="avatar-nav rounded-circle" />
-                <span className="d-none d-md-inline">{user.name}</span>
-                <span className="visually-hidden d-md-none">Account menu for {user.name}</span>
-              </Dropdown.Toggle>
-              <Dropdown.Menu>
-                {user.role === "admin" && (
-                  <Dropdown.Item as={NavLink} to="/dashboard">
-                    Dashboard
-                  </Dropdown.Item>
-                )}
-                <Dropdown.Item as={NavLink} to="/me">
-                  Profile
-                </Dropdown.Item>
-                <Dropdown.Item as={NavLink} to="/orders/me">
-                  Orders
-                </Dropdown.Item>
-                <Dropdown.Item as={NavLink} to="/wishlist">
-                  Wishlist
-                </Dropdown.Item>
-                <Dropdown.Divider />
-                <Dropdown.Item as={Link} to="/" className="text-danger" onClick={logoutHandler}>
-                  Log out
-                </Dropdown.Item>
-              </Dropdown.Menu>
-            </Dropdown>
+            <AccountMenu user={user} onLogout={logoutHandler} />
           ) : (
             loading === false && (
               <NavLink to="/login" className="btn btn-primary" id="login_btn">

@@ -1,7 +1,7 @@
 const { Router } = require("express");
 const { FieldValue } = require("firebase-admin/firestore");
 const { db } = require("../firebase");
-const { authenticate, authorizeRoles } = require("../middleware/auth");
+const { authenticate, authorizeRoles, customerOnly } = require("../middleware/auth");
 const { HttpError, notFound } = require("../lib/http");
 const { serializeDoc } = require("../lib/serialize");
 const { filterProducts, paginate, RES_PER_PAGE, sortProducts } = require("../lib/productQuery");
@@ -114,7 +114,7 @@ router.delete("/admin/product/:id", adminOnly, async (req, res) => {
 });
 
 // One review per user: the review id is the reviewer's uid, so re-reviewing edits it.
-router.put("/review", authenticate, async (req, res) => {
+router.put("/review", customerOnly, async (req, res) => {
   const rating = requireNumber(req.body.rating, "a rating", { min: 1, max: 5 });
   const comment = requireString(req.body.comment, "a comment", 1000);
   const ref = products.doc(requireString(req.body.productId, "a product id", 128));

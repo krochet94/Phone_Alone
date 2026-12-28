@@ -47,4 +47,17 @@ const authorizeRoles =
     next();
   };
 
-module.exports = { authenticate, authorizeRoles };
+// Shopper-only routes (checkout, own orders, wishlist, reviews, saved address).
+// Admins browse the store view-only, so their token is refused here; this
+// runs after `authenticate`.
+function customersOnly(req, res, next) {
+  if (req.user.role === "admin") {
+    throw new HttpError("Admin accounts browse the store view-only", 403);
+  }
+  next();
+}
+
+// The usual pair for a shopper route.
+const customerOnly = [authenticate, customersOnly];
+
+module.exports = { authenticate, authorizeRoles, customersOnly, customerOnly };

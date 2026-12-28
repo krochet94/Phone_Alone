@@ -42,3 +42,4 @@
 
 .rooms-related { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 991.98px) { .rooms-related { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.admin-product-box { padding: 1rem 1.25rem; }

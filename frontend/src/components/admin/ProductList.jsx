@@ -13,10 +13,12 @@ import MetaData from "../layouts/MetaData";
 import Loader from "../layouts/Loader";
 import Sidebar from "./Sidebar";
 import SimpleTable from "../layouts/SimpleTable";
+import { useConfirm } from "../layouts/ConfirmDialog";
 import "../../App.css";
 
 const ProductList = () => {
   const dispatch = useDispatch();
+  const [confirm, confirmDialog] = useConfirm();
   const navigate = useNavigate();
   const DELETE_PRODUCT_RESET = "DELETE_PRODUCT_RESET";
   const { loading, error, products } = useSelector((state) => state.products);
@@ -79,12 +81,8 @@ const ProductList = () => {
             <button
               className="btn btn-danger py-1 px-2"
               aria-label={`Delete ${product.name}`}
-              onClick={() => {
-                if (
-                  window.confirm(
-                    "Are you sure you want to delete this product?"
-                  )
-                ) {
+              onClick={async () => {
+                if (await confirm({ title: "Delete this product?", body: "It leaves the catalog and every cart.", confirmLabel: "Delete" })) {
                   dispatch(deleteProduct(product._id));
                 }
               }}
@@ -119,6 +117,7 @@ const ProductList = () => {
   return (
     <>
       <MetaData title="All Products - Admin" />
+      {confirmDialog}
       <div className="row">
         <div className="col-12 col-md-3">
           <Sidebar />

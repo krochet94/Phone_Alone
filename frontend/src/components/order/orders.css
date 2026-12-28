@@ -6,6 +6,12 @@
   padding: 2.5rem 1rem 4rem;
 }
 
+/* Below lg, follow Bootstrap's container widths so the page lines up with
+   the header instead of running edge to edge. */
+@media (max-width: 991.98px) { .page-narrow { max-width: 720px; } }
+@media (max-width: 767.98px) { .page-narrow { max-width: 540px; } }
+@media (max-width: 575.98px) { .page-narrow { max-width: none; } }
+
 .status-pill {
   display: inline-block;
   padding: 0.2rem 0.7rem;

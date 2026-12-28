@@ -12,6 +12,7 @@ import { formatPrice } from "../../lib/format";
 import { lowStock, orderKpis, revenueByMonth } from "./dashboardStats";
 import "../../App.css";
 import "./dashboard.css";
+import { useMarkTried } from "../../lib/tried";
 
 const STATUSES = ["Processing", "Shipped", "Delivered"];
 
@@ -52,6 +53,7 @@ const LowStock = ({ products }) => (
 );
 
 const Dashboard = () => {
+  useMarkTried("admin-dashboard");
   const dispatch = useDispatch();
   const { products = [] } = useSelector((state) => state.products);
   const { users = [] } = useSelector((state) => state.allUsers);

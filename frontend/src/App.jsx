@@ -13,6 +13,7 @@ import Home from "./components/Home";
 import ProtectedRoute from "./components/route/ProtectedRoute";
 import NotForDemo from "./components/user/DemoNotice";
 import AdminRoute from "./components/route/AdminRoute";
+import CustomerRoute from "./components/route/CustomerRoute";
 import CompareTray from "./features/compare/CompareTray";
 import { useWishlistSync } from "./features/wishlist/useWishlistSync";
 import WelcomeTour from "./features/demo/WelcomeTour";
@@ -75,33 +76,37 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/password/forgot" element={<ForgotPassword />} />
-            <Route path="/cart" element={<Cart />} />
+            <Route element={<CustomerRoute />}>
+              <Route path="/cart" element={<Cart />} />
+            </Route>
             <Route path="/compare" element={<ComparePage />} />
             <Route path="/find" element={<FindPhonePage />} />
 
             {/* Authenticated Routes */}
             <Route element={<ProtectedRoute />}>
-              <Route path="/me" element={<Profile />} />
               <Route path="/me/update" element={<NotForDemo><UpdateProfile /></NotForDemo>} />
               <Route path="/password/update" element={<NotForDemo><UpdatePassword /></NotForDemo>} />
-              <Route path="/shipping" element={<Shipping />} />
-              <Route path="/order/confirm" element={<ConfirmOrder />} />
-              <Route path="/orders/me" element={<ListOrders />} />
-              <Route path="/wishlist" element={<WishlistPage />} />
-              <Route path="/order/:id" element={<OrderDetails />} />
-              <Route path="/success" element={<OrderSuccess />} />
-              <Route
-                path="/payment"
-                element={
-                  stripePromise ? (
-                    <Elements stripe={stripePromise}>
-                      <Payment />
-                    </Elements>
-                  ) : (
-                    <PaymentsDisabled />
-                  )
-                }
-              />
+              <Route element={<CustomerRoute />}>
+                <Route path="/me" element={<Profile />} />
+                <Route path="/shipping" element={<Shipping />} />
+                <Route path="/order/confirm" element={<ConfirmOrder />} />
+                <Route path="/orders/me" element={<ListOrders />} />
+                <Route path="/wishlist" element={<WishlistPage />} />
+                <Route path="/order/:id" element={<OrderDetails />} />
+                <Route path="/success" element={<OrderSuccess />} />
+                <Route
+                  path="/payment"
+                  element={
+                    stripePromise ? (
+                      <Elements stripe={stripePromise}>
+                        <Payment />
+                      </Elements>
+                    ) : (
+                      <PaymentsDisabled />
+                    )
+                  }
+                />
+              </Route>
 
               {/*  Admin Routes */}
               <Route element={<AdminRoute />}>

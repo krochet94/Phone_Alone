@@ -12,8 +12,10 @@ import MetaData from "../layouts/MetaData";
 import Sidebar from "./Sidebar";
 import { useBrands } from "../../lib/useBrands";
 import "../../App.css";
+import { useMarkTried } from "../../lib/tried";
 
 const UpdateProduct = () => {
+  useMarkTried("admin-product");
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { id } = useParams();
