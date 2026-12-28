@@ -135,6 +135,9 @@ describe("reviews", () => {
     const product = (await db.collection("products").doc(productId).get()).data();
     expect(product.numOfReviews).toBe(2);
     expect(product.rating).toBe(2);
+    expect(product.reviews.every((r) => typeof r.createdAt.toMillis === "function")).toBe(true);
+    // The all-reviews feed is for admins only.
+    await request(app).get("/api/v1/admin/reviews").set(bearer(a.token)).expect(403);
   });
 });
 

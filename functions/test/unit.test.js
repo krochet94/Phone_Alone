@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { calculateTotals, toCents } from "../src/lib/pricing.js";
 import sample from "../src/lib/sampleData.js";
 import { parseProduct } from "../src/lib/validate.js";
+import { reviewFeed } from "../src/lib/reviews.js";
 import catalog from "../src/data/products.json";
 import { filterProducts, paginate, parseRanges, sortProducts } from "../src/lib/productQuery.js";
 
@@ -91,6 +92,32 @@ describe("sample data", () => {
         expect(r.user).toMatch(/^sample-reviewer-/);
       });
     }
+  });
+});
+
+describe("reviewFeed", () => {
+  it("flattens reviews with their phone, newest first and undated last", () => {
+    const products = [
+      { _id: "a", name: "A", brand: "Apple", images: [{ url: "/a.webp" }], room: { wall: "#fff" }, reviews: [
+        { _id: "u1", rating: 5, createdAt: "2026-12-01T00:00:00.000Z" },
+        { _id: "u2", rating: 2 },
+      ] },
+      { _id: "b", name: "B", reviews: [{ _id: "u3", rating: 4, createdAt: "2026-12-20T00:00:00.000Z" }] },
+      { _id: "c", name: "C" },
+    ];
+    const feed = reviewFeed(products);
+    expect(feed.map((r) => r._id)).toEqual(["u3", "u1", "u2"]);
+    expect(feed[1].product).toEqual({ _id: "a", name: "A", brand: "Apple", picture: "/a.webp", room: { wall: "#fff" } });
+    expect(feed[0].product).toMatchObject({ brand: "", picture: "", room: null });
+  });
+
+  it("dates sample reviews in the past, the same way on every seed", () => {
+    const now = Date.UTC(2026, 11, 28);
+    const id = catalog[0].id;
+    const first = sample.publicReviews(id, now).map((r) => r.createdAt.toMillis());
+    expect(sample.publicReviews(id, now).map((r) => r.createdAt.toMillis())).toEqual(first);
+    for (const ms of first) expect(ms).toBeLessThan(now);
+    for (const { review } of sample.demoReviews("u", "Demo", now)) expect(review.createdAt.toMillis()).toBeLessThan(now);
   });
 });
 

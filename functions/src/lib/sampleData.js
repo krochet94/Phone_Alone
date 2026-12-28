@@ -99,10 +99,19 @@ const PUBLIC_REVIEWS = {
   "samsung-galaxy-z-flip7": [[8, 5, "Selfies with the main camera from the cover screen. Fun!"]],
 };
 
-const publicReviews = (productId) =>
-  (PUBLIC_REVIEWS[productId] || []).map(([who, rating, comment]) => {
+// A steady made-up age for a sample review: 1 to 90 days, from its product id
+// and place, so a re-seed spreads the dates the same way.
+function reviewAgeMs(productId, index) {
+  let hash = index * 31;
+  for (const ch of productId) hash = (hash * 33 + ch.charCodeAt(0)) % 100003;
+  return (1 + (hash % 90)) * DAY + (hash % 24) * HOUR;
+}
+
+const publicReviews = (productId, now = Date.now()) =>
+  (PUBLIC_REVIEWS[productId] || []).map(([who, rating, comment], index) => {
     const [id, name] = REVIEWERS[who];
-    return { _id: id, user: id, name, rating, comment, sample: true };
+    const createdAt = Timestamp.fromMillis(now - reviewAgeMs(productId, index));
+    return { _id: id, user: id, name, rating, comment, createdAt, sample: true };
   });
 
 // The demo account's own reviews (hidden from the public like any demo review).
@@ -112,10 +121,19 @@ const DEMO_REVIEWS = {
   "apple-iphone-16e": [3, "Solid phone, but I miss having a zoom lens."],
 };
 
-const demoReviews = (uid, name) =>
-  Object.entries(DEMO_REVIEWS).map(([productId, [rating, comment]]) => ({
+const demoReviews = (uid, name, now = Date.now()) =>
+  Object.entries(DEMO_REVIEWS).map(([productId, [rating, comment]], index) => ({
     productId,
-    review: { _id: uid, user: uid, name, rating, comment, demo: true, sample: true },
+    review: {
+      _id: uid,
+      user: uid,
+      name,
+      rating,
+      comment,
+      createdAt: Timestamp.fromMillis(now - (2 + index * 4) * DAY),
+      demo: true,
+      sample: true,
+    },
   }));
 
 const byId = new Map(catalog.map((product) => [product.id, product]));

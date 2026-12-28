@@ -1,149 +1,109 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faTrash } from "@fortawesome/free-solid-svg-icons";
-import {
-  getProductReviews,
-  deleteReview,
-  clearErrors,
-} from "../../actions/productActions";
+import { getAllReviews, getAdminProducts, deleteReview, clearErrors } from "../../actions/productActions";
 import MetaData from "../layouts/MetaData";
-import SimpleTable from "../layouts/SimpleTable";
+import Loader from "../layouts/Loader";
 import { useConfirm } from "../layouts/ConfirmDialog";
-import "../../App.css";
+import { plural } from "../../lib/format";
+import ReviewToolbar from "./ReviewToolbar";
+import StarFilter from "./StarFilter";
+import ReviewCard from "./ReviewCard";
+import { DEFAULT_FILTERS, filterReviews, forProduct, productOptions, reviewKey, starSummary } from "./reviewFeed";
+import "./productTable.css";
+import "./reviewFeed.css";
 
+const emptyText = (all, ofProduct) => {
+  if (all.length === 0) return "No reviews yet.";
+  if (ofProduct.length === 0) return "No reviews for this phone yet.";
+  return "No reviews match these filters.";
+};
+
+// Admin reviews feed: every review with its phone. `?product=<id>` (from All
+// Products) picks one phone; the picker keeps the URL in step.
 const ProductReviews = () => {
   const dispatch = useDispatch();
   const [confirm, confirmDialog] = useConfirm();
-  const [params] = useSearchParams();
-  const linkedId = params.get("product") || "";
-  const [productId, setProductId] = useState(linkedId);
-  const DELETE_REVIEW_RESET = "DELETE_REVIEW_RESET";
-  const { error, reviews } = useSelector((state) => state.productReviews);
-  const { isDeleted } = useSelector((state) => state.review);
+  const [params, setParams] = useSearchParams();
+  const product = params.get("product") || "";
+  const [filters, setFilters] = useState(DEFAULT_FILTERS);
+  const { loading, error, reviews = [] } = useSelector((state) => state.productReviews);
+  const { error: deleteError, isDeleted } = useSelector((state) => state.review);
+  const { products = [] } = useSelector((state) => state.products);
 
-  const setReviews = () => {
-    const data = {
-      columns: [
-        {
-          label: "Review ID",
-          field: "id",
-          sort: "asc",
-        },
-        {
-          label: "Rating",
-          field: "rating",
-          sort: "asc",
-        },
-        {
-          label: "Comment",
-          field: "comment",
-          sort: "asc",
-        },
-        {
-          label: "User",
-          field: "user",
-          sort: "asc",
-        },
-        {
-          label: "Actions",
-          field: "actions",
-        },
-      ],
-      rows: [],
-    };
-
-    reviews.forEach((review) => {
-      data.rows.push({
-        id: review._id,
-        rating: review.rating,
-        comment: review.comment,
-        user: review.name,
-        actions: (
-          <>
-            <button
-              className="btn btn-danger py-1 px-2 ms-2"
-              aria-label={`Delete review by ${review.name}`}
-              onClick={async () => {
-                if (await confirm({ title: "Delete this review?", body: "The product rating is recalculated.", confirmLabel: "Delete" })) {
-                  dispatch(deleteReview(review._id, productId));
-                }
-              }}
-            >
-              <FontAwesomeIcon icon={faTrash} />
-            </button>
-          </>
-        ),
-      });
-    });
-
-    return data;
-  };
-
-  // Opened from All Products (?product=<id>): load that phone's reviews.
-  useEffect(() => {
-    if (linkedId) dispatch(getProductReviews(linkedId));
-  }, [dispatch, linkedId]);
+  const options = useMemo(() => productOptions(reviews, products), [reviews, products]);
+  const ofProduct = useMemo(() => forProduct(reviews, product), [reviews, product]);
+  const summary = useMemo(() => starSummary(ofProduct), [ofProduct]);
+  const shown = useMemo(() => filterReviews(ofProduct, filters), [ofProduct, filters]);
 
   useEffect(() => {
-    if (error) {
-      toast.error(error);
+    dispatch(getAllReviews());
+  }, [dispatch]);
+
+  useEffect(() => {
+    if (error || deleteError) {
+      toast.error(error || deleteError);
       dispatch(clearErrors());
-      dispatch({ type: DELETE_REVIEW_RESET });
     }
     if (isDeleted) {
-      toast.success("Review deleted succesfully...");
-      dispatch({ type: DELETE_REVIEW_RESET });
-      dispatch(getProductReviews(productId));
+      toast.success("Review deleted");
+      dispatch({ type: "DELETE_REVIEW_RESET" });
+      dispatch(getAllReviews());
+      dispatch(getAdminProducts()); // ratings and the sidebar badge
     }
-  }, [dispatch, error, isDeleted, productId]);
+  }, [dispatch, error, deleteError, isDeleted]);
+
+  const onProduct = (id) => setParams(id ? { product: id } : {}, { replace: true });
+
+  const onDelete = async (review) => {
+    const ok = await confirm({
+      title: `Delete ${review.name || "this"}'s review?`,
+      body: `${review.product?.name || "The phone"}'s rating is recalculated.`,
+      confirmLabel: "Delete",
+    });
+    if (ok) dispatch(deleteReview(review._id || review.user, review.product._id));
+  };
+
+  const clear = () => {
+    setFilters(DEFAULT_FILTERS);
+    onProduct("");
+  };
 
   return (
     <>
-      <MetaData title="All Product Reviews - Admin" />
+      <MetaData title="Reviews - Admin" />
       {confirmDialog}
       <div className="admin-page">
-        <div className="row justify-content-center mt-5">
-          <div className="col-5">
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (productId !== "") {
-                  dispatch(getProductReviews(productId));
-                }
-              }}
-            >
-              <div className="form-group">
-                <label htmlFor="productId_field">Enter Product ID</label>
-                <input
-                  type="text"
-                  id="productId_field"
-                  className="form-control"
-                  value={productId}
-                  onChange={(e) => setProductId(e.target.value)}
-                />
-              </div>
-
-              <button
-                id="search_button"
-                type="submit"
-                className="btn btn-primary w-100 py-2"
-              >
-                SEARCH
-              </button>
-            </form>
-          </div>
-        </div>
-
-        {reviews && reviews.length > 0 ? (
-          <SimpleTable
-            data={setReviews()}
-            className="px-3"
-          />
+        <h1 className="my-4">Reviews</h1>
+        <ReviewToolbar product={product} onProduct={onProduct} options={options} filters={filters} onChange={setFilters} />
+        {loading && reviews.length === 0 ? (
+          <Loader />
         ) : (
-          <p className="mt-5 text-center">No reviews yet.</p>
+          <div className="review-layout">
+            <StarFilter summary={summary} stars={filters.stars} onStars={(stars) => setFilters({ ...filters, stars })} />
+            <div>
+              <p className="product-count" aria-live="polite">
+                Showing {shown.length} of {plural(ofProduct.length, "review")}
+              </p>
+              {shown.length > 0 ? (
+                <ul className="review-feed">
+                  {shown.map((r) => (
+                    <ReviewCard key={reviewKey(r)} review={r} onDelete={onDelete} />
+                  ))}
+                </ul>
+              ) : (
+                <div className="product-empty review-empty">
+                  <p className="mb-2">{emptyText(reviews, ofProduct)}</p>
+                  {reviews.length > 0 && (
+                    <button type="button" className="btn btn-sm btn-outline-primary" onClick={clear}>
+                      Clear filters
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
         )}
       </div>
     </>

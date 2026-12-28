@@ -6,7 +6,6 @@ import userEvent from "@testing-library/user-event";
 import axios from "axios";
 import AdminLayout from "../components/admin/AdminLayout";
 import ProductList from "../components/admin/ProductList";
-import ProductReviews from "../components/admin/ProductReviews";
 import { brandsOf, filterProducts, lowStockIds, stockPercent } from "../components/admin/productTable";
 import { axeViolations, phone, renderWithProviders } from "./utils";
 
@@ -101,11 +100,5 @@ describe("All Products page", () => {
     await vi.waitFor(() =>
       expect(get.mock.calls.filter(([u]) => u.includes("/admin/products"))).toHaveLength(2)
     );
-  });
-
-  it("the Reviews link opens that phone's reviews", async () => {
-    renderWithProviders(<ProductReviews />, { route: "/admin/reviews?product=s25", state: admin });
-    await vi.waitFor(() => expect(get).toHaveBeenCalledWith("/api/v1/reviews?id=s25"));
-    expect(screen.getByLabelText("Enter Product ID")).toHaveValue("s25");
   });
 });

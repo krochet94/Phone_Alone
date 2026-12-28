@@ -98,6 +98,14 @@ describe("demo reviews", () => {
 
     const forAdmin = await request(app).get(`/api/v1/reviews?id=${id}`).set(bearer(admin)).expect(200);
     expect(forAdmin.body.reviews).toHaveLength(2);
+
+    // The admin feed shows both, flags the demo one and dates them.
+    const feed = await request(app).get("/api/v1/admin/reviews").set(bearer(admin)).expect(200);
+    const mine = feed.body.reviews.filter((r) => r.product._id === id);
+    expect(mine).toHaveLength(2);
+    const rude = mine.find((r) => r.comment === "Rude text");
+    expect(rude).toMatchObject({ demo: true, product: { _id: id } });
+    expect(Number.isNaN(Date.parse(rude.createdAt))).toBe(false);
   });
 });
 

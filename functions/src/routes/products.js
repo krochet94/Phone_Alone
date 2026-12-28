@@ -1,5 +1,5 @@
 const { Router } = require("express");
-const { FieldValue } = require("firebase-admin/firestore");
+const { FieldValue, Timestamp } = require("firebase-admin/firestore");
 const { db } = require("../firebase");
 const { authenticate, authorizeRoles, customerOnly } = require("../middleware/auth");
 const { HttpError, notFound } = require("../lib/http");
@@ -8,7 +8,7 @@ const { filterProducts, paginate, RES_PER_PAGE, sortProducts } = require("../lib
 const { BRANDS, parseProduct, parseImages, requireNumber, requireString } = require("../lib/validate");
 const { uploadDataUrl, deleteImage } = require("../lib/storage");
 const { isDemoReview } = require("../lib/demo");
-const { reviewTotals } = require("../lib/reviews");
+const { reviewFeed, reviewTotals } = require("../lib/reviews");
 const { productSummary } = require("../lib/summary");
 
 const router = Router();
@@ -129,11 +129,18 @@ router.put("/review", customerOnly, async (req, res) => {
       name: req.user.name,
       rating,
       comment,
+      createdAt: Timestamp.now(),
       ...(req.user.demo ? { demo: true } : {}),
     });
     tx.update(ref, { reviews, ...reviewTotals(reviews) });
   });
   res.json({ success: true, ...(req.user.demo ? { hidden: true } : {}) });
+});
+
+// Every review with its phone (one read of the product collection), newest
+// first. Admins also see the demo account's reviews, flagged `demo`.
+router.get("/admin/reviews", adminOnly, async (req, res) => {
+  res.json({ success: true, reviews: reviewFeed(await listAll()) });
 });
 
 router.get("/reviews", adminOnly, async (req, res) => {

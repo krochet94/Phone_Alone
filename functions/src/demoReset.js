@@ -114,6 +114,10 @@ async function restoreProfile({ db }, { uid, email, name }, extra = { role: "use
   );
 }
 
+// Same reviews apart from their dates (sample dates move with "now").
+const undated = (list) => JSON.stringify(list.map((r) => ({ ...r, createdAt: undefined })));
+const sameReviews = (a, b) => undated(a) === undated(b);
+
 // Removes what visitors wrote as the demo and puts back the sample reviews.
 // Counts only the visitor-written reviews it removed. Products whose demo
 // reviews already match the sample set are not written.
@@ -131,7 +135,7 @@ async function restoreDemoReviews({ db }, { uid, name }) {
       const reviews = snap.data().reviews || [];
       const current = reviews.filter(mine);
       const next = target ? [target] : [];
-      if (JSON.stringify(current) === JSON.stringify(next)) return 0;
+      if (sameReviews(current, next)) return 0;
       const kept = [...reviews.filter((r) => !mine(r)), ...next];
       tx.update(doc.ref, { reviews: kept, ...reviewTotals(kept) });
       return current.filter((r) => !r.sample).length;

@@ -176,7 +176,7 @@ export const productReviewsReducer = (state = { reviews: [] }, action) => {
       return { loading: false, reviews: action.payload };
 
     case GET_REVIEWS_FAIL:
-      return { ...state, error: action.payload };
+      return { ...state, loading: false, error: action.payload };
 
     case CLEAR_ERRORS:
       return { ...state, error: null };

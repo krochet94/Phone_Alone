@@ -194,11 +194,11 @@ export const getAdminProducts = () => async (dispatch) => {
   }
 };
 
-//Get product reviews- admin
-export const getProductReviews = (id) => async (dispatch) => {
+// Every review with its phone, newest first - admin feed
+export const getAllReviews = () => async (dispatch) => {
   try {
     dispatch({ type: GET_REVIEWS_REQUEST });
-    const { data } = await axios.get(`/api/v1/reviews?id=${id}`);
+    const { data } = await axios.get("/api/v1/admin/reviews");
     dispatch({
       type: GET_REVIEWS_SUCCESS,
       payload: data.reviews,
@@ -215,7 +215,7 @@ export const getProductReviews = (id) => async (dispatch) => {
 export const deleteReview = (id, productId) => async (dispatch) => {
   try {
     dispatch({ type: DELETE_REVIEW_REQUEST });
-    const { data } = await axios.delete(`/api/v1/reviews?id=${id}&productId=${productId}`);
+    const { data } = await axios.delete(`/api/v1/reviews?id=${encodeURIComponent(id)}&productId=${encodeURIComponent(productId)}`);
     dispatch({
       type: DELETE_REVIEW_SUCCESS,
       payload: data.success,

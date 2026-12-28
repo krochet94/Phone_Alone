@@ -72,7 +72,7 @@ describe("read-only demo admin", () => {
   it("opens every admin read route and flags the account", async () => {
     const me = await request(app).get("/api/v1/me").set(bearer(demoAdmin.token)).expect(200);
     expect(me.body.user).toMatchObject({ role: "admin", demoAdmin: true });
-    for (const url of ["/api/v1/admin/products", "/api/v1/admin/orders", "/api/v1/admin/users", `/api/v1/admin/user/${customer.uid}`, `/api/v1/order/${orderId}`, `/api/v1/reviews?id=${productId}`]) {
+    for (const url of ["/api/v1/admin/products", "/api/v1/admin/orders", "/api/v1/admin/users", `/api/v1/admin/user/${customer.uid}`, `/api/v1/order/${orderId}`, `/api/v1/reviews?id=${productId}`, "/api/v1/admin/reviews"]) {
       const res = await request(app).get(url).set(bearer(demoAdmin.token));
       expect([url, res.status]).toEqual([url, 200]);
     }
