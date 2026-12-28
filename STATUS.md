@@ -1,4 +1,4 @@
-# Status: Phone_Alone (updated 2026-12-28, F-007/F-009/F-011 fixed, Q20–Q21 queued for Codex)
+# Status: Phone_Alone (updated 2026-12-28, QA Q20–Q22 passed, hosting b136cd4 live, pushed)
 
 Prod = `44eb45f` (https://phonealone.web.app, deployed 2026-12-28: hosting + functions + rules; `main` = `revamp`). Admin redesign phases 1–5 are live. Demo logins are public: shopper `demo@phonealone.test`, read-only admin `demo-admin` (DEMO_ADMIN_UID), both `demo12345`; one-click demo buttons live (`VITE_DEMO_PASSWORD` in `frontend/.env.production.local`). PhoneAlone is Carl's main employer showcase: lean rich and polished.
 
@@ -31,16 +31,18 @@ Prod = `44eb45f` (https://phonealone.web.app, deployed 2026-12-28: hosting + fun
 - `a248fb2` F-011: admin products toolbar one control per row below 576px (Sort shows its whole label).
 - `2132d1e` F-007: CHECKLIST matches the seed (`admin@`/`shopper@` on the emulators, 24 phones, 2.1 = Pixel 9a, 5.1/5.2 current dashboard/menu) + "writable admin" setup: Codex signs in as seeded local `admin@phonealone.test` / `admin12345` and deletes only its own `QA-TEST` records. AGENTS.md rule 2 says 24 phones.
 - `7b8faa4` F-009 (Carl: per role): `lib/tried.js` keeps `triedFeatures` (shopper/guest) and `triedFeatures:admin`; `useMarkTried` waits for the user to load.
-- Frontend 139/139 (axe incl.), lint + build clean. Hosting deployed 2026-12-28 at `87c3799` (`--only hosting`; live bundle checked: F-011 CSS and per-role ticks present). Functions and rules still `44eb45f` (no API change since).
+- `da0feea` F-011 again: products toolbar wraps by its own width (768px overflow). `6ec8fdd` `npm run qa:order` (emulators only: QA-TEST Processing order for shopper@) + F-007 1.4. `7d76629` F-010: admin icons WebP quality 80, all strips 6–9 KB.
+- Frontend 139/139 (axe incl.), lint + build clean. Hosting deployed at `b136cd4` (live CSS + icon sizes checked). Functions and rules still `44eb45f` (no API change since). `main` = `revamp` = `origin/main` = `origin/revamp` (b136cd4).
+- 7.4 (partly): `billingKillSwitch` logged "Budget check: 0 USD is under the 10 cap." on 2026-12-28, so the budget does reach the topic. (Budget API is disabled, so the budget itself could not be listed.)
 
 ## In progress
-- Manual QA is with Codex. Queue: Q20 (re-test F-011, F-007; writable-admin branches of 5.4, 9.21 step 4, 9.22 step 5, 9.23) and Q21 (re-test F-009). Codex's uncommitted `docs/qa/` files are its own; never commit them.
+- Nothing. Codex QA Q20–Q22 passed (reports in `docs/qa/reports/`); Q23 (F-010 re-test) queued.
 
 ## Next up
-1. Codex: Q22 (re-test F-011 da0feea + F-007 1.4; writable order status via `npm run qa:order`). Q20, Q21, live 7.1 done (82a9483).
-2. Codex: after Q20/Q21, a read-only 7.1 pass on the live site (hosting now `87c3799`).
-3. F-010 (3 admin icon strips just over 10 KB): re-encode in `design/blender/admin_icons.py` or relax the check to ~11 KB (Carl's call).
-4. Carl: update the portfolio's demo-login entry to `demo12345` and mention the admin demo.
+1. Codex: Q23.
+2. Carl: rotate the leaked MongoDB Atlas user and PayPal sandbox secret (most urgent).
+3. Carl: portfolio demo-login entry → `demo12345` + mention the admin demo.
+4. Carl: owner checks 6.4 (look), 7.3 (live admin), 8.3 (live demo account); Stripe test keys for 3.7.
 
 ## Possible follow-ups (not started)
 - `App.css` ~1,460 lines (pre-existing, over the 300 rule): split by area. 
@@ -48,7 +50,7 @@ Prod = `44eb45f` (https://phonealone.web.app, deployed 2026-12-28: hosting + fun
 - Wishlist route has no per-user rate limit beyond the global one.
 
 ## QA
-- Open: F-010 (minor). Fixed, awaiting re-test: F-007, F-011 (Q22). F-008, F-009 verified. Owner-only: 3.7, 6.4, 7.3, 7.4, 8.3.
+- Open: none. F-010 fixed (Q23 re-test). F-007, F-008, F-009, F-011 verified. Owner-only: 3.7, 6.4, 7.3, 8.3 (7.4 log part seen).
 
 ## Blockers / waiting on owner
 - Stripe test keys. Rotate the leaked MongoDB Atlas user and PayPal sandbox secret (still in public git history; most urgent). History rewrite: Carl's call.
