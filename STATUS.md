@@ -14,7 +14,7 @@
 - `04aed03` P7: one-click demo login (only when `VITE_DEMO_PASSWORD` is set; dev has it, prod build does not), demo chip + checklist (`lib/tried.js`), welcome tour, 404 page, README (demo admin, demo buttons).
 - Tests: API 60/60, frontend 102/102, lint + build clean.
 
-## Post-launch fixes (2026-12-28, not pushed or deployed yet)
+## Post-launch fixes (2026-12-28, pushed to main and deployed to prod)
 - `c5b5430`: tablet/phone layout (product picture slid over title: leftover sticky `top`; header search squeezed below xl), store `useConfirm` dialog (`components/layouts/ConfirmDialog.jsx`) replaces all `window.confirm`, cart `refreshCart()` drops removed phones, checkout skips login when signed in (`lib/redirect.js`).
 - Admin storefront is view-only (Carl's choice): `lib/roles.js`, `CustomerRoute` (shopper pages -> `/dashboard`), `AccountMenu` admin links, `AdminProductBox`, admin demo checklist; API `customerOnly` guard (403 on checkout, own orders, wishlist, reviews, saved address). Tests: API 62/62, frontend 112/112. QA Q13.
 
