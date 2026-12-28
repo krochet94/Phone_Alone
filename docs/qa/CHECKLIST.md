@@ -280,3 +280,10 @@ Expect: step 1 the 4th shows "You can compare up to 3 phones. Remove one first."
 3. Open `/wishlist` (header heart or account menu): press "Move to cart" on one phone, "Remove" on another; reload.
 4. As `demo-admin@phonealone.test`, press a heart.
 Expect: step 1 a toast "Log in to save phones to your wishlist" with a "Log in" button that opens `/login`, nothing saved. Step 2 the header heart shows the sample count, rises with each save and the hearts turn red (product page reads "Saved"). Step 3 the moved phone is in the cart (count +1) and gone from the list, the removed one is gone, both stay gone after reload; out-of-stock phones have "Move to cart" disabled; an empty list shows "No saved phones yet". Step 4 an error toast (read-only) and the heart turns back.
+
+### 9.8 Find my phone · agent
+1. On `/`, click "Find my phone" (next to "Browse phones").
+2. Pick "Under $600", Next, "Battery", Next, then "Back" once and Next again, "Any size", Next, "No preference", "Show my matches".
+3. Copy the address, open it in a new tab; then click "Start over".
+4. Run it again with "No limit", "Foldable", "Any size", "Samsung".
+Expect: step 1 opens `/find` with "Question 1 of 4" and Next disabled until a choice is made. Step 2 "Back" keeps "Battery" picked; results show 3 phones, each under $600 with "% match", reasons ("Within your budget", "… mAh battery, … W charging") and a link to the product. Step 3 the copied link opens straight on the same results; "Start over" goes back to question 1. Step 4 the Galaxy Z Fold7 and Z Flip7 come first with "Folds open into a tablet" / "Flips shut to pocket size" and "Made by Samsung". Keyboard only: arrow keys move between choices, Enter goes Next.

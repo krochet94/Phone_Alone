@@ -8,7 +8,7 @@ import Slider from "rc-slider";
 import "rc-slider/assets/index.css";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { Pagination } from "react-bootstrap";
 
 //rc-slider initialization
@@ -99,6 +99,9 @@ const Home = () => {
                 <a className="btn btn-primary btn-lg" href="#products_heading">
                   Browse phones
                 </a>
+                <Link className="btn btn-outline-primary btn-lg ms-2" to="/find">
+                  Find my phone
+                </Link>
               </div>
             </section>
           )}

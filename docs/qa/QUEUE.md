@@ -19,6 +19,7 @@ Status: `todo` · `running` · `done → reports/…` · `blocked: <why>`
 - [todo] Q8 · 8.4, 8.5 (8.1 setup changed: seeded demo, password demo12345) · built in c3ae967, 9df1126 · demo sample data, 24-phone catalog. Product images for the new phones arrive with the full render; ignore missing images until then.
 - [todo] Q9 · 9.1–9.4, then 1.1, 2.1 · built in 40ff8fa, 4a32ecb, 6b5d271 · full catalog render, avatars with fallback, orders as cards with filters, order timeline, new profile page.
 - [todo] Q10 · 9.5, 9.6, then 5.1, 1.1 · built in 7cf5a02, ee50aa0 · read-only demo admin (`demo-admin@phonealone.test` / `demo12345`), compare up to 3 phones.
+- [todo] Q11 · 9.7, 9.8, then 1.1 · built in 1aa0952 and the quiz commit after it · wishlist (hearts, header count, `/wishlist`), Find my phone quiz (`/find`).
 
 ## Blocked (needs the owner first)
 

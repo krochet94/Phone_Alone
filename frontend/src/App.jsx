@@ -44,6 +44,7 @@ const UpdateUser = lazy(() => import("./components/admin/UpdateUser"));
 const ProductReviews = lazy(() => import("./components/admin/ProductReviews"));
 const ComparePage = lazy(() => import("./features/compare/ComparePage"));
 const WishlistPage = lazy(() => import("./features/wishlist/WishlistPage"));
+const FindPhonePage = lazy(() => import("./features/quiz/FindPhonePage"));
 
 const stripeKey = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY;
 const stripePromise = stripeKey ? loadStripe(stripeKey) : null;
@@ -74,6 +75,7 @@ function App() {
             <Route path="/password/forgot" element={<ForgotPassword />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/compare" element={<ComparePage />} />
+            <Route path="/find" element={<FindPhonePage />} />
 
             {/* Authenticated Routes */}
             <Route element={<ProtectedRoute />}>
