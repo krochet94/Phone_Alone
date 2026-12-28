@@ -245,7 +245,7 @@ def render_icon(key, build, tmp):
     # The frames already went through AgX: save the strip without a second pass.
     sc.view_settings.view_transform, sc.view_settings.look = "Standard", "None"
     s = sc.render.image_settings
-    s.file_format, s.color_mode, s.quality = "WEBP", "RGBA", 88
+    s.file_format, s.color_mode, s.quality = "WEBP", "RGBA", 80  # keeps every strip under 10 KB (F-010)
     out.save_render(os.path.join(OUT, f"{key}.webp"), scene=sc)
     bpy.data.images.remove(out)
 
