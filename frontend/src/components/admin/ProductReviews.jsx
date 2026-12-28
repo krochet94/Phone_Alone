@@ -9,7 +9,6 @@ import {
   clearErrors,
 } from "../../actions/productActions";
 import MetaData from "../layouts/MetaData";
-import Sidebar from "./Sidebar";
 import SimpleTable from "../layouts/SimpleTable";
 import { useConfirm } from "../layouts/ConfirmDialog";
 import "../../App.css";
@@ -97,52 +96,47 @@ const ProductReviews = () => {
     <>
       <MetaData title="All Product Reviews - Admin" />
       {confirmDialog}
-      <div className="row">
-        <div className="col-12 col-md-3">
-          <Sidebar />
-        </div>
-        <div className="col-12 col-md-9 px-5">
-          <div className="row justify-content-center mt-5">
-            <div className="col-5">
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (productId !== "") {
-                    dispatch(getProductReviews(productId));
-                  }
-                }}
+      <div className="admin-page">
+        <div className="row justify-content-center mt-5">
+          <div className="col-5">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (productId !== "") {
+                  dispatch(getProductReviews(productId));
+                }
+              }}
+            >
+              <div className="form-group">
+                <label htmlFor="productId_field">Enter Product ID</label>
+                <input
+                  type="text"
+                  id="email_field"
+                  className="form-control"
+                  value={productId}
+                  onChange={(e) => setProductId(e.target.value)}
+                />
+              </div>
+
+              <button
+                id="search_button"
+                type="submit"
+                className="btn btn-primary w-100 py-2"
               >
-                <div className="form-group">
-                  <label htmlFor="productId_field">Enter Product ID</label>
-                  <input
-                    type="text"
-                    id="email_field"
-                    className="form-control"
-                    value={productId}
-                    onChange={(e) => setProductId(e.target.value)}
-                  />
-                </div>
-
-                <button
-                  id="search_button"
-                  type="submit"
-                  className="btn btn-primary w-100 py-2"
-                >
-                  SEARCH
-                </button>
-              </form>
-            </div>
+                SEARCH
+              </button>
+            </form>
           </div>
-
-          {reviews && reviews.length > 0 ? (
-            <SimpleTable
-              data={setReviews()}
-              className="px-3"
-            />
-          ) : (
-            <p className="mt-5 text-center">No reviews yet.</p>
-          )}
         </div>
+
+        {reviews && reviews.length > 0 ? (
+          <SimpleTable
+            data={setReviews()}
+            className="px-3"
+          />
+        ) : (
+          <p className="mt-5 text-center">No reviews yet.</p>
+        )}
       </div>
     </>
   );

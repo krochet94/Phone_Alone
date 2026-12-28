@@ -1,0 +1,238 @@
+/* Admin frame: menu column + page. Phones get a tab row instead. */
+.admin-shell {
+  --nav-w: 15rem;
+  --nav-item: 2.75rem;
+  --nav-gap: 0.35rem;
+  display: grid;
+  grid-template-columns: var(--nav-w) minmax(0, 1fr);
+  min-height: calc(100vh - 4rem);
+  transition: grid-template-columns 0.25s ease;
+}
+
+.admin-shell.is-collapsed {
+  --nav-w: 4.75rem;
+}
+
+.admin-main {
+  min-width: 0;
+}
+
+.admin-page {
+  padding: 0 1.5rem 2.5rem;
+}
+
+@media (min-width: 992px) {
+  .admin-page {
+    padding: 0 2.5rem 3rem;
+  }
+}
+
+.admin-nav {
+  background: var(--pa-ink);
+  color: #fff;
+  padding: 0.75rem 0.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.admin-nav-toggle {
+  align-self: flex-end;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  color: #cbd5e1;
+  background: rgb(255 255 255 / 6%);
+  border: 0;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.admin-nav-toggle:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 14%);
+}
+
+.is-collapsed .admin-nav-toggle {
+  align-self: center;
+}
+
+.admin-nav-track {
+  position: relative;
+}
+
+.admin-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nav-gap);
+}
+
+/* The highlight slides to the open page. */
+.admin-nav-marker {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--nav-item);
+  border-radius: var(--pa-radius-sm);
+  background: var(--pa-accent);
+  box-shadow: 0 6px 18px rgb(240 194 75 / 30%);
+  transform: translateY(calc(var(--active) * (var(--nav-item) + var(--nav-gap))));
+  transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.admin-nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  height: var(--nav-item);
+  padding: 0 0.85rem;
+  color: #e2e8f0;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: var(--pa-radius-sm);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.admin-nav-link:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 8%);
+}
+
+.admin-nav-link.active,
+.admin-nav-link.active:hover {
+  color: var(--pa-ink);
+  background: transparent;
+  font-weight: 700;
+}
+
+.admin-nav-icon {
+  flex: none;
+  width: 1.6rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  transition: transform 0.3s cubic-bezier(0.34, 1.6, 0.64, 1);
+}
+
+.admin-nav-link:hover .admin-nav-icon,
+.admin-nav-link:focus-visible .admin-nav-icon {
+  transform: rotate(-12deg) scale(1.18);
+}
+
+.admin-nav-badge {
+  margin-left: auto;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.4rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--pa-danger);
+  border-radius: 999px;
+}
+
+.admin-nav-link.active .admin-nav-badge {
+  background: var(--pa-ink);
+}
+
+/* Folded: icons only, labels stay for screen readers, badges become corner dots. */
+.is-collapsed .admin-nav-link {
+  justify-content: center;
+  padding: 0;
+}
+
+.is-collapsed .admin-nav-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.is-collapsed .admin-nav-badge {
+  position: absolute;
+  top: 0.15rem;
+  right: 0.35rem;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.25rem;
+  font-size: 0.65rem;
+}
+
+@media (max-width: 767.98px) {
+  .admin-shell,
+  .admin-shell.is-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .admin-nav {
+    padding: 0.4rem 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .admin-nav-toggle,
+  .admin-nav-marker {
+    display: none;
+  }
+
+  .admin-nav-list {
+    flex-direction: row;
+    gap: 0.25rem;
+  }
+
+  .admin-nav-link,
+  .is-collapsed .admin-nav-link {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.15rem;
+    height: auto;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.75rem;
+  }
+
+  .is-collapsed .admin-nav-label {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+  }
+
+  .admin-nav-link.active,
+  .admin-nav-link.active:hover {
+    background: var(--pa-accent);
+  }
+
+  .admin-nav-badge,
+  .is-collapsed .admin-nav-badge {
+    position: absolute;
+    top: 0.1rem;
+    right: 0.2rem;
+    min-width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    padding: 0 0.25rem;
+    font-size: 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-shell,
+  .admin-nav-marker,
+  .admin-nav-icon {
+    transition: none;
+  }
+
+  .admin-nav-link:hover .admin-nav-icon,
+  .admin-nav-link:focus-visible .admin-nav-icon {
+    transform: none;
+  }
+}

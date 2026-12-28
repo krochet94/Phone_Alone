@@ -11,7 +11,6 @@ import {
 } from "../../actions/userActions";
 import MetaData from "../layouts/MetaData";
 import Loader from "../layouts/Loader";
-import Sidebar from "./Sidebar";
 import SimpleTable from "../layouts/SimpleTable";
 import { useConfirm } from "../layouts/ConfirmDialog";
 import "../../App.css";
@@ -108,21 +107,16 @@ const UserList = () => {
     <>
       <MetaData title="All Users - Admin" />
       {confirmDialog}
-      <div className="row">
-        <div className="col-12 col-md-3">
-          <Sidebar />
-        </div>
-        <div className="col-12 col-md-9 px-5">
-          <h1 className="my-4">All Users</h1>
-          {loading ? (
-            <Loader />
-          ) : (
-            <SimpleTable
-              data={setUsers()}
-              className="px-1"
-            />
-          )}
-        </div>
+      <div className="admin-page">
+        <h1 className="my-4">All Users</h1>
+        {loading ? (
+          <Loader />
+        ) : (
+          <SimpleTable
+            data={setUsers()}
+            className="px-1"
+          />
+        )}
       </div>
     </>
   );

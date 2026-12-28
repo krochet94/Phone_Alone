@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPencil, faTrash } from "@fortawesome/free-solid-svg-icons";
+import { faPencil, faPlus, faTrash } from "@fortawesome/free-solid-svg-icons";
 import {
   getAdminProducts,
   deleteProduct,
@@ -11,7 +11,6 @@ import {
 } from "../../actions/productActions";
 import MetaData from "../layouts/MetaData";
 import Loader from "../layouts/Loader";
-import Sidebar from "./Sidebar";
 import SimpleTable from "../layouts/SimpleTable";
 import { useConfirm } from "../layouts/ConfirmDialog";
 import "../../App.css";
@@ -118,21 +117,22 @@ const ProductList = () => {
     <>
       <MetaData title="All Products - Admin" />
       {confirmDialog}
-      <div className="row">
-        <div className="col-12 col-md-3">
-          <Sidebar />
+      <div className="admin-page">
+        <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 my-4">
+          <h1 className="m-0">All Products</h1>
+          <Link className="btn btn-primary" to="/admin/product">
+            <FontAwesomeIcon icon={faPlus} className="me-2" />
+            New product
+          </Link>
         </div>
-        <div className="col-12 col-md-9 px-5">
-          <h1 className="my-4">All Products</h1>
-          {loading ? (
-            <Loader />
-          ) : (
-            <SimpleTable
-              data={setProducts()}
-              className="px-3"
-            />
-          )}
-        </div>
+        {loading ? (
+          <Loader />
+        ) : (
+          <SimpleTable
+            data={setProducts()}
+            className="px-3"
+          />
+        )}
       </div>
     </>
   );

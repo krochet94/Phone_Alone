@@ -29,7 +29,7 @@ describe("Header", () => {
     expect(screen.queryByRole("link", { name: "Dashboard" })).not.toBeInTheDocument();
   });
 
-  it("gives admins the admin pages and no cart or wishlist", async () => {
+  it("gives admins a Dashboard button, an account-only menu and no cart or wishlist", async () => {
     renderWithProviders(<Header />, {
       state: { cart: cart(1), auth: { loading: false, isAuthenticated: true, user: { _id: "a1", name: "Ana", role: "admin" } } },
     });
@@ -38,9 +38,12 @@ describe("Header", () => {
     expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute("href", "/dashboard");
 
     await userEvent.click(screen.getByRole("button", { name: /ana/i }));
-    expect(await screen.findByRole("link", { name: "Orders" })).toHaveAttribute("href", "/admin/orders");
-    expect(screen.getByRole("link", { name: "Users" })).toHaveAttribute("href", "/admin/users");
-    expect(screen.queryByRole("link", { name: "Profile" })).not.toBeInTheDocument();
+    // Admin pages live in the admin menu, so the account menu doesn't repeat them.
+    expect(await screen.findByText("Signed in as admin")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Log out" })).toBeInTheDocument();
+    for (const name of ["Products", "Orders", "Users", "Reviews", "Profile"]) {
+      expect(screen.queryByRole("link", { name })).not.toBeInTheDocument();
+    }
   });
 
   it("searches by keyword and goes home on an empty search", async () => {

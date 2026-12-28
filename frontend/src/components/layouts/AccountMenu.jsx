@@ -10,18 +10,10 @@ const SHOPPER_LINKS = [
   { to: "/wishlist", label: "Wishlist" },
 ];
 
-// Admins get the admin pages instead of the shopper's own pages.
-const ADMIN_LINKS = [
-  { to: "/dashboard", label: "Dashboard" },
-  { to: "/admin/products", label: "Products" },
-  { to: "/admin/orders", label: "Orders" },
-  { to: "/admin/users", label: "Users" },
-  { to: "/admin/reviews", label: "Reviews" },
-];
-
 // The signed-in user's menu in the header.
 const AccountMenu = ({ user, onLogout }) => {
-  const links = isAdmin(user) ? ADMIN_LINKS : SHOPPER_LINKS;
+  // Admin pages live in the admin menu (and the header's Dashboard button).
+  const admin = isAdmin(user);
   return (
     <Dropdown align="end">
       <Dropdown.Toggle className="dropdown-toggle-prof" id="user_menu">
@@ -30,12 +22,14 @@ const AccountMenu = ({ user, onLogout }) => {
         <span className="visually-hidden d-md-none">Account menu for {user.name}</span>
       </Dropdown.Toggle>
       <Dropdown.Menu>
-        {links.map((link) => (
-          <Dropdown.Item as={NavLink} to={link.to} key={link.to} end>
-            {link.label}
-          </Dropdown.Item>
-        ))}
-        <Dropdown.Divider />
+        {admin && <Dropdown.Header>Signed in as admin</Dropdown.Header>}
+        {!admin &&
+          SHOPPER_LINKS.map((link) => (
+            <Dropdown.Item as={NavLink} to={link.to} key={link.to} end>
+              {link.label}
+            </Dropdown.Item>
+          ))}
+        {!admin && <Dropdown.Divider />}
         <Dropdown.Item as={Link} to="/" className="text-danger" onClick={onLogout}>
           Log out
         </Dropdown.Item>

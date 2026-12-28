@@ -1,85 +1,72 @@
-import React, { useState } from "react";
-import { NavLink } from "react-router";
+import React from "react";
+import { Link, useLocation } from "react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faTachometerAlt,
-  faClipboardList,
-  faPlus,
-  faShoppingBasket,
-  faUsers,
+  faAnglesLeft,
+  faAnglesRight,
+  faBoxOpen,
+  faChartPie,
+  faMobileScreen,
   faStar,
-  faCaretDown,
+  faUsers,
 } from "@fortawesome/free-solid-svg-icons";
-import { faProductHunt } from "@fortawesome/free-brands-svg-icons";
-import "../../App.css";
+import { BADGE_TEXT, NAV_ITEMS, activeIndex } from "./adminNav";
 
-const Sidebar = () => {
-  const [showProductMenu, setShowProductMenu] = useState(false);
+const ICONS = {
+  dashboard: faChartPie,
+  products: faMobileScreen,
+  orders: faBoxOpen,
+  users: faUsers,
+  reviews: faStar,
+};
+
+// The admin menu: a column on desktop (folds to icons), a tab row on phones.
+const Sidebar = ({ collapsed, onToggle, badges = {} }) => {
+  const { pathname } = useLocation();
+  const active = activeIndex(pathname);
   return (
-    <>
-      <div className="sidebar-wrapper">
-        <nav id="sidebar" aria-label="Admin">
-          <ul className="list-unstyled components">
-            <li>
-              <NavLink to="/dashboard">
-                <FontAwesomeIcon icon={faTachometerAlt} /> Dashboard
-              </NavLink>
-            </li>
-
-            <li>
-              <button
-                type="button"
-                className="sidebar-toggle"
-                aria-expanded={showProductMenu}
-                aria-controls="productSubmenu"
-                onClick={() => setShowProductMenu(!showProductMenu)}
-              >
-                <FontAwesomeIcon icon={faProductHunt} /> Products
-                <FontAwesomeIcon icon={faCaretDown} className="ms-4" />
-              </button>
-              {showProductMenu && (
-                <ul className="list-unstyled" id="productSubmenu">
-                  <li>
-                    <NavLink to="/admin/products">
-                      <FontAwesomeIcon
-                        icon={faClipboardList}
-                        className="me-3"
-                      />
-                      All
-                    </NavLink>
-                  </li>
-
-                  <li>
-                    <NavLink to="/admin/product">
-                      <FontAwesomeIcon icon={faPlus} className="me-3" />
-                      Create
-                    </NavLink>
-                  </li>
-                </ul>
-              )}
-            </li>
-
-            <li>
-              <NavLink to="/admin/orders">
-                <FontAwesomeIcon icon={faShoppingBasket} /> Orders
-              </NavLink>
-            </li>
-
-            <li>
-              <NavLink to="/admin/users">
-                <FontAwesomeIcon icon={faUsers} /> Users
-              </NavLink>
-            </li>
-
-            <li>
-              <NavLink to="/admin/reviews">
-                <FontAwesomeIcon icon={faStar} /> Reviews
-              </NavLink>
-            </li>
-          </ul>
-        </nav>
+    <nav className="admin-nav" aria-label="Admin">
+      <button
+        type="button"
+        className="admin-nav-toggle"
+        aria-expanded={!collapsed}
+        aria-controls="admin_nav_list"
+        aria-label={collapsed ? "Expand admin menu" : "Collapse admin menu"}
+        onClick={onToggle}
+      >
+        <FontAwesomeIcon icon={collapsed ? faAnglesRight : faAnglesLeft} />
+      </button>
+      <div className="admin-nav-track" style={{ "--active": Math.max(active, 0) }}>
+        {active >= 0 && <span className="admin-nav-marker" aria-hidden="true" />}
+        <ul id="admin_nav_list" className="admin-nav-list">
+          {NAV_ITEMS.map((item, i) => {
+            const count = badges[item.key] || 0;
+            const note = count ? BADGE_TEXT[item.key](count) : "";
+            return (
+              <li key={item.key}>
+                <Link
+                  to={item.to}
+                  className={`admin-nav-link${i === active ? " active" : ""}`}
+                  aria-current={i === active ? "page" : undefined}
+                  title={collapsed ? [item.label, note].filter(Boolean).join(": ") : note || undefined}
+                >
+                  <span className="admin-nav-icon" aria-hidden="true">
+                    <FontAwesomeIcon icon={ICONS[item.key]} />
+                  </span>
+                  <span className="admin-nav-label">{item.label}</span>
+                  {count > 0 && (
+                    <>
+                      <span className="admin-nav-badge" aria-hidden="true">{count}</span>
+                      <span className="visually-hidden">, {note}</span>
+                    </>
+                  )}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </div>
-    </>
+    </nav>
   );
 };
 

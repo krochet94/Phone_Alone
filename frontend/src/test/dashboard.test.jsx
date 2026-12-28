@@ -1,9 +1,11 @@
 import React from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { screen, within } from "@testing-library/react";
+import { Route } from "react-router";
 import userEvent from "@testing-library/user-event";
 import axios from "axios";
 import Dashboard from "../components/admin/Dashboard";
+import AdminLayout from "../components/admin/AdminLayout";
 import SpecFields, { EMPTY_SPECS } from "../components/admin/SpecFields";
 import { lowStock, orderKpis, revenueByMonth } from "../components/admin/dashboardStats";
 import { axeViolations, phone, renderWithProviders } from "./utils";
@@ -38,7 +40,14 @@ describe("Dashboard page", () => {
   });
 
   it("shows KPIs, the revenue chart, statuses and low stock", async () => {
-    const { container } = renderWithProviders(<Dashboard />, {
+    // The layout loads products and orders; the dashboard loads users.
+    const { container } = renderWithProviders(null, {
+      route: "/dashboard",
+      routes: (
+        <Route element={<AdminLayout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+        </Route>
+      ),
       state: { auth: { loading: false, isAuthenticated: true, user: { name: "A", role: "admin" } } },
     });
     expect(await screen.findByText("$1,800.00")).toBeInTheDocument();

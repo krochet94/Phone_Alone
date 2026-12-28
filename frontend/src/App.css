@@ -1009,52 +1009,6 @@ input[type="number"] {
 }
 
 /* Admin */
-.sidebar-wrapper {
-  display: flex;
-  width: 100%;
-  min-height: 100vh;
-  height: 100%;
-}
-
-#sidebar {
-  width: 100%;
-  background: var(--pa-ink);
-  color: #fff;
-  padding: 1rem 0.5rem;
-}
-
-#sidebar ul li a,
-.sidebar-toggle {
-  display: block;
-  width: 100%;
-  padding: 0.6rem 0.9rem;
-  font-size: 1rem;
-  color: #e2e8f0;
-  text-decoration: none;
-  text-align: left;
-  background: none;
-  border: 0;
-  border-radius: var(--pa-radius-sm);
-}
-
-#sidebar ul li a:hover,
-.sidebar-toggle:hover,
-#sidebar ul li a.active {
-  color: #fff;
-  background: rgb(255 255 255 / 10%);
-}
-
-#sidebar ul ul a {
-  padding-left: 2.25rem;
-  font-size: 0.95rem;
-}
-
-@media screen and (max-width: 768px) {
-  .sidebar-wrapper {
-    min-height: auto;
-  }
-}
-
 .card-font-size {
   font-size: 1.5rem;
 }

@@ -9,7 +9,6 @@ import {
   clearErrors,
 } from "../../actions/productActions";
 import MetaData from "../layouts/MetaData";
-import Sidebar from "./Sidebar";
 import { useBrands } from "../../lib/useBrands";
 import "../../App.css";
 import { useMarkTried } from "../../lib/tried";
@@ -114,148 +113,143 @@ const UpdateProduct = () => {
   return (
     <>
       <MetaData title="Update Product - Admin" />
-      <div className="row">
-        <div className="col-12 col-md-3">
-          <Sidebar />
-        </div>
-        <div className="col-12 col-md-9 px-5">
-          <div className="wrapper my-5">
-            <form
-              className="shadow-lg"
-              encType="multipart/form-data"
-              onSubmit={submitHandler}
-            >
-              <h1 className="mb-4">Update Product</h1>
+      <div className="admin-page">
+        <div className="wrapper my-5">
+          <form
+            className="shadow-lg"
+            encType="multipart/form-data"
+            onSubmit={submitHandler}
+          >
+            <h1 className="mb-4">Update Product</h1>
 
-              <div className="form-group">
-                <label htmlFor="name_field">Name</label>
-                <input
-                  type="text"
-                  id="name_field"
-                  className="form-control"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                />
-              </div>
+            <div className="form-group">
+              <label htmlFor="name_field">Name</label>
+              <input
+                type="text"
+                id="name_field"
+                className="form-control"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+            </div>
 
-              <div className="form-group">
-                <label htmlFor="price_field">Price ($)</label>
-                <input
-                  type="number"
-                  id="price_field"
-                  className="form-control"
-                  value={price}
-                  onChange={(e) => setPrice(e.target.value)}
-                />
-              </div>
+            <div className="form-group">
+              <label htmlFor="price_field">Price ($)</label>
+              <input
+                type="number"
+                id="price_field"
+                className="form-control"
+                value={price}
+                onChange={(e) => setPrice(e.target.value)}
+              />
+            </div>
 
-              <div className="form-group">
-                <label htmlFor="brand_field">Brand</label>
-                <select
-                  className="form-control"
-                  id="brand_field"
-                  value={brand}
-                  onChange={(e) => setBrand(e.target.value)}
-                >
-                  {brands.map((brand) => (
-                    <option key={brand} value={brand}>
-                      {brand}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <SpecFields specs={specs} onChange={setSpecs} />
-
-              <div className="form-group">
-                <label htmlFor="description_field">Description</label>
-                <textarea
-                  className="form-control"
-                  id="description_field"
-                  rows="8"
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                ></textarea>
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="stock_field">Stock (units)</label>
-                <input
-                  type="number"
-                  id="stock_field"
-                  className="form-control"
-                  value={stock}
-                  onChange={(e) => setStock(e.target.value)}
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="seller_field">Seller Name</label>
-                <input
-                  type="text"
-                  id="seller_field"
-                  className="form-control"
-                  value={seller}
-                  onChange={(e) => setSeller(e.target.value)}
-                />
-              </div>
-
-              <div className="form-group">
-                <p className="form-label mb-2">Images</p>
-
-                <div className="custom-file">
-                  <input
-                    type="file"
-                    name="product_images"
-                    className="custom-file-input"
-                    id="customFile2"
-                    accept="image/*"
-                    onChange={onChange}
-                    multiple
-                  />
-                  <label className="custom-file-label" htmlFor="customFile2">
-                    Choose Images
-                  </label>
-                </div>
-                {oldImages.map((img) => (
-                  <img
-                    className="mt-3 me-2"
-                    height="55"
-                    src={img.url}
-                    key={img.url}
-                    alt="Current product image"
-                  />
-                ))}
-                {imagesPreview.map((img) => (
-                  <img
-                    className="mt-3 me-2"
-                    height="55"
-                    src={img}
-                    key={img}
-                    alt="Preview"
-                  />
-                ))}
-              </div>
-
-              <button
-                id="login_button"
-                type="submit"
-                className="btn w-100 py-3"
-                disabled={loading ? true : false}
+            <div className="form-group">
+              <label htmlFor="brand_field">Brand</label>
+              <select
+                className="form-control"
+                id="brand_field"
+                value={brand}
+                onChange={(e) => setBrand(e.target.value)}
               >
-                UPDATE
-              </button>
-                  
-              {/* <div className="form-group">
-                <textarea
-                  className="form-control"
-                  rows="8"
-                  value={JSON.stringify(specs)}
-                ></textarea>
+                {brands.map((brand) => (
+                  <option key={brand} value={brand}>
+                    {brand}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <SpecFields specs={specs} onChange={setSpecs} />
+
+            <div className="form-group">
+              <label htmlFor="description_field">Description</label>
+              <textarea
+                className="form-control"
+                id="description_field"
+                rows="8"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+              ></textarea>
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="stock_field">Stock (units)</label>
+              <input
+                type="number"
+                id="stock_field"
+                className="form-control"
+                value={stock}
+                onChange={(e) => setStock(e.target.value)}
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="seller_field">Seller Name</label>
+              <input
+                type="text"
+                id="seller_field"
+                className="form-control"
+                value={seller}
+                onChange={(e) => setSeller(e.target.value)}
+              />
+            </div>
+
+            <div className="form-group">
+              <p className="form-label mb-2">Images</p>
+
+              <div className="custom-file">
+                <input
+                  type="file"
+                  name="product_images"
+                  className="custom-file-input"
+                  id="customFile2"
+                  accept="image/*"
+                  onChange={onChange}
+                  multiple
+                />
+                <label className="custom-file-label" htmlFor="customFile2">
+                  Choose Images
+                </label>
               </div>
+              {oldImages.map((img) => (
+                <img
+                  className="mt-3 me-2"
+                  height="55"
+                  src={img.url}
+                  key={img.url}
+                  alt="Current product image"
+                />
+              ))}
+              {imagesPreview.map((img) => (
+                <img
+                  className="mt-3 me-2"
+                  height="55"
+                  src={img}
+                  key={img}
+                  alt="Preview"
+                />
+              ))}
+            </div>
+
+            <button
+              id="login_button"
+              type="submit"
+              className="btn w-100 py-3"
+              disabled={loading ? true : false}
+            >
+              UPDATE
+            </button>
+                
+            {/* <div className="form-group">
+              <textarea
+                className="form-control"
+                rows="8"
+                value={JSON.stringify(specs)}
+              ></textarea>
+            </div>
  */}
-            </form>
-          </div>
+          </form>
         </div>
       </div>
     </>

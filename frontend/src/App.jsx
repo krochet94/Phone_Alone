@@ -35,6 +35,7 @@ const PaymentsDisabled = lazy(() => import("./components/cart/PaymentsDisabled")
 const Payment = lazy(() => import("./components/cart/Payment"));
 const ListOrders = lazy(() => import("./components/order/ListOrders"));
 const OrderDetails = lazy(() => import("./components/order/OrderDetails"));
+const AdminLayout = lazy(() => import("./components/admin/AdminLayout"));
 const Dashboard = lazy(() => import("./components/admin/Dashboard"));
 const ProductList = lazy(() => import("./components/admin/ProductList"));
 const NewProduct = lazy(() => import("./components/admin/NewProduct"));
@@ -110,15 +111,17 @@ function App() {
 
               {/*  Admin Routes */}
               <Route element={<AdminRoute />}>
-                <Route path="/dashboard" element={<Dashboard />} />
-                <Route path="/admin/products" element={<ProductList />} />
-                <Route path="/admin/product" element={<NewProduct />} />
-                <Route path="/admin/product/:id" element={<UpdateProduct />} />
-                <Route path="/admin/orders" element={<OrderList />} />
-                <Route path="/admin/order/:id" element={<ProcessOrder />} />
-                <Route path="/admin/users" element={<UsersList />} />
-                <Route path="/admin/user/:id" element={<UpdateUser />} />
-                <Route path="/admin/reviews" element={<ProductReviews />} />
+                <Route element={<AdminLayout />}>
+                  <Route path="/dashboard" element={<Dashboard />} />
+                  <Route path="/admin/products" element={<ProductList />} />
+                  <Route path="/admin/product" element={<NewProduct />} />
+                  <Route path="/admin/product/:id" element={<UpdateProduct />} />
+                  <Route path="/admin/orders" element={<OrderList />} />
+                  <Route path="/admin/order/:id" element={<ProcessOrder />} />
+                  <Route path="/admin/users" element={<UsersList />} />
+                  <Route path="/admin/user/:id" element={<UpdateUser />} />
+                  <Route path="/admin/reviews" element={<ProductReviews />} />
+                </Route>
               </Route>
             </Route>
             <Route path="*" element={<NotFound />} />
