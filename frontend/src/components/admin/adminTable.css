@@ -203,9 +203,10 @@
   color: var(--pa-muted);
 }
 
-/* Phones: each row becomes a card, every cell labelled by its column. */
+/* Phones: each row of a stacked table becomes a card, every cell labelled by its
+   column. Tables with stacked={false} (All Products) scroll sideways instead. */
 @media (max-width: 767.98px) {
-  .admin-table thead {
+  .admin-table.is-stacked thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -213,16 +214,16 @@
     clip: rect(0 0 0 0);
   }
 
-  .admin-table,
-  .admin-table tbody,
-  .admin-table tr,
-  .admin-table th,
-  .admin-table td {
+  .admin-table.is-stacked,
+  .admin-table.is-stacked tbody,
+  .admin-table.is-stacked tr,
+  .admin-table.is-stacked th,
+  .admin-table.is-stacked td {
     display: block;
     width: 100%;
   }
 
-  .admin-table tbody tr {
+  .admin-table.is-stacked tbody tr {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.35rem 1rem;
@@ -230,14 +231,14 @@
     border-bottom: 1px solid var(--pa-border);
   }
 
-  .admin-table tbody tr > * {
+  .admin-table.is-stacked tbody tr > * {
     border: 0;
     padding: 0;
     background: transparent;
     text-align: start;
   }
 
-  .admin-table tbody tr > [data-label]::before {
+  .admin-table.is-stacked tbody tr > [data-label]::before {
     content: attr(data-label);
     display: block;
     font-size: 0.7rem;
@@ -247,19 +248,25 @@
     color: var(--pa-muted);
   }
 
-  .admin-table tbody tr > :first-child,
-  .admin-table tbody tr > .admin-row-actions,
-  .admin-table tbody tr > .admin-wide {
+  .admin-table.is-stacked tbody tr > :first-child,
+  .admin-table.is-stacked tbody tr > .admin-row-actions,
+  .admin-table.is-stacked tbody tr > .admin-wide {
     grid-column: 1 / -1;
   }
 
-  .admin-table tbody tr > :first-child::before,
-  .admin-table tbody tr > .admin-row-actions::before {
+  .admin-table.is-stacked tbody tr > :first-child::before,
+  .admin-table.is-stacked tbody tr > .admin-row-actions::before {
     display: none;
   }
 
   .admin-row-actions {
     text-align: start;
     padding-top: 0.35rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-table tbody tr > * {
+    transition: none;
   }
 }

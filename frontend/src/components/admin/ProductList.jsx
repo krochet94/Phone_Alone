@@ -6,7 +6,7 @@ import { getAdminProducts, deleteProduct, clearErrors } from "../../actions/prod
 import MetaData from "../layouts/MetaData";
 import Loader from "../layouts/Loader";
 import { useConfirm } from "../layouts/ConfirmDialog";
-import { plural } from "../../lib/format";
+import AdminTable from "./AdminTable";
 import ClayIcon from "./ClayIcon";
 import ProductToolbar from "./ProductToolbar";
 import ProductRow from "./ProductRow";
@@ -74,38 +74,21 @@ const ProductList = () => {
         {loading && products.length === 0 ? (
           <Loader />
         ) : (
-          <>
-            <p className="product-count" aria-live="polite">
-              Showing {shown.length} of {plural(products.length, "product")}
-            </p>
-            <div className="table-responsive product-table-wrap">
-              <table className="table align-middle product-table">
-                <caption className="visually-hidden">All products</caption>
-                <thead>
-                  <tr>
-                    {COLUMNS.map((c) => (
-                      <th key={c.label} scope="col" className={c.end ? "text-end" : undefined}>
-                        {c.hidden ? <span className="visually-hidden">{c.label}</span> : c.label}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {shown.map((p) => (
-                    <ProductRow key={p._id} product={p} low={low.has(p._id)} maxStock={maxStock} onDelete={onDelete} />
-                  ))}
-                </tbody>
-              </table>
-              {shown.length === 0 && (
-                <div className="product-empty">
-                  <p className="mb-2">No products match these filters.</p>
-                  <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => setFilters(DEFAULT_FILTERS)}>
-                    Clear filters
-                  </button>
-                </div>
-              )}
-            </div>
-          </>
+          <AdminTable
+            caption="All products"
+            columns={COLUMNS}
+            count={shown.length}
+            total={products.length}
+            noun={products.length === 1 ? "product" : "products"}
+            empty={products.length ? "No products match these filters." : "No products yet."}
+            onClear={() => setFilters(DEFAULT_FILTERS)}
+            stacked={false}
+            className="product-table"
+          >
+            {shown.map((p) => (
+              <ProductRow key={p._id} product={p} low={low.has(p._id)} maxStock={maxStock} onDelete={onDelete} />
+            ))}
+          </AdminTable>
         )}
       </div>
     </>

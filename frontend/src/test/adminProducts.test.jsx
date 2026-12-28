@@ -87,6 +87,18 @@ describe("All Products page", () => {
     expect(screen.getByText("Showing 3 of 3 products")).toBeInTheDocument();
   });
 
+  it("says the catalog is empty, with nothing to clear, when there are no products", async () => {
+    get.mockImplementation(async (url) => {
+      if (url.includes("/admin/orders")) return { data: { orders: [], totalAmount: 0 } };
+      if (url.includes("/reviews")) return { data: { reviews: [] } };
+      return { data: { products: [] } };
+    });
+    renderPage();
+    expect(await screen.findByText("No products yet.")).toBeInTheDocument();
+    expect(screen.getByText("Showing 0 of 0 products")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Clear filters" })).not.toBeInTheDocument();
+  });
+
   it("deletes only after confirming, then reloads the list", async () => {
     const del = vi.spyOn(axios, "delete").mockResolvedValue({ data: { success: true } });
     renderPage();

@@ -41,38 +41,10 @@
   margin: 1rem 0 0.5rem;
 }
 
-.product-table-wrap {
-  background: var(--pa-surface);
-  border: 1px solid var(--pa-border);
-  border-radius: var(--pa-radius);
-  box-shadow: var(--pa-shadow);
-}
-
+/* Frame, header and row hover come from AdminTable (adminTable.css). The
+   products table keeps its columns on phones and scrolls sideways. */
 .product-table {
-  margin: 0;
   min-width: 52rem;
-}
-
-.product-table thead th {
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--pa-muted);
-  background: var(--pa-panel);
-  border-bottom: 1px solid var(--pa-border);
-  white-space: nowrap;
-}
-
-.product-table tbody tr {
-  transition: background-color 0.15s ease;
-}
-
-.product-table tbody tr:hover > * {
-  background: var(--pa-panel);
-}
-
-.product-table .tabular {
-  font-variant-numeric: tabular-nums;
 }
 
 .product-thumb {
@@ -178,8 +150,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stock-bar > span,
-  .product-table tbody tr {
+  .stock-bar > span {
     transition: none;
   }
 }
