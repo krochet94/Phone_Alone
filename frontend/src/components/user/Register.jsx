@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
-import "../../App.css";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
 import { useDispatch, useSelector } from "react-redux";
 import MetaData from "../layouts/MetaData";
+import AvatarField from "./AvatarField";
 import { register, clearErrors } from "../../actions/userActions";
 
 const Register = () => {
@@ -23,19 +23,11 @@ const Register = () => {
     (state) => state.auth
   );
 
-  const onChange = (e) => {
-    if (e.target.name === "avatar") {
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (reader.readyState === 2) {
-          setAvatarPreview(reader.result);
-          setAvatar(reader.result);
-        }
-      };
-      reader.readAsDataURL(e.target.files[0]);
-    } else {
-      setUser({ ...user, [e.target.name]: e.target.value });
-    }
+  const onChange = (e) => setUser({ ...user, [e.target.name]: e.target.value });
+
+  const onAvatar = (dataUrl) => {
+    setAvatarPreview(dataUrl);
+    setAvatar(dataUrl);
   };
 
   const submitHandler = (e) => {
@@ -106,39 +98,13 @@ const Register = () => {
               />
             </div>
 
-            <div className="form-group">
-              <label htmlFor="avatar_upload">Avatar</label>
-              <div className="d-flex align-items-center">
-                <div>
-                  <figure className="avatar me-3 item-rtl">
-                    <img
-                      src={avatarPreview}
-                      className="rounded-circle"
-                      alt="Avatar Preview"
-                    />
-                  </figure>
-                </div>
-                <div className="custom-file">
-                  <input
-                    type="file"
-                    name="avatar"
-                    className="custom-file-input"
-                    id="customFile"
-                    accept="images/*"
-                    onChange={onChange}
-                  />
-                  <label className="custom-file-label" htmlFor="customFile">
-                    Choose Avatar
-                  </label>
-                </div>
-              </div>
-            </div>
+            <AvatarField preview={avatarPreview} onPick={onAvatar} />
 
             <button
               id="register_button"
               type="submit"
               className="btn col-12 py-3"
-              disabled={loading ? true : false}
+              disabled={Boolean(loading)}
             >
               REGISTER
             </button>
