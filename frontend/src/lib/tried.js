@@ -1,32 +1,38 @@
 import { useEffect, useSyncExternalStore } from "react";
+import { useSelector } from "react-redux";
+import { isAdmin } from "./roles";
 
-// Which showcase features this browser has tried (for the demo checklist).
+// Which showcase features this browser has tried (for the demo checklist),
+// kept per role so the shopper's ticks never show up in the admin list (F-009).
 // Features mark themselves here; only the checklist reads it.
-const KEY = "triedFeatures";
+const KEYS = { shopper: "triedFeatures", admin: "triedFeatures:admin" };
 const listeners = new Set();
 
-const read = () => {
+const read = (scope) => {
   try {
-    const list = JSON.parse(localStorage.getItem(KEY));
+    const list = JSON.parse(localStorage.getItem(KEYS[scope]));
     return Array.isArray(list) ? list : [];
   } catch {
     return [];
   }
 };
 
-let tried = read();
+let tried = { shopper: read("shopper"), admin: read("admin") };
+const notify = () => listeners.forEach((l) => l());
 
-export function markTried(key) {
-  if (tried.includes(key)) return;
-  tried = [...tried, key];
-  localStorage.setItem(KEY, JSON.stringify(tried));
-  listeners.forEach((l) => l());
+export const scopeOf = (user) => (isAdmin(user) ? "admin" : "shopper");
+
+export function markTried(key, scope = "shopper") {
+  if (tried[scope].includes(key)) return;
+  tried = { ...tried, [scope]: [...tried[scope], key] };
+  localStorage.setItem(KEYS[scope], JSON.stringify(tried[scope]));
+  notify();
 }
 
 export const resetTried = () => {
-  tried = [];
-  localStorage.removeItem(KEY);
-  listeners.forEach((l) => l());
+  tried = { shopper: [], admin: [] };
+  Object.values(KEYS).forEach((k) => localStorage.removeItem(k));
+  notify();
 };
 
 const subscribe = (l) => {
@@ -34,11 +40,17 @@ const subscribe = (l) => {
   return () => listeners.delete(l);
 };
 
-export const useTried = () => useSyncExternalStore(subscribe, () => tried, () => tried);
+export const useTried = (scope = "shopper") => {
+  const all = useSyncExternalStore(subscribe, () => tried, () => tried);
+  return all[scope];
+};
 
-// Marks `key` once the component mounts (and `when` is true).
+// Marks `key` for the signed-in role once the component mounts (and `when`
+// is true). Waits until the user has loaded so an admin's reload counts as admin.
 export function useMarkTried(key, when = true) {
+  const scope = useSelector((state) => scopeOf(state.auth.user));
+  const ready = useSelector((state) => state.auth.loading === false);
   useEffect(() => {
-    if (when) markTried(key);
-  }, [key, when]);
+    if (when && ready) markTried(key, scope);
+  }, [key, when, ready, scope]);
 }

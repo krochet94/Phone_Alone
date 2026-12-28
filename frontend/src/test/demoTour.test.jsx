@@ -8,7 +8,7 @@ import DemoLogin from "../features/demo/DemoLogin";
 import DemoChip from "../features/demo/DemoChip";
 import WelcomeTour from "../features/demo/WelcomeTour";
 import NotFound from "../components/layouts/NotFound";
-import { markTried, resetTried } from "../lib/tried";
+import { markTried, resetTried, useMarkTried } from "../lib/tried";
 import { axeViolations, renderWithProviders } from "./utils";
 
 vi.mock("firebase/auth", () => ({
@@ -59,6 +59,22 @@ describe("demo chip and checklist", () => {
     const names = screen.getAllByRole("link").map((a) => a.getAttribute("href") + " " + a.textContent);
     expect(names).toContain("/product/google-pixel-9a ✓Turn a phone in 360° (done)");
     expect(names).toContain("/ ○Compare two phones");
+  });
+
+  it("keeps the admin's ticks apart from the shopper's (F-009)", async () => {
+    markTried("spin");
+    const admin = { auth: { loading: false, isAuthenticated: true, user: { _id: "da", role: "admin", demoAdmin: true } } };
+    const Marker = () => {
+      useMarkTried("admin-dashboard");
+      return null;
+    };
+    renderWithProviders(<><Marker /><DemoChip /></>, { state: admin });
+    const chip = screen.getByRole("button", { name: /Demo/ });
+    expect(chip).toHaveTextContent("1/5");
+    await userEvent.click(chip);
+    await screen.findByText("Things to try");
+    expect(screen.getByRole("link", { name: /360/ })).not.toHaveTextContent("(done)");
+    expect(JSON.parse(localStorage.getItem("triedFeatures"))).toEqual(["spin"]);
   });
 
   it("is hidden for other shoppers", () => {

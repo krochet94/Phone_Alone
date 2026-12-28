@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router";
 import { useSelector } from "react-redux";
 import { Dropdown } from "react-bootstrap";
-import { useTried } from "../../lib/tried";
+import { scopeOf, useTried } from "../../lib/tried";
 import { ADMIN_CHECKLIST, CHECKLIST } from "./demoAccounts";
 import "./demo.css";
 
@@ -10,7 +10,7 @@ import "./demo.css";
 // a short "things to try" checklist.
 const DemoChip = () => {
   const user = useSelector((state) => state.auth.user);
-  const tried = useTried();
+  const tried = useTried(scopeOf(user));
   if (!user || !(user.demo || user.demoAdmin)) return null;
   const list = user.demoAdmin ? ADMIN_CHECKLIST : CHECKLIST;
   const done = list.filter((c) => tried.includes(c.key)).length;
