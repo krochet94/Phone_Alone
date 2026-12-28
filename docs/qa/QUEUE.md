@@ -26,7 +26,7 @@ Status: `todo` · `running` · `done → reports/…` · `blocked: <why>`
 - [done → reports/QA-2026-12-28-claude-q7-q15.md] Q15 · 9.19, then 9.16 step 3 · built in 02e3853 · admin layout and interactive menu (sliding highlight, badges, fold to icons, phone tabs), New product button, account-only admin dropdown.
 - [done → reports/QA-2026-12-28-q16-admin-icons.md] Q16 · 9.20, then 9.19 step 3 · built in 5597244 · Blender clay icons in the admin menu and on the New product button (hover loop, reduced motion = still).
 - [done → reports/QA-2026-12-28-q17-admin-products.md] Q17 · 9.21, then 9.19 · built in 06d9d7f · admin All Products table (picture, stock bar, rating, reviews; search, brand, sort, low-stock toggle; Edit / View in store / Reviews / Delete).
-- [todo] Q18 · 9.22, then 9.21 step 4 · built in 8a147b2 · admin reviews feed (phone picker with ?product=, star bars filter, search, sort, dates, demo flag, delete via store dialog).
+- [done → reports/QA-2026-12-28-q18-admin-reviews.md] Q18 · 9.22, then 9.21 step 4 · built in 8a147b2 · admin reviews feed (phone picker with ?product=, star bars filter, search, sort, dates, demo flag, delete via store dialog).
 - [todo] Q19 · 9.23 · built in 2c1a5d8 · admin orders (status chips, filter, customer/date, phone cards), order status stepper, users (avatar, role chip, search), shared New/Update product form.
 
 ## Blocked (needs the owner first)
