@@ -1,4 +1,4 @@
-# Status: Phone_Alone (updated 2026-12-28, Claude QA Q7–Q15 done, QA back to Codex)
+# Status: Phone_Alone (updated 2026-12-28, F-007/F-009/F-011 fixed, Q20–Q21 queued for Codex)
 
 Prod = `44eb45f` (https://phonealone.web.app, deployed 2026-12-28: hosting + functions + rules; `main` = `revamp`). Admin redesign phases 1–5 are live. Demo logins are public: shopper `demo@phonealone.test`, read-only admin `demo-admin` (DEMO_ADMIN_UID), both `demo12345`; one-click demo buttons live (`VITE_DEMO_PASSWORD` in `frontend/.env.production.local`). PhoneAlone is Carl's main employer showcase: lean rich and polished.
 
@@ -27,15 +27,19 @@ Prod = `44eb45f` (https://phonealone.web.app, deployed 2026-12-28: hosting + fun
 - Tests: API 64/64 (unchanged), frontend 138/138, lint + build clean. QA 9.19 / Q15, 9.20 / Q16, 9.21 / Q17, 9.22 / Q18, 9.23 / Q19.
 
 - QA by Claude (Codex was out of usage): Q7–Q13 + Q15 run, report `docs/qa/reports/QA-2026-12-28-claude-q7-q15.md` (`4666962`), 25 checks pass. Findings F-007 (checklist stale), F-008 (phone header), F-009 (demo checklist ticks shared per browser).
-- `82d49cb` F-008 fix: below 576px the header row fits 375px (smaller logo word, tight gaps, Demo chip shows only "Demo"; logo word clips before the menu leaves the screen). Frontend 138/138, lint + build clean. Not deployed.
+- `82d49cb` F-008 fix (header fits 375px), verified by Codex. Codex ran Q16–Q19 (reports in `docs/qa/reports/`): Q18, Q19 pass; Q17 found F-011.
+- `a248fb2` F-011: admin products toolbar one control per row below 576px (Sort shows its whole label).
+- `2132d1e` F-007: CHECKLIST matches the seed (`admin@`/`shopper@` on the emulators, 24 phones, 2.1 = Pixel 9a, 5.1/5.2 current dashboard/menu) + "writable admin" setup: Codex signs in as seeded local `admin@phonealone.test` / `admin12345` and deletes only its own `QA-TEST` records. AGENTS.md rule 2 says 24 phones.
+- `7b8faa4` F-009 (Carl: per role): `lib/tried.js` keeps `triedFeatures` (shopper/guest) and `triedFeatures:admin`; `useMarkTried` waits for the user to load.
+- Frontend 139/139 (axe incl.), lint + build clean. Nothing since 44eb45f is deployed.
 
 ## In progress
-- Manual QA is back with Codex (Carl's call). Codex was running Q7–Q19 in parallel in this folder: its uncommitted `QUEUE.md` (Q7 `running`) and `docs/qa/evidence/*` are its own; never commit them. Claude killed processes on its QA ports during its run (node 19776, java 23440/33284) that may have been Codex's emulators.
+- Manual QA is with Codex. Queue: Q20 (re-test F-011, F-007; writable-admin branches of 5.4, 9.21 step 4, 9.22 step 5, 9.23) and Q21 (re-test F-009). Codex's uncommitted `docs/qa/` files are its own; never commit them.
 
 ## Next up
-1. Codex: re-test F-008 (fixed 82d49cb), then queue Q16–Q19 (and mark Q7–Q13, Q15 from Claude's report if Carl agrees).
-2. Claude: fix F-007 (checklist: seed accounts are `admin@`/`shopper@` on the emulators, 24 phones, 2.1 → `google-pixel-9a`, rewrite 5.1) and any Codex findings. F-009 waits for Carl (per role or per browser).
-3. Deploy `82d49cb` (`--only hosting`) when Carl says so.
+1. Codex: Q20, Q21. If its rules need it, Carl tells Codex once that the seeded local `admin@phonealone.test` (emulators only) may be used.
+2. Deploy `--only hosting` (82d49cb + F-011 + F-009) when Carl says so.
+3. F-010 (3 admin icon strips just over 10 KB): re-encode in `design/blender/admin_icons.py` or relax the check to ~11 KB (Carl's call).
 4. Carl: update the portfolio's demo-login entry to `demo12345` and mention the admin demo.
 
 ## Possible follow-ups (not started)
@@ -44,7 +48,7 @@ Prod = `44eb45f` (https://phonealone.web.app, deployed 2026-12-28: hosting + fun
 - Wishlist route has no per-user rate limit beyond the global one.
 
 ## QA
-- Open: F-007 (checklist stale, minor), F-009 (minor, Carl decides); F-008 fixed 82d49cb, needs Codex re-test. Queue: Q7–Q13, Q15 have results in Claude report (lines not marked: Codex owns QUEUE.md now), Q16–Q19 todo. Owner-only: 3.7, 6.4, 7.3, 7.4, 8.3.
+- Open: F-010 (minor). Fixed, awaiting re-test: F-007, F-009, F-011. F-008 verified. Queue Q20, Q21 todo. Owner-only: 3.7, 6.4, 7.3, 7.4, 8.3.
 
 ## Blockers / waiting on owner
 - Stripe test keys. Rotate the leaked MongoDB Atlas user and PayPal sandbox secret (still in public git history; most urgent). History rewrite: Carl's call.
