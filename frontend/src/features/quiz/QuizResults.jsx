@@ -6,11 +6,13 @@ import Rating from "../../components/layouts/Rating";
 import { formatPrice } from "../../lib/format";
 import { roomStyle } from "../../lib/room";
 import { findPhones } from "./score";
+import { useMarkTried } from "../../lib/tried";
 import "./quiz.css";
 
 // The top three matches with the reasons each one fits.
 const QuizResults = ({ products, answers, onRestart }) => {
   const results = findPhones(products, answers);
+  useMarkTried("quiz");
   return (
     <div className="quiz">
       <MetaData title="Your phone matches" />

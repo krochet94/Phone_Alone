@@ -15,6 +15,7 @@ import NotForDemo from "./components/user/DemoNotice";
 import AdminRoute from "./components/route/AdminRoute";
 import CompareTray from "./features/compare/CompareTray";
 import { useWishlistSync } from "./features/wishlist/useWishlistSync";
+import WelcomeTour from "./features/demo/WelcomeTour";
 
 // Every page except the catalog loads on demand, so the first visit
 // downloads only what the home page needs.
@@ -45,6 +46,7 @@ const ProductReviews = lazy(() => import("./components/admin/ProductReviews"));
 const ComparePage = lazy(() => import("./features/compare/ComparePage"));
 const WishlistPage = lazy(() => import("./features/wishlist/WishlistPage"));
 const FindPhonePage = lazy(() => import("./features/quiz/FindPhonePage"));
+const NotFound = lazy(() => import("./components/layouts/NotFound"));
 
 const stripeKey = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY;
 const stripePromise = stripeKey ? loadStripe(stripeKey) : null;
@@ -114,10 +116,12 @@ function App() {
                 <Route path="/admin/reviews" element={<ProductReviews />} />
               </Route>
             </Route>
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
         </main>
         <CompareTray />
+        <WelcomeTour />
         {!loading && (!user || user.role !== "admin") && <Footer />}
       </div>
     </Router>

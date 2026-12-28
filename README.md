@@ -1,6 +1,6 @@
 # PhoneAlone
 
-A full-stack smartphone store: catalog search and filters, product reviews, cart, Stripe card checkout, order history, and an admin dashboard for products, orders, users and reviews.
+A full-stack smartphone store: catalog search, filters, sort and quick presets, product reviews with rating bars, a 360° viewer, compare up to three phones, a wishlist, a "Find my phone" quiz, cart, Stripe card checkout, order history with timelines, and an admin dashboard (KPIs, monthly revenue, low stock) for products, orders, users and reviews.
 
 Version 2 (2026) is a rebuild of my 2022 MERN project on **React 19 + Firebase**: Firestore instead of MongoDB, Firebase Auth instead of hand-rolled JWT cookies, and an Express API that runs as a Cloud Function.
 
@@ -141,11 +141,23 @@ firebase deploy --project prod
 ```
 Remove the portfolio's demo-login entry before Stripe ever leaves test mode.
 
+### Read-only demo admin (optional)
+
+A second public login, `demo-admin@phonealone.test`, opens every admin page but cannot change anything: `authenticate` (`functions/src/middleware/auth.js`) answers 403 to every non-GET request from it, and `functions/src/lib/redact.js` masks real customers' emails, addresses and phone numbers in what it reads (sample orders and the demo accounts show in full). The hourly `demoReset` creates or restores it with the same `DEMO_PASSWORD`.
+
+To turn it on, set `DEMO_ADMIN_UID` (any new id, for example `demo-admin`) in `functions/.env.<project-id>` and deploy. Leave it empty to keep the demo admin off. In the emulators it is always on (uid `demo-admin-local`, password `demo12345`).
+
+### One-click demo buttons (optional)
+
+The login page shows "Shopper demo" and "Admin demo" buttons when the web build has `VITE_DEMO_PASSWORD` (the public demo password) set; `frontend/.env.development` sets it for the emulators. Add it to `frontend/.env.production.local` only if you want the buttons live, and remove it with the demo-login entry before real payments. Signed in as a demo account, the header shows a "Demo · resets hourly" chip with a short checklist of things to try. First-time visitors get a four-tip welcome tour on the catalog page.
+
 ## Project layout
 
 ```
 frontend/            React app (Vite)
-  src/lib/           Firebase client, axios auth interceptor, error messages, formatting
+  src/features/      one folder per feature: compare, wishlist, quiz, spin (360°), demo
+  src/components/    pages and shared UI (catalog, product, cart, order, user, admin, layouts)
+  src/lib/           Firebase client, axios auth interceptor, specs, catalog summary, formatting
   src/test/          Vitest + Testing Library + axe suites
 functions/           Cloud Function `api`
   src/routes/        products, users, orders + payments

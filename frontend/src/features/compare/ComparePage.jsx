@@ -9,6 +9,7 @@ import { roomStyle } from "../../lib/room";
 import { SPEC_GROUPS, specText, winners } from "../../lib/specs";
 import { useCatalog } from "../../lib/useCatalog";
 import { removeCompare, useCompareIds } from "./compareStore";
+import { useMarkTried } from "../../lib/tried";
 import "./compare.css";
 
 const Row = ({ label, cells, win = [] }) => (
@@ -26,8 +27,9 @@ const Row = ({ label, cells, win = [] }) => (
 const ComparePage = () => {
   const ids = useCompareIds();
   const { products } = useCatalog();
+  const picked = ids.map((id) => (products || []).find((p) => p._id === id)).filter(Boolean);
+  useMarkTried("compare", picked.length > 1);
   if (products === null) return <Loader />;
-  const picked = ids.map((id) => products.find((p) => p._id === id)).filter(Boolean);
 
   if (picked.length < 2) {
     return (

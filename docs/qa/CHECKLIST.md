@@ -312,3 +312,11 @@ Expect: step 1 specs in cards: Performance, Display, Camera, Battery, Build and 
 2. Click a phone under "Low stock"; on its edit form look at the Specs box.
 3. As `admin1`, add a new product with Battery 5000, Charging 45, Refresh 120, Weight 190, Network 5G; then edit it, clear Battery and save.
 Expect: step 1 four cards (Revenue, Orders, Average order, Users) with dollar amounts in `$1,234.56` format, a bar chart of the last 6 months (sample orders fill it), "Orders by status" counts that add up to Orders, and "Low stock" listing phones with 5 or fewer left (emptiest first, red "Out of stock"). Step 2 the edit form shows every spec including the optional ones filled in. Step 3 the product page shows the Battery card with "5,000 mAh, 45 W" and Network 5G; after clearing Battery the Battery row is gone, nothing else changes. As the demo admin, saving is refused (read-only).
+
+### 9.13 Demo login, chip, tour, 404 · agent
+1. In a fresh browser profile (or after clearing this site's localStorage on the PhoneAlone origin only), open `/`.
+2. Click through the tips with Next, then "Close"; reload.
+3. Open `/login`; click "Shopper demo". Then log out and click "Admin demo".
+4. As the demo shopper, click the yellow "Demo" chip in the header; then open a 360° view, take the quiz, save a phone and open an order; reopen the chip.
+5. Open `/this-does-not-exist`.
+Expect: step 1 a "Tip 1 of 4" card bottom left ("Welcome to PhoneAlone"). Step 2 the last tip links "Try a demo account"; after Close and reload the tour stays gone. Step 3 each button signs straight in (shopper lands on `/`, admin sees the read-only note on `/dashboard` after opening it); the section says data resets hourly. Step 4 the chip reads "Demo · resets hourly 0/5", the menu lists 5 things to try with links, and each one done shows a tick (count rises to 4/5 or 5/5). Step 5 "This room is empty" with the empty studio picture and "Browse phones" / "Find my phone" buttons. On the live site the demo buttons only appear if the owner set `VITE_DEMO_PASSWORD`.

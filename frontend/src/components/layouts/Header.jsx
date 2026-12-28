@@ -9,6 +9,7 @@ import Search from "./Search";
 import Avatar from "./Avatar";
 import { logout } from "../../actions/userActions";
 import WishlistLink from "../../features/wishlist/WishlistLink";
+import DemoChip from "../../features/demo/DemoChip";
 
 const Header = () => {
   const dispatch = useDispatch();
@@ -34,6 +35,7 @@ const Header = () => {
         </div>
 
         <div className="header-actions">
+          <DemoChip />
           {user && <WishlistLink />}
           <NavLink
             to="/cart"

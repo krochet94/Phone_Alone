@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Modal } from "react-bootstrap";
 import Loader from "../../components/layouts/Loader";
 import { FRAMES, framePosition, spinUrl, wrapFrame } from "./spin";
+import { useMarkTried } from "../../lib/tried";
 import "./spin.css";
 
 const STEP_PX = 24; // drag distance per frame
@@ -13,6 +14,7 @@ const Spinner = ({ product }) => {
   const [status, setStatus] = useState("loading");
   const [frame, setFrame] = useState(0);
   const drag = useRef(null);
+  useMarkTried("spin");
 
   useEffect(() => {
     const img = new Image();

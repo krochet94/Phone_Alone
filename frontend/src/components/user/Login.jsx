@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import Loader from "../layouts/Loader";
 import MetaData from "../layouts/MetaData";
 import { login, clearErrors } from "../../actions/userActions";
+import DemoLogin from "../../features/demo/DemoLogin";
 
 const Login = () => {
   const dispatch = useDispatch();
@@ -86,6 +87,7 @@ const Login = () => {
                   New here? <Link to="/register">Create an account</Link>
                 </p>
               </form>
+              <DemoLogin />
             </div>
           </div>
         </>

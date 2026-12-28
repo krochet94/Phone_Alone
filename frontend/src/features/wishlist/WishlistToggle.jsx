@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHeart } from "@fortawesome/free-solid-svg-icons";
 import { selectSavedIds, toggleWishlist } from "./wishlistSlice";
+import { markTried } from "../../lib/tried";
 import "./wishlist.css";
 
 // Heart button: saves a phone to (or removes it from) the shopper's wishlist.
@@ -25,6 +26,7 @@ const WishlistToggle = ({ product, className = "card-action", withText = false }
     }
     const result = await dispatch(toggleWishlist(product));
     if (result.error) toast.error(result.payload || "Could not update your wishlist");
+    else if (!on) markTried("wishlist");
   };
 
   return (

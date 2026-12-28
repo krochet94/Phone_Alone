@@ -6,6 +6,7 @@ import { getOrderDetails, clearErrors } from "../../actions/orderActions";
 import { addItemToCart } from "../../actions/cartActions";
 import { errorMessage } from "../../lib/api";
 import { formatDate, formatPrice } from "../../lib/format";
+import { useMarkTried } from "../../lib/tried";
 import MetaData from "../layouts/MetaData";
 import Loader from "../layouts/Loader";
 import { AddressCard, OrderTimeline, StatusPill } from "./orderUi";
@@ -79,6 +80,7 @@ const OrderDetails = () => {
   const dispatch = useDispatch();
   const { id } = useParams();
   const { loading, error, order = {} } = useSelector((state) => state.orderDetails);
+  useMarkTried("order");
 
   useEffect(() => {
     dispatch(getOrderDetails(id));

@@ -1,0 +1,41 @@
+.demo-login {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border-radius: var(--pa-radius-sm);
+  background: var(--pa-brand-soft);
+}
+.demo-login-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.demo-login-buttons .btn { text-align: left; background: var(--pa-surface); }
+.demo-login-buttons .btn small { color: var(--pa-muted); }
+
+.demo-chip.btn,
+.demo-chip.btn:hover,
+.demo-chip.btn:focus {
+  background: var(--pa-accent);
+  border: 0;
+  color: var(--pa-ink);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+}
+.demo-chip-count {
+  margin-left: 0.4rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 60%);
+}
+.demo-menu { min-width: 17rem; }
+.demo-menu .demo-done { color: var(--pa-muted); }
+
+.welcome-tour {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 1040;
+  width: min(22rem, calc(100vw - 2rem));
+  padding: 1rem 1.1rem;
+  border-radius: var(--pa-radius);
+  background: var(--pa-surface);
+  box-shadow: var(--pa-shadow-hover);
+}
