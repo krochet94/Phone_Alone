@@ -319,4 +319,28 @@ Expect: step 1 four cards (Revenue, Orders, Average order, Users) with dollar am
 3. Open `/login`; click "Shopper demo". Then log out and click "Admin demo".
 4. As the demo shopper, click the yellow "Demo" chip in the header; then open a 360° view, take the quiz, save a phone and open an order; reopen the chip.
 5. Open `/this-does-not-exist`.
-Expect: step 1 a "Tip 1 of 4" card bottom left ("Welcome to PhoneAlone"). Step 2 the last tip links "Try a demo account"; after Close and reload the tour stays gone. Step 3 each button signs straight in (shopper lands on `/`, admin sees the read-only note on `/dashboard` after opening it); the section says data resets hourly. Step 4 the chip reads "Demo · resets hourly 0/5", the menu lists 5 things to try with links, and each one done shows a tick (count rises to 4/5 or 5/5). Step 5 "This room is empty" with the empty studio picture and "Browse phones" / "Find my phone" buttons. On the live site the demo buttons only appear if the owner set `VITE_DEMO_PASSWORD`.
+Expect: step 1 a "Tip 1 of 4" card bottom left ("Welcome to PhoneAlone"). Step 2 the last tip links "Try a demo account"; after Close and reload the tour stays gone. Step 3 each button signs straight in (shopper lands on `/`, admin lands on `/dashboard` with the read-only note); the section says data resets hourly. Step 4 the chip reads "Demo · resets hourly 0/5", the menu lists 5 things to try with links, and each one done shows a tick (count rises to 4/5 or 5/5). Step 5 "This room is empty" with the empty studio picture and "Browse phones" / "Find my phone" buttons. On the live site the demo buttons only appear if the owner set `VITE_DEMO_PASSWORD`.
+
+### 9.14 Tablet and phone layout · agent
+1. Set the window to 830 px wide; log in as the demo shopper and look at the header.
+2. Open `/product/google-pixel-9a` at 700 px wide and at 390 px wide; scroll down slowly.
+3. On `/` scroll to "Sort by" above the grid; open `/orders/me` at 830 px.
+Expect: step 1 the logo, Demo chip, heart, cart and avatar fit on one row and the search box has its own full-width row below (no squeezed search, no cut-off name). Step 2 the phone picture sits above the brand and title and never covers them; no big empty gap above the picture. Step 3 "Sort by" is white and lines up with the menu; the Orders page lines up with the header's left edge.
+
+### 9.15 Store confirm dialog and cart refresh · agent
+1. As the demo shopper add 2 phones to the cart; on `/cart` click a bin icon, then "Cancel"; click it again, then "Remove".
+2. As `admin1`, delete a test product, order, review and user from the admin lists (Cancel first, then Delete).
+3. In DevTools add a removed phone to the cart: `localStorage.cartItems` with an item whose `product` is `no-such-phone`; open `/cart`.
+4. Signed in, click "Check out".
+Expect: step 1 and 2 a centred PhoneAlone dialog ("Remove from cart?" / "Delete this …?") with Cancel and a red action button; never the browser's own pop-up; Cancel keeps the item. Step 3 a toast "Removed from your cart (no longer available): …" and the broken item is gone. Step 4 goes straight to Shipping (no login page flash).
+
+### 9.16 Admin storefront is view-only · agent
+1. Log out; on `/login` click "Admin demo".
+2. Click the logo; open a phone; scroll the product page.
+3. Open the account menu; then type `/cart`, `/wishlist`, `/orders/me`, `/me` and `/order/<any order id>` in the address bar.
+4. Open the yellow "Demo" chip.
+Expect: step 1 lands on `/dashboard`. Step 2 header shows a "Dashboard" button, no cart or heart; cards have no hearts; no welcome tips; the product page shows "Viewing as admin" with stock, "Manage product", "Moderate reviews" and Compare, and no Add to Cart, Save or "Submit Your Review". Step 3 menu lists Dashboard, Products, Orders, Users, Reviews, Log out; each typed shopper page goes to `/dashboard`, and the order link opens `/admin/order/<id>`. Step 4 lists 5 admin things to try (dashboard, process an order, edit form, masked users, 360°) and ticks them as you go. In the Network tab no `/me/wishlist` request is made.
+
+### 9.17 Admin tokens refused on shopper API · agent
+1. Signed in as `admin1`, in the DevTools console run `fetch("/api/v1/orders/me", {headers: {Authorization: "Bearer " + await firebase.auth().currentUser.getIdToken()}})` (or replay any shopper request from the Network tab with the admin token): `/orders/me`, `/me/wishlist`, `PUT /review`, `POST /order/new`.
+Expect: each answers 403 "Admin accounts browse the store view-only". The same requests with the demo shopper token still work. (Covered by `functions/test/customerOnly.test.js`.)

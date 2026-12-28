@@ -21,6 +21,7 @@ Status: `todo` · `running` · `done → reports/…` · `blocked: <why>`
 - [todo] Q10 · 9.5, 9.6, then 5.1, 1.1 · built in 7cf5a02, ee50aa0 · read-only demo admin (`demo-admin@phonealone.test` / `demo12345`), compare up to 3 phones.
 - [todo] Q11 · 9.7, 9.8, then 1.1 · built in 1aa0952, 0f1d864 · wishlist (hearts, header count, `/wishlist`), Find my phone quiz (`/find`).
 - [todo] Q12 · 9.9–9.13, then 1.1, 5.1 · built in ef77cda, eaff2f1, 4df5578, 1e4d44e, 04aed03 · 360° viewer, catalog sort/presets/badges/skeletons, product page specs/ratings/related, admin dashboard + spec fields, one-click demo login, demo chip checklist, welcome tour, 404.
+- [todo] Q13 · 9.14–9.17, then 1.1, 5.1, 9.13 · built in c5b5430 · post-launch fixes: tablet/phone layout (product picture over title, squeezed header search, Sort by, Orders width), store confirm dialog instead of window.confirm, cart drops removed phones and checkout skips login when signed in, admin storefront view-only (dashboard landing, admin menu and demo checklist, no cart/wishlist/reviews/tour) and shopper API routes 403 for admins.
 
 ## Blocked (needs the owner first)
 
