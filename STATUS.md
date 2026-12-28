@@ -1,6 +1,6 @@
-# Status: Phone_Alone (updated 2026-12-28, night)
+# Status: Phone_Alone (updated 2026-12-28, admin redesign phase 1)
 
-`origin/main` = `revamp` and **deployed to prod**: https://phonealone.web.app (last deploy: hosting, after `d7308e2`). Demo logins are public: shopper `demo@phonealone.test`, read-only admin `demo-admin` (DEMO_ADMIN_UID), both `demo12345`; one-click demo buttons live (`VITE_DEMO_PASSWORD` in `frontend/.env.production.local`). PhoneAlone is Carl's main employer showcase: lean rich and polished.
+Prod = `d7308e2` (https://phonealone.web.app, last deploy: hosting). `revamp` is ahead with unpushed admin-redesign commits (`02e3853`, `8791c34`, STATUS). Demo logins are public: shopper `demo@phonealone.test`, read-only admin `demo-admin` (DEMO_ADMIN_UID), both `demo12345`; one-click demo buttons live (`VITE_DEMO_PASSWORD` in `frontend/.env.production.local`). PhoneAlone is Carl's main employer showcase: lean rich and polished.
 
 ## Done recently
 - Revamp P1–P7 (24-phone rooms catalog, lived-in demo data, wishlist, compare, quiz, 360, admin dashboard, demo chip/tour): see git log up to `05d3101`.
@@ -11,20 +11,29 @@
   - Admin storefront view-only (Carl's choice): `lib/roles.js`, `route/CustomerRoute.jsx` (shopper pages -> `/dashboard`, `/order/:id` -> `/admin/order/:id`), `layouts/AccountMenu.jsx` admin links, `product/AdminProductBox.jsx`, admin demo checklist (`ADMIN_CHECKLIST`), no hearts/tour/wishlist sync for admins, login lands admins on `/dashboard`.
   - API `customerOnly` (`functions/src/middleware/auth.js`): 403 for admins on payment, order/new, orders/me, `/me/wishlist`, PUT review, `/me/shipping`, `/me/reviews`.
 - `07e17af` hosting headers: pages `no-cache`, `/assets/**` immutable (verified live). Fixes "old version after deploy".
-- Tests: API 62/62, frontend 112/112, lint + build clean.
+- `02e3853` admin redesign phase 1 (Carl's ask: no duplicate menus, livelier sidebar):
+  - `admin/AdminLayout.jsx` is a layout route in `App.jsx` around all 9 admin pages (pages wrap content in `.admin-page`, no own sidebar column). It loads admin products + orders once; `Dashboard` only loads users.
+  - `admin/Sidebar.jsx` + `adminNav.js` (items, `activeIndex`, `navBadges`, `useCollapsedNav` in localStorage `pa-admin-nav`) + `admin/admin.css`: sliding yellow highlight, icon tilt, badges (low stock, Processing orders, reviews <=2 stars), fold to icons, phone tab row below 768px. Icons are Font Awesome for now (phase 2 swaps them).
+  - Admin account dropdown = "Signed in as admin" + Log out only; Products submenu replaced by a "New product" button on All Products.
+- Tests: API 62/62, frontend 116/116, lint + build clean. QA 9.19 / Q15.
 
 ## In progress
-- Nothing uncommitted. Carl has more errors/concerns about the live site: ask him for the next one, diagnose from code/logs/tests before changing anything, then fix + test. Push/deploy only when he says so.
+- Admin redesign, plan approved by Carl (each phase: tests incl. axe, lint, build, QA check + queue line, commit; no push/deploy unasked). Carl wants a senior-web-designer finish and Blender art.
+  - Phase 2 (next, ~1 h): 3D clay-style menu icons in Blender (dashboard, phones, new phone, orders, users, reviews) in the room palette; idle frame + 8-frame hover strip (like the 360 viewer) as small `.webp` under `public/images/admin/`; script `design/blender/admin_icons.py`; swap into `Sidebar.jsx` (keep `aria-hidden` icons, reduced-motion = idle frame).
+  - Phase 3 (~1 h): All Products table: picture, name+brand, price, stock bar (red when low), rating, reviews count; search, brand filter, sort, low-stock toggle; actions Edit / View in store / Reviews (`/admin/reviews?product=<id>`) / Delete.
+  - Phase 4 (~1 h): reviews without product IDs: API `GET /admin/reviews` (all reviews with product; ~24 doc reads), review feed with product picker, star filter, search, sort; reviews have no date yet (add `createdAt` on PUT /review + sample data if a date is shown). Keep demo locks (demo-admin deletes 403, demo reviews hidden from public).
+  - Phase 5 (~1 h): Orders (status chips, filter, customer/date, fix phone overflow), ProcessOrder status stepper, Users (avatar, role chip, search), shared New/Update product form (UpdateProduct under 300 lines).
 
 ## Next up
-1. Carl's next live-site issue (ask one at a time; short numbered replies with time estimates).
-2. Codex: QA queue Q11–Q14.
+1. Admin redesign phase 2 (Blender icons), then phases 3–5; afterwards ask Carl for his next live-site issue (one at a time; short numbered replies with time estimates).
+2. Codex: QA queue Q7–Q15.
 3. Carl: update the portfolio's demo-login entry to `demo12345` and mention the admin demo.
 
 ## Possible follow-ups (not started)
 - `App.css` ~1,460 lines (pre-existing, over the 300 rule): split by area. `UpdateProduct.jsx` ~265 lines.
 - Admin can still reach `/me/update` and `/password/update` (not linked; kept for the real admin).
 - Wishlist route has no per-user rate limit beyond the global one.
+- At 375px the header's Dashboard button is cut off on the right (pre-existing).
 
 ## QA
 - No open findings. Queue todo: Q7–Q14 (Q13 = 9.14–9.17 post-launch fixes, Q14 = 9.18 cache headers on live). Owner-only: 3.7, 6.4, 7.3, 7.4, 8.3.
@@ -42,5 +51,5 @@
 - Auth store default `user` is `{}` (truthy): use `isAuthenticated` for "signed in".
 - The API owns the brand list (`BRANDS` in `functions/src/lib/validate.js`). Ratings 0–5, prices via `formatPrice`. Foldable = name matches fold/flip/razr.
 - On Windows, don't give two files in one folder names that differ only by case/extension.
-- localhost:5173 may be Venzync's; never clear its localStorage.
+- localhost:5173 may be Venzync's or PhoneAlone's own Vite (Carl's); never stop it or clear its localStorage. Vite refuses a second dev server for this project (command lock); reuse the running one.
 - Backup branch `backup/pre-rewrite-2026-12-25` can be deleted once Carl is happy.
