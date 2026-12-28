@@ -1,6 +1,6 @@
 # Status: Phone_Alone demo revamp (updated 2026-12-28, night)
 
-`origin/main` = `8395664` (demo guards, pushed and deployed 2026-12-25). `revamp` is ahead with local commits below: **not pushed, not deployed**. Push (`revamp:main`) and deploy only when Carl says so. Live: https://phonealone.web.app. PhoneAlone is Carl's main employer showcase: lean rich and polished.
+`origin/main` = `revamp` (pushed 2026-12-28) and **deployed to prod** the same day: https://phonealone.web.app. Prod seed refreshed (24 phones, 11 old removed, 20 sample orders). Demo password secret `DEMO_PASSWORD` = public `demo12345` (Carl set it); `DEMO_ADMIN_UID=demo-admin` live (demo admin created); `VITE_DEMO_PASSWORD` set in `frontend/.env.production.local`, so the one-click demo buttons are live. PhoneAlone is Carl's main employer showcase: lean rich and polished.
 
 ## Revamp: all planned phases built (approved by Carl 2026-12-28)
 - P1–P3 `c3ae967` `9df1126` `9857901`: lived-in demo data (slug ids, upsert seed, sample reviews/orders), 24-phone catalog, studio scene.
@@ -14,11 +14,9 @@
 - `04aed03` P7: one-click demo login (only when `VITE_DEMO_PASSWORD` is set; dev has it, prod build does not), demo chip + checklist (`lib/tried.js`), welcome tour, 404 page, README (demo admin, demo buttons).
 - Tests: API 60/60, frontend 102/102, lint + build clean.
 
-## Next up (Carl)
-1. Look at it locally: `npm run emulators`, `npm run seed`, `npm run dev` (15 min).
-2. Push `revamp:main` and deploy (`--project prod`) when happy.
-3. Prod seed refresh (README step 7).
-4. Optional: `DEMO_ADMIN_UID` in `functions/.env.phonealone` (demo admin live); `VITE_DEMO_PASSWORD` in `frontend/.env.production.local` (one-click demo buttons live).
+## Next up
+1. Codex: QA queue Q11–Q12 (local), then section 8 on the live site.
+2. Carl: update the portfolio's demo-login entry to `demo12345` (shopper) and mention the admin demo.
 
 ## Possible follow-ups (not started)
 - `App.css` is ~1,450 lines (pre-existing, over the 300 rule): split by area. `UpdateProduct.jsx` 263 lines.
