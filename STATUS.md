@@ -1,6 +1,6 @@
-# Status: Phone_Alone (updated 2026-12-28, admin redesign phase 3)
+# Status: Phone_Alone (updated 2026-12-28, admin redesign phase 4)
 
-Prod = `d7308e2` (https://phonealone.web.app, last deploy: hosting). `revamp` is ahead with unpushed admin-redesign commits (phase 1 `02e3853`, phase 2 `5597244`, phase 3 `06d9d7f`, QA + STATUS). Demo logins are public: shopper `demo@phonealone.test`, read-only admin `demo-admin` (DEMO_ADMIN_UID), both `demo12345`; one-click demo buttons live (`VITE_DEMO_PASSWORD` in `frontend/.env.production.local`). PhoneAlone is Carl's main employer showcase: lean rich and polished.
+Prod = `d7308e2` (https://phonealone.web.app, last deploy: hosting). `revamp` is ahead with unpushed admin-redesign commits (phase 1 `02e3853`, phase 2 `5597244`, phase 3 `06d9d7f`, phase 4 `8a147b2`, QA + STATUS). Demo logins are public: shopper `demo@phonealone.test`, read-only admin `demo-admin` (DEMO_ADMIN_UID), both `demo12345`; one-click demo buttons live (`VITE_DEMO_PASSWORD` in `frontend/.env.production.local`). PhoneAlone is Carl's main employer showcase: lean rich and polished.
 
 ## Done recently
 - Revamp P1–P7 (24-phone rooms catalog, lived-in demo data, wishlist, compare, quiz, 360, admin dashboard, demo chip/tour): see git log up to `05d3101`.
@@ -17,16 +17,16 @@ Prod = `d7308e2` (https://phonealone.web.app, last deploy: hosting). `revamp` is
   - Admin account dropdown = "Signed in as admin" + Log out only; Products submenu replaced by a "New product" button on All Products.
 - `5597244` admin redesign phase 2: Blender clay icons (`design/blender/admin_icons.py`, ~1 min on the GPU, `-- <key>` for one) as 9-frame strips in `public/images/admin/` (frame 0 idle, 1-8 hover loop, 55 KB total); `admin/ClayIcon.jsx` used by `Sidebar` and the New product button; reduced motion = idle frame.
 - `06d9d7f` admin redesign phase 3: All Products table (`ProductList` + `ProductToolbar` + `ProductRow`, rules in `admin/productTable.js`, styles `productTable.css`): room-coloured picture, name+brand, price, stock bar (red + Low/Out via `lowStock`), rating, review count; search, brand, sort, low-stock switch; Edit / View in store / Reviews / Delete (`useConfirm`, reloads list). No own fetch (AdminLayout loads once). `ProductReviews` reads `?product=<id>` and loads it. Not eyeballed in a browser yet (Q17).
-- Tests: API 62/62, frontend 123/123, lint + build clean. QA 9.19 / Q15, 9.20 / Q16, 9.21 / Q17.
+- `8a147b2` admin redesign phase 4: reviews feed. API `GET /admin/reviews` (adminOnly, one product read, `reviewFeed` in `lib/reviews.js`, demo reviews flagged). Reviews now have `createdAt` (PUT /review; sample + demo reviews get past dates, demo reset compares without dates). Page `ProductReviews` + `ReviewToolbar` (phone picker synced with `?product=`, search, sort) + `StarFilter` (average, 5-1 star bars that filter) + `ReviewCard`; rules in `admin/reviewFeed.js`, styles `reviewFeed.css`. Delete via `useConfirm`, then reloads feed + admin products (ratings, badge). Not eyeballed in a browser (Q18).
+- Tests: API 64/64, frontend 129/129, lint + build clean. QA 9.19 / Q15, 9.20 / Q16, 9.21 / Q17, 9.22 / Q18.
 
 ## In progress
 - Admin redesign, plan approved by Carl (each phase: tests incl. axe, lint, build, QA check + queue line, commit; no push/deploy unasked). Carl wants a senior-web-designer finish and Blender art.
-  - Phase 4 (next, ~1 h, ask Carl first): reviews without product IDs: API `GET /admin/reviews` (all reviews with product; ~24 doc reads), review feed with product picker, star filter, search, sort; reviews have no date yet (add `createdAt` on PUT /review + sample data if a date is shown). Keep demo locks (demo-admin deletes 403, demo reviews hidden from public).
-  - Phase 5 (~1 h): Orders (status chips, filter, customer/date, fix phone overflow), ProcessOrder status stepper, Users (avatar, role chip, search), shared New/Update product form (UpdateProduct under 300 lines).
+  - Phase 5 (next, ~1 h, ask Carl first): Orders (status chips, filter, customer/date, fix phone overflow), ProcessOrder status stepper, Users (avatar, role chip, search), shared New/Update product form (UpdateProduct under 300 lines).
 
 ## Next up
-1. Ask Carl, then admin redesign phases 4–5 (phase 4 also replaces the product-ID box that `?product=` now pre-fills); afterwards ask Carl for his next live-site issue (one at a time; short numbered replies with time estimates).
-2. Codex: QA queue Q7–Q17.
+1. Ask Carl, then admin redesign phase 5; afterwards ask Carl for his next live-site issue (one at a time; short numbered replies with time estimates).
+2. Codex: QA queue Q7–Q18.
 3. Carl: update the portfolio's demo-login entry to `demo12345` and mention the admin demo.
 
 ## Possible follow-ups (not started)
@@ -36,7 +36,7 @@ Prod = `d7308e2` (https://phonealone.web.app, last deploy: hosting). `revamp` is
 - At 375px the header's Dashboard button is cut off on the right (pre-existing).
 
 ## QA
-- No open findings. Queue todo: Q7–Q17 (Q13 = 9.14–9.17 post-launch fixes, Q14 = 9.18 cache headers on live). Owner-only: 3.7, 6.4, 7.3, 7.4, 8.3.
+- No open findings. Queue todo: Q7–Q18 (Q13 = 9.14–9.17 post-launch fixes, Q14 = 9.18 cache headers on live). Owner-only: 3.7, 6.4, 7.3, 7.4, 8.3.
 
 ## Blockers / waiting on owner
 - Stripe test keys. Rotate the leaked MongoDB Atlas user and PayPal sandbox secret (still in public git history; most urgent). History rewrite: Carl's call.
@@ -47,7 +47,7 @@ Prod = `d7308e2` (https://phonealone.web.app, last deploy: hosting). `revamp` is
 - Demo lock stays: profile changes 403, demo reviews hidden and uncounted, hourly reset; demo admin writes 403 in `authenticate`.
 - Remove the portfolio demo-login entry, the one-click demo buttons and `VITE_DEMO_PASSWORD` before Stripe goes live.
 - All-Firebase on Blaze; deploy with `--project prod` (`--only hosting` for frontend/headers only); tests/emulators pin `demo-phone-alone`. Cost guards stay: rate limits, maxInstances 3, $10 kill switch. Never create prod accounts with passwords Claude picks.
-- `npm test` needs 8080/9099 free: stop only emulators you started (an orphaned java.exe Firestore emulator can survive stopping the task).
+- `npm test` needs 8080/9099 free: stop only emulators you started (an orphaned java.exe Firestore emulator can survive stopping the task). If another project's emulators hold them, run the suite on spare ports with a temp copy of `firebase.json` (emulator ports 18080/19099/19199, hub 14400, logging 14500, ui off) via `firebase emulators:exec --config <copy>`, then delete the copy.
 - Auth store default `user` is `{}` (truthy): use `isAuthenticated` for "signed in".
 - The API owns the brand list (`BRANDS` in `functions/src/lib/validate.js`). Ratings 0–5, prices via `formatPrice`. Foldable = name matches fold/flip/razr.
 - On Windows, don't give two files in one folder names that differ only by case/extension.
