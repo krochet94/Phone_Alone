@@ -1,14 +1,25 @@
 /* Admin All Products: toolbar + table (ProductList, ProductToolbar, ProductRow). */
 .product-toolbar {
-  display: grid;
-  grid-template-columns: minmax(12rem, 2fr) repeat(2, minmax(9rem, 1fr)) auto;
+  /* Wraps by its own width (the admin menu takes room beside it), so no
+     control is squeezed or pushed out of the card at any size (F-011). */
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem 1rem;
-  align-items: end;
+  align-items: flex-end;
   background: var(--pa-surface);
   border: 1px solid var(--pa-border);
   border-radius: var(--pa-radius);
   padding: 1rem 1.25rem;
   box-shadow: var(--pa-shadow);
+}
+
+.product-toolbar > * {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.product-toolbar > .product-toolbar-search {
+  flex: 2 1 14rem;
 }
 
 .product-toolbar .form-label {
@@ -18,26 +29,10 @@
   margin-bottom: 0.25rem;
 }
 
-.product-toolbar-low {
+.product-toolbar > .product-toolbar-low {
+  flex: 0 0 auto;
   margin: 0 0 0.45rem;
   white-space: nowrap;
-}
-
-@media (max-width: 767.98px) {
-  .product-toolbar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .product-toolbar-search {
-    grid-column: 1 / -1;
-  }
-}
-
-/* Phones: one control per row so the closed Sort shows its whole label (F-011). */
-@media (max-width: 575.98px) {
-  .product-toolbar {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 .product-count {
