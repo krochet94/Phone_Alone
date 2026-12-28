@@ -1,0 +1,30 @@
+HEAD https://phonealone.web.app/
+HTTP/1.1 200 OK
+Cache-Control: no-cache
+Content-Type: text/html; charset=utf-8
+Last-Modified: Mon, 28 Dec 2026 09:13:01 GMT
+Date: Mon, 28 Dec 2026 10:40:22 GMT
+X-Cache: MISS
+
+HEAD https://phonealone.web.app/product/google-pixel-9a
+HTTP/1.1 200 OK
+Cache-Control: no-cache
+Content-Type: text/html; charset=utf-8
+Last-Modified: Mon, 28 Dec 2026 09:13:01 GMT
+Date: Mon, 28 Dec 2026 10:40:23 GMT
+X-Cache: MISS
+
+HEAD https://phonealone.web.app/assets/index-CHo5TO7c.js
+HTTP/1.1 200 OK
+Cache-Control: public, max-age=31536000, immutable
+Content-Type: text/javascript; charset=utf-8
+Last-Modified: Mon, 28 Dec 2026 09:13:01 GMT
+Date: Mon, 28 Dec 2026 10:40:23 GMT
+X-Cache: MISS
+
+HEAD https://phonealone.web.app/api/v1/products
+HTTP/1.1 200 OK
+Cache-Control: public, max-age=0, s-maxage=60
+Content-Type: application/json; charset=utf-8
+Date: Mon, 28 Dec 2026 10:40:24 GMT
+X-Cache: MISS
