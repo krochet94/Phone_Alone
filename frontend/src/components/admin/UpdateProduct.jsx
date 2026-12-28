@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import SpecFields, { EMPTY_SPECS } from "./SpecFields";
 import { useNavigate, useParams } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
@@ -20,17 +21,7 @@ const UpdateProduct = () => {
   const [name, setName] = useState("");
   const [price, setPrice] = useState(0);
   const [brand, setBrand] = useState("Samsung");
-  const [specs, setSpecs] = useState({
-    processor: "",
-    memory: 0,
-    storage: 0,
-    display: 0,
-    camera: {
-      front: 0,
-      rear: 0,
-    },
-    os: "",
-  });
+  const [specs, setSpecs] = useState(EMPTY_SPECS);
   const [description, setDescription] = useState("");
   const [stock, setStock] = useState(0);
   const [seller, setSeller] = useState("");
@@ -88,7 +79,7 @@ const UpdateProduct = () => {
       setName(product.name);
       setPrice(product.price);
       setBrand(product.brand);
-      setSpecs(product.specs);
+      setSpecs({ ...EMPTY_SPECS, ...product.specs, camera: { ...EMPTY_SPECS.camera, ...product.specs?.camera } });
       setDescription(product.description);
       setSeller(product.seller);
       setStock(product.stock);
@@ -172,127 +163,7 @@ const UpdateProduct = () => {
                 </select>
               </div>
 
-              <label htmlFor="specs_field">Specs</label>
-              <div className="shadow p-3 mb-3" id="specs_field">
-                <div className="form-group">
-                  <label htmlFor="processor_field">Processor</label>
-                  <input
-                    type="text"
-                    id="processor_field"
-                    className="form-control"
-                    value={specs.processor}
-                    name="processor"
-                    onChange={(e) =>
-                      setSpecs({
-                        ...specs,
-                        [e.target.name]: e.target.value,
-                      })
-                    }
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="memory_field">Memory (GB)</label>
-                  <input
-                    type="number"
-                    id="memory_field"
-                    className="form-control"
-                    value={specs.memory}
-                    name="memory"
-                    onChange={(e) =>
-                      setSpecs({
-                        ...specs,
-                        [e.target.name]: e.target.value,
-                      })
-                    }
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="storage_field">Storage (GB)</label>
-                  <input
-                    type="number"
-                    id="storage_field"
-                    className="form-control"
-                    value={specs.storage}
-                    name="storage"
-                    onChange={(e) =>
-                      setSpecs({
-                        ...specs,
-                        [e.target.name]: e.target.value,
-                      })
-                    }
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="display_field">Display (inches)</label>
-                  <input
-                    type="number"
-                    id="display_field"
-                    className="form-control"
-                    value={specs.display}
-                    name="display"
-                    onChange={(e) =>
-                      setSpecs({
-                        ...specs,
-                        [e.target.name]: e.target.value,
-                      })
-                    }
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="frontcam_field">Front (MP)</label>
-                  <input
-                    type="number"
-                    id="frontcam_field"
-                    className="form-control"
-                    value={specs.camera.front}
-                    name="front"
-                    onChange={(e) =>
-                      setSpecs({
-                        ...specs, 
-                        camera: { ...specs.camera, [e.target.name]: e.target.value },
-                      })
-                    }
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="rearcam_field">Rear (MP)</label>
-                  <input
-                    type="number"
-                    id="rearcam_field"
-                    className="form-control"
-                    value={specs.camera.rear}
-                    name="rear"
-                    onChange={(e) =>
-                      setSpecs({
-                        ...specs,
-                        camera: { ...specs.camera, [e.target.name]: e.target.value },
-                      })
-                    }
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="os_field">OS</label>
-                  <input
-                    type="text"
-                    id="os_field"
-                    className="form-control"
-                    value={specs.os}
-                    name="os"
-                    onChange={(e) =>
-                      setSpecs({
-                        ...specs,
-                        [e.target.name]: e.target.value,
-                      })
-                    }
-                  />
-                </div>
-              </div>
+              <SpecFields specs={specs} onChange={setSpecs} />
 
               <div className="form-group">
                 <label htmlFor="description_field">Description</label>

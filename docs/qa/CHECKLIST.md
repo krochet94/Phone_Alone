@@ -306,3 +306,9 @@ Expect: step 1 grey placeholder cards in the grid shape while loading (no spinne
 2. Scroll down past the description.
 3. Click "Add to Cart", then the toast's "View cart"; look at the cart thumbnails.
 Expect: step 1 specs in cards: Performance, Display, Camera, Battery, Build and software, with "Specs are approximate." below; a phone added in the admin without battery/charging shows no empty Battery card. Step 2 a rating summary (big score and 5→1 star bars that match the reviews listed), the reviews, then "You might also like" with up to 4 phones (same brand first, then similar price), never the phone itself. Step 3 the toast reads "<name> added to your cart" and "View cart" opens `/cart`; cart thumbnails sit on the phone's room colour. The footer says specs and prices are approximate.
+
+### 9.12 Admin dashboard and spec fields · agent
+1. Log in as `admin1` (or the demo admin) and open `/dashboard`.
+2. Click a phone under "Low stock"; on its edit form look at the Specs box.
+3. As `admin1`, add a new product with Battery 5000, Charging 45, Refresh 120, Weight 190, Network 5G; then edit it, clear Battery and save.
+Expect: step 1 four cards (Revenue, Orders, Average order, Users) with dollar amounts in `$1,234.56` format, a bar chart of the last 6 months (sample orders fill it), "Orders by status" counts that add up to Orders, and "Low stock" listing phones with 5 or fewer left (emptiest first, red "Out of stock"). Step 2 the edit form shows every spec including the optional ones filled in. Step 3 the product page shows the Battery card with "5,000 mAh, 45 W" and Network 5G; after clearing Battery the Battery row is gone, nothing else changes. As the demo admin, saving is refused (read-only).

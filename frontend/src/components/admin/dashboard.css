@@ -1,0 +1,25 @@
+.kpi-label { font-size: 0.85rem; opacity: 0.85; }
+.kpi-value { font-size: 1.6rem; font-weight: 800; }
+.stat-link { color: inherit; text-decoration: none; }
+.stat-link:hover { text-decoration: underline; color: inherit; }
+
+.dash-panel {
+  background: var(--pa-surface);
+  border-radius: var(--pa-radius);
+  box-shadow: var(--pa-shadow);
+  padding: 1rem 1.25rem;
+  height: auto;
+}
+.revenue-chart svg { width: 100%; height: auto; max-height: 240px; }
+.revenue-bar { fill: var(--pa-ink); }
+.revenue-label { font-size: 12px; fill: var(--pa-muted); }
+.revenue-value { font-size: 11px; font-weight: 700; fill: var(--pa-ink); }
+
+.status-counts > div, .low-stock li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0;
+}
+.status-counts dd { margin: 0; font-weight: 700; }
