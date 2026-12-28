@@ -1,0 +1,10 @@
+One live test payment submission, 2026-12-29.
+POST https://phonealone.web.app/api/v1/payment/process
+HTTP 400
+Response success=false
+Stripe request ID req_rhqxGO9rttkPtx
+Message: The payment_method_types parameter is no longer supported. Payment methods are now managed from your Dashboard settings.
+No POST /api/v1/order/new observed. No new order ID returned.
+Google Pixel 9a stock before=17, after=17.
+Console: Failed to load resource: the server responded with a status of 400 ()
+Live health response: {"success":true,"message":"API is healthy","payments":true}
