@@ -24,6 +24,7 @@ Status: `todo` · `running` · `done → reports/…` · `blocked: <why>`
 - [todo] Q13 · 9.14–9.17, then 1.1, 5.1, 9.13 · built in c5b5430 · post-launch fixes: tablet/phone layout (product picture over title, squeezed header search, Sort by, Orders width), store confirm dialog instead of window.confirm, cart drops removed phones and checkout skips login when signed in, admin storefront view-only (dashboard landing, admin menu and demo checklist, no cart/wishlist/reviews/tour) and shopper API routes 403 for admins.
 - [todo] Q14 · 9.18 on the live site after deploy · built in 07e17af · hosting cache headers (pages no-cache, hashed assets immutable).
 - [todo] Q15 · 9.19, then 9.16 step 3 · built in 02e3853 · admin layout and interactive menu (sliding highlight, badges, fold to icons, phone tabs), New product button, account-only admin dropdown.
+- [todo] Q16 · 9.20, then 9.19 step 3 · built in 5597244 · Blender clay icons in the admin menu and on the New product button (hover loop, reduced motion = still).
 
 ## Blocked (needs the owner first)
 
