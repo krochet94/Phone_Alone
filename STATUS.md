@@ -14,14 +14,15 @@ Live: https://phonealone.web.app. Hosting + `api` redeployed 2026-12-29 from `74
 - 2026-12-29: Stripe test checkout ON in prod. Secret `STRIPE_SECRET_KEY` v2 = restricted `rk_test_` key `phonealone-api` (Payment Intents: Write only; v1 = old placeholder). `pk_test_…Cd4C` in `frontend/.env.production.local` (git-ignored). No code change; QA 3.7 rewritten, 3.8 added, Q24 queued.
 
 ## In progress
-- Presentability refactor: phase 1 done (`503def5`, App.css split into `frontend/src/styles`, built CSS byte-identical; Q26 queued). Next phases: 2 All Products on AdminTable, 3 http.js eslint-disable + PaymentsDisabled copy, 4 recheck fn length/complexity + screens without tests, 5 README "for engineers". No deploy needed for phase 1 (same build output).
+- Presentability refactor DONE 2026-12-29 (`503def5`..`bddddce`, pushed, NOT deployed): App.css split into `src/styles`; All Products on `AdminTable` (`stacked={false}`); Cart/ConfirmOrder/Register/UpdateProfile split (`CartItem`, `CartSummary`, `AvatarField`); `lib/orderPrices.js`; payments-off copy for visitors; `ordersRouter` handlers extracted; README code tour. Now: no file >300 lines, no function >100 / complexity >20, every routed screen tested. Frontend 149/149, API 64/64, lint + build clean. Codex Q26 + Q27 queued.
 
 ## Next up
-1. Presentability refactor (Carl 2026-12-29: recruiters will read the code). PLAN first, show Carl, then build in small commits; no behaviour change. Start: measure files over 300 lines / functions over 100 lines / lint gaps vs `~/.claude/code-standards.md`; `App.css` split by area first; then All Products on `AdminTable`, `/payment` payments-off copy, README "for engineers" section.
+1. Carl: OK a hosting deploy of the refactor (`firebase deploy --only hosting --project prod`; api change is a pure refactor, deploy with it or later). Then Codex runs Q26/Q27.
 2. Carl: real-admin stock save on the live site (rest of 7.3).
 3. Optional: `firebase functions:secrets:destroy STRIPE_SECRET_KEY@1 --project prod` (placeholder); roll the 2022 full-access Stripe key `…7T5L` (unused by PhoneAlone).
 
 ## Possible follow-ups (not started)
+- `functions/` has no ESLint at all (ask Carl before adding one). `OrderSuccess` hotlinks a third-party PNG (freepngimg.com): swap for a local image.
 - Admin can still reach `/me/update` and `/password/update` (not linked; kept for the real admin).
 - Wishlist route has no per-user rate limit beyond the global one.
 - Backup branch `backup/pre-rewrite-2026-12-25` can be deleted once Carl is happy.
