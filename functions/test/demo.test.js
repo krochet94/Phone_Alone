@@ -4,7 +4,7 @@ import helpers from "./helpers.js";
 import { createApp } from "../src/app.js";
 import { runDemoReset, DAY_MS } from "../src/demoReset.js";
 
-const { resetEmulators, createUser, addProduct, auth, db } = helpers;
+const { resetEmulators, createUser, signIn, addProduct, auth, db } = helpers;
 const bearer = (token) => ({ Authorization: `Bearer ${token}` });
 
 const DEMO = { uid: "demo-uid", email: "demo@phonealone.test", name: "Demo Customer", password: "demo-pass-123" };
@@ -115,8 +115,10 @@ describe("demo sample data", () => {
     });
 
   it("gives the demo a lived-in profile: avatar, address and five sample orders", async () => {
-    const { token } = await createDemo();
+    await createDemo();
     await reset();
+    // The first reset rewrites the password, which revokes older tokens: sign in after it.
+    const token = await signIn(DEMO.email, DEMO.password);
     const me = await request(app).get("/api/v1/me").set(bearer(token)).expect(200);
     expect(me.body.user.avatar.url).toBe("/images/avatars/demo.webp");
     expect(me.body.user.shippingInfo).toMatchObject({ city: "Makati", country: "Philippines" });
@@ -145,8 +147,10 @@ describe("demo sample data", () => {
       numOfReviews: 1, rating: 4,
     });
     const other = await addProduct();
-    const { token } = await createDemo();
+    await createDemo();
     await reset();
+    // The first reset rewrites the password, which revokes older tokens: sign in after it.
+    const token = await signIn(DEMO.email, DEMO.password);
 
     // A visitor overwrites the sample review and writes another one.
     await request(app).put("/api/v1/review").set(bearer(token)).send({ productId: "apple-iphone-16e", rating: 1, comment: "Bad" }).expect(200);
