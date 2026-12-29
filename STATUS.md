@@ -28,6 +28,7 @@ Live: https://phonealone.web.app. Hosting + `api` redeployed 2026-12-29 from `74
 ## Possible follow-ups (not started)
 - Admin can still reach `/me/update` and `/password/update` (not linked; kept for the real admin).
 - Wishlist route has no per-user rate limit beyond the global one.
+- Flaky API test: CI run 52427539422 (docs-only commit 87af621) failed once in `test/demo.test.js` "puts the sample reviews back…" with 401 instead of 200; passed on the next runs. Likely a token revoked by the reset in the same second.
 - Backup branch `backup/pre-rewrite-2026-12-25` can be deleted once Carl is happy.
 
 ## QA
