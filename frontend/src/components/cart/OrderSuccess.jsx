@@ -8,7 +8,7 @@ const OrderSuccess = () => {
     <>
       <MetaData title="Order Success" />
       <div className="row justify-content-center">
-        <div className="col-6 mt-5 text-center">
+        <div className="col-11 col-md-6 mt-5 text-center">
           <img
             className="my-5 img-fluid d-block mx-auto rounded"
             src="/images/rooms/nothing-phone-3a-front.webp"
