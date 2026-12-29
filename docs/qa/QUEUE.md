@@ -41,6 +41,8 @@ Status: `todo` · `running` · `done → reports/…` · `blocked: <why>`
 
 - [done → reports/QA-2026-12-29-q27-refactor-parity.md] Q27 · 9.25, then 3.1, 3.2, 3.5, 3.6, 8.1, 9.4, 9.15, 9.21 on the emulators (desktop and 375 × 812) · built in 8891dde · presentability refactor phases 2–4: All Products on the shared AdminTable, Cart/ConfirmOrder/Register/UpdateProfile split, payments-off copy for visitors, price preview in lib/orderPrices, checkout handlers out of ordersRouter. Expected visible changes only: Confirm order prices in store format, new payments-off copy, Name/Avatar labels now focus their fields, "No products yet." on an empty catalog.
 
+- [todo] Q28 · re-test F-013 (6.1 at 375 × 812) and F-014 (9.21 step 5, 9.24, 9.25 step 1 at 375 × 812, also reduced motion), then a quick look at Home at 576 px and desktop (lobby unchanged there) and Orders/Users at 375 (still cards, no sideways page scroll) on the emulators · built in 30553bd · F-013 shorter phone lobby, F-014 table wrap contains its absolute children.
+
 ## Blocked (needs the owner first)
 
 - none
