@@ -13,13 +13,14 @@ Live: https://phonealone.web.app. Hosting + `api` redeployed 2026-12-29 from `74
 - 2026-12-29: F-012 (Stripe API 2026-12-16 refuses `payment_method_types`) fixed `7c081ef`, api deployed; Codex Q25 live 3.7 PASS (order `pi_3Urhc…`, stock 17→16, `1a2394c`).
 - 2026-12-29: Stripe test checkout ON in prod. Secret `STRIPE_SECRET_KEY` v2 = restricted `rk_test_` key `phonealone-api` (Payment Intents: Write only; v1 = old placeholder). `pk_test_…Cd4C` in `frontend/.env.production.local` (git-ignored). No code change; QA 3.7 rewritten, 3.8 added, Q24 queued.
 
-- 2026-12-29: Order success uses a local room render (`nothing-phone-3a-front.webp`) instead of the hotlinked freepngimg.com picture (`6100653`, pushed, not deployed). QA 3.9 added; Q29 PASS (Claude, desktop + 375). Frontend 149/149, lint + build clean.
+- 2026-12-29: Order success uses a local room render (`nothing-phone-3a-front.webp`) instead of the hotlinked freepngimg.com picture (`6100653`, pushed, not deployed). QA 3.9 added; Q29 PASS (Claude, desktop + 375). Column widened on phones (`138f656`, rechecked at 375).
+- 2026-12-29: ESLint for `functions/` (Carl OK'd): `functions/eslint.config.mjs` with max-lines 300 / function 100 / complexity 20; root `npm run lint` and CI lint both folders (`1484413`). Fixed: two useless assignments in `demoReset.js` (no behaviour change), `_next` in the error handler, `test/demo.test.js` split (new `test/demoReset.test.js`). Frontend 149/149, API 64/64, lint + build clean.
 
 ## In progress
 - Presentability refactor DONE 2026-12-29 (`503def5`..`bddddce`, pushed, deployed 2026-12-29 (hosting + api from `41350ae`)): App.css split into `src/styles`; All Products on `AdminTable` (`stacked={false}`); Cart/ConfirmOrder/Register/UpdateProfile split (`CartItem`, `CartSummary`, `AvatarField`); `lib/orderPrices.js`; payments-off copy for visitors; `ordersRouter` handlers extracted; README code tour. Now: no file >300 lines, no function >100 / complexity >20, every routed screen tested. Frontend 149/149, API 64/64, lint + build clean. Codex Q26/Q27 ran (`1ec6990`): all pass except F-013 (phone heading below fold) and F-014 (All Products page 760px wide at 375, a phase-2 regression); both fixed (`30553bd`, `b487b56`) and verified by Claude (Q28, spare-port emulators).
 
 ## Next up
-1. Carl: OK a hosting deploy for `6100653` (Order success local image); answer whether `functions/` gets ESLint (needs his OK: new lint setup).
+1. Carl: OK a hosting deploy (`--only hosting --project prod`) for the Order success changes (`6100653`, `138f656`). The api needs no redeploy (lint-only changes).
 2. Optional: Codex smoke of the live site after the refactor deploy (7.1 read-only).
 3. Carl: real-admin stock save on the live site (rest of 7.3).
 4. Optional: `firebase functions:secrets:destroy STRIPE_SECRET_KEY@1 --project prod` (placeholder); roll the 2022 full-access Stripe key `…7T5L` (unused by PhoneAlone).
