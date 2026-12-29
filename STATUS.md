@@ -22,7 +22,7 @@ Live: https://phonealone.web.app. Hosting redeployed 2026-12-29 from `98ee604` (
 - Presentability refactor DONE 2026-12-29 (`503def5`..`bddddce`, pushed, deployed 2026-12-29 (hosting + api from `41350ae`)): App.css split into `src/styles`; All Products on `AdminTable` (`stacked={false}`); Cart/ConfirmOrder/Register/UpdateProfile split (`CartItem`, `CartSummary`, `AvatarField`); `lib/orderPrices.js`; payments-off copy for visitors; `ordersRouter` handlers extracted; README code tour. Now: no file >300 lines, no function >100 / complexity >20, every routed screen tested. Frontend 149/149, API 64/64, lint + build clean. Codex Q26/Q27 ran (`1ec6990`): all pass except F-013 (phone heading below fold) and F-014 (All Products page 760px wide at 375, a phase-2 regression); both fixed (`30553bd`, `b487b56`) and verified by Claude (Q28, spare-port emulators).
 
 ## Next up
-1. Optional: `firebase functions:secrets:destroy STRIPE_SECRET_KEY@1 --project prod` (placeholder); roll the 2022 full-access Stripe key `…7T5L` (unused by PhoneAlone).
+- Nothing required. Carl (2026-12-29): keep `STRIPE_SECRET_KEY@1` (placeholder, harmless) and skip rolling the unused 2022 Stripe key `…7T5L`.
 
 ## Possible follow-ups (not started)
 - Admin can still reach `/me/update` and `/password/update` (not linked; kept for the real admin).
