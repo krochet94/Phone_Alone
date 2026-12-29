@@ -43,6 +43,8 @@ Status: `todo` · `running` · `done → reports/…` · `blocked: <why>`
 
 - [done → reports/QA-2026-12-29-q28-claude.md] Q28 · re-test F-013 (6.1 at 375 × 812) and F-014 (9.21 step 5, 9.24, 9.25 step 1 at 375 × 812, also reduced motion), then a quick look at Home at 576 px and desktop (lobby unchanged there) and Orders/Users at 375 (still cards, no sideways page scroll) on the emulators · built in 30553bd · F-013 shorter phone lobby, F-014 table wrap contains its absolute children.
 
+- [todo] Q29 · 3.9 on the emulators (desktop and 375 × 812) · built in 6100653 · Order success shows a local room render instead of the hotlinked freepngimg.com picture.
+
 ## Blocked (needs the owner first)
 
 - none
