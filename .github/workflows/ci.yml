@@ -34,7 +34,7 @@ jobs:
           npm ci --prefix functions
           npm ci --prefix frontend
 
-      - name: Lint frontend
+      - name: Lint frontend and API
         run: npm run lint
 
       - name: Frontend tests (Vitest + Testing Library + axe)

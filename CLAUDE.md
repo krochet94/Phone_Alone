@@ -19,7 +19,7 @@ Portfolio rebuild (2026) of a 2022 MERN store on React 19 + Firebase. Architectu
 
 ## Commands (repo root)
 - `npm run setup` · `npm run emulators` · `npm run seed` · `npm run dev` (http://localhost:5173) · `npm run qa:order` (emulators only: one QA-TEST Processing order for shopper@)
-- `npm run test:frontend` (Vitest, no emulators) · `npm test` (API suite, starts its own emulators: stop any running emulators first) · `npm run lint` · `npm run build`
+- `npm run test:frontend` (Vitest, no emulators) · `npm test` (API suite, starts its own emulators: stop any running emulators first) · `npm run lint` (frontend + functions, size limits enforced in `functions/eslint.config.mjs`) · `npm run build`
 - Port 5173 may belong to Carl's other project (Venzync): don't stop it.
 - Hosting is Firebase only (no Vercel). Keep `firebase-tools` on 15.x until CI and local Java are on 25 (v16 needs it).
 

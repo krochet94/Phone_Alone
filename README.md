@@ -53,7 +53,7 @@ How the code is kept tidy:
 
 - **Rules apart from screens.** Pricing, filtering, sorting, quiz scoring and order status steps are plain functions with unit tests. Components call them.
 - **One folder per feature** under `frontend/src/features/` (compare, wishlist, quiz, spin, demo). Features never import from each other.
-- **Small units.** No source file over 300 lines and no function over 100 (checked with ESLint's `max-lines`, `max-lines-per-function` and `complexity` rules during the 2026 clean-up). Styles are split by area in `frontend/src/styles/`.
+- **Small units.** No source file over 300 lines and no function over 100 (ESLint's `max-lines`, `max-lines-per-function` and `complexity` rules: enforced for the API in `functions/eslint.config.mjs`, checked for the frontend during the 2026 clean-up). Styles are split by area in `frontend/src/styles/`.
 - **Every screen has a test** of its main action, plus a refused save where it saves. Each one also gets an axe accessibility scan.
 - **Failures are never silent.** API errors reach the shopper as a toast in plain words (`lib/api.js` `errorMessage`), and forms keep what was typed.
 - **Hand-tested too.** `docs/qa/` holds a manual checklist and reports from a second tester (Codex) for each change.

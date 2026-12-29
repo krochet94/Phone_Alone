@@ -8,6 +8,7 @@
   },
   "scripts": {
     "test": "vitest run",
+    "lint": "eslint .",
     "seed": "node scripts/seed.js",
     "qa:order": "node scripts/qa-order.js"
   },
@@ -21,6 +22,9 @@
     "stripe": "^23.3.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
     "supertest": "^7.3.2",
     "vitest": "^5.1.2"
   }

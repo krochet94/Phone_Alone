@@ -77,7 +77,7 @@ async function restoreCredentials({ auth, db }, config, password, forcePassword,
   }
 
   if (!user) {
-    user = await auth.createUser({ uid, email, password, displayName: name });
+    await auth.createUser({ uid, email, password, displayName: name });
     result.accountRecreated = 1;
   } else {
     const update = {};
@@ -89,7 +89,7 @@ async function restoreCredentials({ auth, db }, config, password, forcePassword,
       state.tokensValidAfterTime !== user.tokensValidAfterTime || state.secret !== fingerprint(password);
     if (passwordMayHaveChanged) update.password = password;
     if (Object.keys(update).length) {
-      user = await auth.updateUser(uid, update);
+      await auth.updateUser(uid, update);
       result.credentialsRestored = 1;
     }
   }

@@ -13,7 +13,7 @@
     "dev": "npm --prefix frontend run dev",
     "test": "firebase emulators:exec --project demo-phone-alone --only auth,firestore,storage \"npm --prefix functions test\"",
     "test:frontend": "npm --prefix frontend test",
-    "lint": "npm --prefix frontend run lint",
+    "lint": "npm --prefix frontend run lint && npm --prefix functions run lint",
     "build": "npm --prefix frontend run build",
     "deploy": "firebase deploy"
   },
