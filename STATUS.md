@@ -14,10 +14,10 @@ Live: https://phonealone.web.app. Hosting + `api` redeployed 2026-12-29 from `74
 - 2026-12-29: Stripe test checkout ON in prod. Secret `STRIPE_SECRET_KEY` v2 = restricted `rk_test_` key `phonealone-api` (Payment Intents: Write only; v1 = old placeholder). `pk_test_…Cd4C` in `frontend/.env.production.local` (git-ignored). No code change; QA 3.7 rewritten, 3.8 added, Q24 queued.
 
 ## In progress
-- Presentability refactor DONE 2026-12-29 (`503def5`..`bddddce`, pushed, NOT deployed): App.css split into `src/styles`; All Products on `AdminTable` (`stacked={false}`); Cart/ConfirmOrder/Register/UpdateProfile split (`CartItem`, `CartSummary`, `AvatarField`); `lib/orderPrices.js`; payments-off copy for visitors; `ordersRouter` handlers extracted; README code tour. Now: no file >300 lines, no function >100 / complexity >20, every routed screen tested. Frontend 149/149, API 64/64, lint + build clean. Codex Q26/Q27 ran (`1ec6990`): all pass except F-013 (phone heading below fold) and F-014 (All Products page 760px wide at 375, a phase-2 regression); both fixed (`30553bd`, `b487b56`) and verified by Claude (Q28, spare-port emulators).
+- Presentability refactor DONE 2026-12-29 (`503def5`..`bddddce`, pushed, deployed 2026-12-29 (hosting + api from `41350ae`)): App.css split into `src/styles`; All Products on `AdminTable` (`stacked={false}`); Cart/ConfirmOrder/Register/UpdateProfile split (`CartItem`, `CartSummary`, `AvatarField`); `lib/orderPrices.js`; payments-off copy for visitors; `ordersRouter` handlers extracted; README code tour. Now: no file >300 lines, no function >100 / complexity >20, every routed screen tested. Frontend 149/149, API 64/64, lint + build clean. Codex Q26/Q27 ran (`1ec6990`): all pass except F-013 (phone heading below fold) and F-014 (All Products page 760px wide at 375, a phase-2 regression); both fixed (`30553bd`, `b487b56`) and verified by Claude (Q28, spare-port emulators).
 
 ## Next up
-1. Carl: OK a hosting deploy of the refactor (`firebase deploy --only hosting --project prod`; api change is a pure refactor, deploy with it or later). Q28 passed; ready to deploy.
+1. Optional: Codex smoke of the live site after the refactor deploy (7.1 read-only).
 2. Carl: real-admin stock save on the live site (rest of 7.3).
 3. Optional: `firebase functions:secrets:destroy STRIPE_SECRET_KEY@1 --project prod` (placeholder); roll the 2022 full-access Stripe key `…7T5L` (unused by PhoneAlone).
 
