@@ -13,7 +13,7 @@ Live: https://phonealone.web.app. Hosting + `api` redeployed 2026-12-29 from `74
 - 2026-12-29: F-012 (Stripe API 2026-12-16 refuses `payment_method_types`) fixed `7c081ef`, api deployed; Codex Q25 live 3.7 PASS (order `pi_3Urhc…`, stock 17→16, `1a2394c`).
 - 2026-12-29: Stripe test checkout ON in prod. Secret `STRIPE_SECRET_KEY` v2 = restricted `rk_test_` key `phonealone-api` (Payment Intents: Write only; v1 = old placeholder). `pk_test_…Cd4C` in `frontend/.env.production.local` (git-ignored). No code change; QA 3.7 rewritten, 3.8 added, Q24 queued.
 
-- 2026-12-29: Order success uses a local room render (`nothing-phone-3a-front.webp`) instead of the hotlinked freepngimg.com picture (`6100653`, pushed, not deployed). QA 3.9 added, Q29 queued. Frontend 149/149, lint + build clean.
+- 2026-12-29: Order success uses a local room render (`nothing-phone-3a-front.webp`) instead of the hotlinked freepngimg.com picture (`6100653`, pushed, not deployed). QA 3.9 added; Q29 PASS (Claude, desktop + 375). Frontend 149/149, lint + build clean.
 
 ## In progress
 - Presentability refactor DONE 2026-12-29 (`503def5`..`bddddce`, pushed, deployed 2026-12-29 (hosting + api from `41350ae`)): App.css split into `src/styles`; All Products on `AdminTable` (`stacked={false}`); Cart/ConfirmOrder/Register/UpdateProfile split (`CartItem`, `CartSummary`, `AvatarField`); `lib/orderPrices.js`; payments-off copy for visitors; `ordersRouter` handlers extracted; README code tour. Now: no file >300 lines, no function >100 / complexity >20, every routed screen tested. Frontend 149/149, API 64/64, lint + build clean. Codex Q26/Q27 ran (`1ec6990`): all pass except F-013 (phone heading below fold) and F-014 (All Products page 760px wide at 375, a phase-2 regression); both fixed (`30553bd`, `b487b56`) and verified by Claude (Q28, spare-port emulators).
@@ -31,7 +31,7 @@ Live: https://phonealone.web.app. Hosting + `api` redeployed 2026-12-29 from `74
 
 ## QA
 - Findings: none open. F-007 to F-014 all verified (F-013/F-014 by Claude Q28, spare-port emulators).
-- Queue `todo`: Q29 (3.9 Order success image). Owner-only left: 7.3 real-admin save. 3.7 passed (Q25).
+- Queue `todo`: none (Q29 3.9 passed, run by Claude). Owner-only left: 7.3 real-admin save. 3.7 passed (Q25).
 - Writable-admin checks: seeded local `admin@phonealone.test` / `admin12345` (emulators only, Carl allowed it for Codex); delete only QA-TEST records the tester made.
 
 ## Blockers / waiting on owner
