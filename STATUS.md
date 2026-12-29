@@ -1,6 +1,6 @@
 # Status: Phone_Alone (updated 2026-12-29)
 
-Live: https://phonealone.web.app. Hosting redeployed 2026-12-29 from `98ee604` (Order success local image); before that hosting + `api` 2026-12-29 from `74188a8` with Stripe test keys (checkout ON, `/api/health` → `payments:true`); rules = `44eb45f`. `main` = `revamp` = `origin/main` = `origin/revamp` (latest docs commit 7aa6dd8). Demo logins are public: shopper `demo@phonealone.test`, read-only admin `demo-admin@phonealone.test`, both `demo12345`, plus one-click buttons (`VITE_DEMO_PASSWORD` in `frontend/.env.production.local`). PhoneAlone is Carl's main employer showcase: lean rich and polished.
+Live: https://phonealone.web.app. Hosting redeployed 2026-12-29 from `98ee604` (Order success local image); `api` last deployed 2026-12-29 from `41350ae` with Stripe test keys (checkout ON, `/api/health` → `payments:true`); rules = `44eb45f`. `main` = `revamp` = `origin/main` = `origin/revamp` (latest commit: this STATUS update). Demo logins are public: shopper `demo@phonealone.test`, read-only admin `demo-admin@phonealone.test`, both `demo12345`, plus one-click buttons (`VITE_DEMO_PASSWORD` in `frontend/.env.production.local`). PhoneAlone is Carl's main employer showcase: lean rich and polished.
 
 ## Done recently
 - Revamp P1–P7 and admin redesign phases 1–5 (rooms catalog, demo data, wishlist, compare, quiz, 360, admin layout/menu/clay icons, products table, reviews feed, orders/stepper/users, shared product form): git log up to `2c1a5d8`.
