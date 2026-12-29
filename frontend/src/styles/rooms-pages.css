@@ -137,17 +137,23 @@
   }
 }
 
+/* Phones: a shorter lobby, so "All phones" starts on the first screen (F-013). */
 @media (max-width: 575.98px) {
   .lobby {
-    padding: 1.4rem 1.25rem;
+    padding: 1rem 1.25rem;
     gap: 1rem;
   }
   .lobby h1 {
-    font-size: 2.4rem;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
   }
   .lobby p {
     font-size: 1rem;
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+  .lobby .btn-lg {
+    font-size: 1rem;
+    padding: 0.5rem 0.9rem;
   }
   .desk {
     padding: 1rem;

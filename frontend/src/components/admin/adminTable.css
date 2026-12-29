@@ -132,7 +132,11 @@
   margin: 1rem 0 0.5rem;
 }
 
+/* position: relative makes the wrap the containing block of absolutely
+   positioned bits inside the table (visually-hidden labels, rating stars),
+   so they scroll with it instead of widening the page (F-014). */
 .admin-table-wrap {
+  position: relative;
   background: var(--pa-surface);
   border: 1px solid var(--pa-border);
   border-radius: var(--pa-radius);
