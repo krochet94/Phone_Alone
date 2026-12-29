@@ -124,6 +124,10 @@ Expect: order success page, the order in `/orders/me` as Processing, stock down 
 Where: `curl -s https://phonealone.web.app/api/health`
 Expect: `"payments":true`.
 
+### 3.9 Order success picture is local · quick
+Where: `/success` (signed in as the demo shopper), desktop and 375 × 812
+Expect: a phone room render (`/images/rooms/nothing-phone-3a-front.webp`) above "Your Order has been placed successfully."; no request to another site (DevTools Network shows no freepngimg.com), no broken image, no sideways scroll at 375.
+
 ## 4. Accounts
 
 ### 4.1 Log in, log out · agent

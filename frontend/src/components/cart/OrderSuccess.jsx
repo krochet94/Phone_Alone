@@ -10,11 +10,11 @@ const OrderSuccess = () => {
       <div className="row justify-content-center">
         <div className="col-6 mt-5 text-center">
           <img
-            className="my-5 img-fluid d-block mx-auto"
-            src="https://freepngimg.com/thumb/success/6-2-success-png-image.png"
-            alt="Order Success"
+            className="my-5 img-fluid d-block mx-auto rounded"
+            src="/images/rooms/nothing-phone-3a-front.webp"
+            alt=""
             width="200"
-            height="200"
+            height="250"
           />
 
           <h2>Your Order has been placed successfully.</h2>
