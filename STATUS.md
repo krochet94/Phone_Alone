@@ -17,25 +17,26 @@ Live: https://phonealone.web.app. Hosting + `api` redeployed 2026-12-29 from `74
 - Presentability refactor DONE 2026-12-29 (`503def5`..`bddddce`, pushed, deployed 2026-12-29 (hosting + api from `41350ae`)): App.css split into `src/styles`; All Products on `AdminTable` (`stacked={false}`); Cart/ConfirmOrder/Register/UpdateProfile split (`CartItem`, `CartSummary`, `AvatarField`); `lib/orderPrices.js`; payments-off copy for visitors; `ordersRouter` handlers extracted; README code tour. Now: no file >300 lines, no function >100 / complexity >20, every routed screen tested. Frontend 149/149, API 64/64, lint + build clean. Codex Q26/Q27 ran (`1ec6990`): all pass except F-013 (phone heading below fold) and F-014 (All Products page 760px wide at 375, a phase-2 regression); both fixed (`30553bd`, `b487b56`) and verified by Claude (Q28, spare-port emulators).
 
 ## Next up
-1. Optional: Codex smoke of the live site after the refactor deploy (7.1 read-only).
-2. Carl: real-admin stock save on the live site (rest of 7.3).
-3. Optional: `firebase functions:secrets:destroy STRIPE_SECRET_KEY@1 --project prod` (placeholder); roll the 2022 full-access Stripe key `…7T5L` (unused by PhoneAlone).
+1. Claude: swap the hotlinked freepngimg.com picture on `OrderSuccess` (`frontend/src/components/cart/OrderSuccess.jsx`) for a local image (e.g. a room render from `public/images/rooms/`), keep the checkout test green, add QA line; ask Carl whether `functions/` should get ESLint (needs his OK: new lint setup).
+2. Optional: Codex smoke of the live site after the refactor deploy (7.1 read-only).
+3. Carl: real-admin stock save on the live site (rest of 7.3).
+4. Optional: `firebase functions:secrets:destroy STRIPE_SECRET_KEY@1 --project prod` (placeholder); roll the 2022 full-access Stripe key `…7T5L` (unused by PhoneAlone).
 
 ## Possible follow-ups (not started)
-- `functions/` has no ESLint at all (ask Carl before adding one). `OrderSuccess` hotlinks a third-party PNG (freepngimg.com): swap for a local image.
 - Admin can still reach `/me/update` and `/password/update` (not linked; kept for the real admin).
 - Wishlist route has no per-user rate limit beyond the global one.
 - Backup branch `backup/pre-rewrite-2026-12-25` can be deleted once Carl is happy.
 
 ## QA
-- Findings: none open. F-007 to F-012 all verified (F-012 by Q25 `1a2394c`).
-- Queue `todo`: none (Q24, Q25 done). Owner-only left: 7.3 real-admin save. 3.7 passed (Q25).
+- Findings: none open. F-007 to F-014 all verified (F-013/F-014 by Claude Q28, spare-port emulators).
+- Queue `todo`: none (Q24–Q28 done). Owner-only left: 7.3 real-admin save. 3.7 passed (Q25).
 - Writable-admin checks: seeded local `admin@phonealone.test` / `admin12345` (emulators only, Carl allowed it for Codex); delete only QA-TEST records the tester made.
 
 ## Blockers / waiting on owner
 - `firebase-tools` 16 needs Java 25 (CI + local) first; stay on 15.x.
 
 ## Decisions to remember
+- Running cost estimate (2026-12-29): ~$0–0.10/month; hourly `demoReset` (720 runs) sits far inside the free tiers. Only paid risk: a 4th Cloud Scheduler job on the billing account ($0.10) and function images over 0.5 GB.
 - Admins browse the storefront view-only: no cart, wishlist, reviews, checkout or shopper pages (UI and API). Compare stays (local only).
 - Demo lock stays: profile changes 403, demo reviews hidden and uncounted, hourly reset; demo admin writes 403 in `authenticate`. Demo checklist ticks are per role (Carl).
 - Stripe keys: Claude never handles secret keys; Carl sets them via `firebase functions:secrets:set`. Never put `sk_`/`rk_` keys in `VITE_*` files (Carl once pasted the rk key there; caught before build).
