@@ -37,9 +37,9 @@ Status: `todo` · `running` · `done → reports/…` · `blocked: <why>`
 
 - [done → reports/QA-2026-12-29-q25-f012-retest.md] Q25 · re-test F-012 / 3.7 on live, one owner-authorized test checkout · built in 7c081ef · success, Processing order, stock 17 to 16.
 
-- [todo] Q26 · 9.24, then 1.1, 3.1, 6.1 at 375 × 812 on the emulators · built in 503def5 · presentability refactor phase 1: App.css split by area into frontend/src/styles (no visual change expected).
+- [done → reports/QA-2026-12-29-q26-css-split.md] Q26 · 9.24, then 1.1, 3.1, 6.1 at 375 × 812 on the emulators · built in 503def5 · presentability refactor phase 1: App.css split by area into frontend/src/styles (no visual change expected).
 
-- [todo] Q27 · 9.25, then 3.1, 3.2, 3.5, 3.6, 8.1, 9.4, 9.15, 9.21 on the emulators (desktop and 375 × 812) · built in 8891dde · presentability refactor phases 2–4: All Products on the shared AdminTable, Cart/ConfirmOrder/Register/UpdateProfile split, payments-off copy for visitors, price preview in lib/orderPrices, checkout handlers out of ordersRouter. Expected visible changes only: Confirm order prices in store format, new payments-off copy, Name/Avatar labels now focus their fields, "No products yet." on an empty catalog.
+- [done → reports/QA-2026-12-29-q27-refactor-parity.md] Q27 · 9.25, then 3.1, 3.2, 3.5, 3.6, 8.1, 9.4, 9.15, 9.21 on the emulators (desktop and 375 × 812) · built in 8891dde · presentability refactor phases 2–4: All Products on the shared AdminTable, Cart/ConfirmOrder/Register/UpdateProfile split, payments-off copy for visitors, price preview in lib/orderPrices, checkout handlers out of ordersRouter. Expected visible changes only: Confirm order prices in store format, new payments-off copy, Name/Avatar labels now focus their fields, "No products yet." on an empty catalog.
 
 ## Blocked (needs the owner first)
 
